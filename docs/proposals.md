@@ -31,7 +31,7 @@ A scenario is agreed when everyone whose approval is needed has approved it:
 
 The team lead normally asks the team to make this choice together. Which members must also approve is up to the team lead. A product owner can ask others to approve in the same way.
 
-The exception is a [pure move](delivery.md#replacing-a-system), where scenarios stay the same and only the modules that deliver them change. It needs approval only from the team leads.
+Two kinds of proposal leave scenarios unchanged and need approval only from the leads of the teams affected: a [pure move](delivery.md#replacing-a-system), where only the modules that deliver the scenarios change, and a [contract change](products-and-systems.md#contracts) that affects other teams.
 
 Loom shows who has approved, whose approval is still missing, and who objected and why. It can remind people, but silence never counts as approval.
 
@@ -73,6 +73,14 @@ A product owner or team lead can ask anyone for an opinion on a proposal. This i
 - whoever asked stays responsible for the approval and decides what to do with the opinion.
 
 If the person's agreement is really needed, approval is [delegated](people-and-agents.md#approval) to them, or they are asked to approve as well.
+
+## Revisiting decisions
+
+A decision can say when to revisit it: on a date, or when a condition is met. This is optional.
+
+When that moment comes, Loom notifies the product owners of the scenarios the decision shaped, or the team leads if it was about a pure move or a contract. Loom watches dates and the conditions it can recognize. Other conditions have to be noticed by people.
+
+They either confirm the decision, with a new date or condition if needed, or open a proposal to change it. Until then the decision stays valid.
 
 ## Splitting and combining
 

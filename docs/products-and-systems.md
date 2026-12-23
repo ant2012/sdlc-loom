@@ -8,7 +8,9 @@ Loom attaches to what a company already has. Companies understand these terms di
 | --- | --- |
 | Organization | Business domain, product, [business process](business-processes.md), person, team |
 | Software | System, system module, contract (API or event), repository |
-| Work | Initiative, epic, ticket, release |
+| Work | Ticket, release |
+
+A business domain is an optional way to group products and business processes. No rules depend on it.
 
 - Product and system are separate, and the relationship is many-to-many: a product can rely on several systems, and a system can serve several products. Neither contains the other.
 - Products can be related directly, not only through shared systems: one can be built on top of another, and products can be sold together.
@@ -42,6 +44,17 @@ A system module is a named part of a system. References and dependencies point t
 - The team responsible for a system defines its modules. Loom can suggest modules from the code, and points out when the code no longer matches the defined ones.
 
 Wherever these documents say module, they mean the whole system if it has no modules.
+
+## Contracts
+
+A contract is what a module promises to the modules that use it. A scenario is a promise to the business; a contract is a promise between teams that makes scenarios possible.
+
+- The team responsible for a module is responsible for its contracts.
+- Loom knows which modules use a contract, and through them, which scenarios depend on it. If it cannot tell whether a module is affected by a change, it treats it as affected.
+- If a contract change does not affect the modules that use it, nobody has to approve it.
+- If it does, the change needs a proposal, even if no scenario changes. The leads of all affected teams approve it, because their teams have to adapt. Product owners are notified, as with a [pure move](delivery.md#replacing-a-system).
+- If a scenario changes too, it is part of the same proposal, with the usual approvals.
+- An old and a new version of a contract can exist side by side. Loom shows who still uses the old one, so it can be removed once nobody does.
 
 ## Product relationships
 

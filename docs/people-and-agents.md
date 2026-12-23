@@ -50,6 +50,21 @@ Loom points out every product, business process, system, module, scenario, or an
 - If nobody can approve something, a proposal that touches it cannot be agreed until someone is named.
 - Personal adjustments do not reduce what the team is responsible for. If they leave part of it with no one, Loom shows the team lead a gap inside the team. This does not block proposals, because the team lead can still approve.
 
+## Messages
+
+People, teams, agents, and Loom communicate through messages of a few types:
+
+| Message | Meaning |
+| --- | --- |
+| Question | Something needs clarifying. It stays open until answered |
+| Answer | Replies to a question, or states that something is [not affected](proposals.md#impact-on-other-scenarios) |
+| Opinion | What someone thinks, when [asked](proposals.md#opinions). It does not block anything |
+| Approval | Someone responsible agrees |
+| Objection | Someone responsible does not agree, and why. It holds up the proposal |
+| Notification | Something has changed or needs attention. Sent by Loom |
+
+Every message belongs to something in the model, such as a proposal, a scenario, or a user need, so the discussion stays with what it is about. Conversations can still happen elsewhere, but whatever matters for the outcome is recorded in Loom.
+
 ## Agents
 
 An agent acts on behalf of a person or a team. There are no independent agents.
