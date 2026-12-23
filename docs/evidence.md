@@ -4,7 +4,7 @@ Part of the [SDLC Loom concept](concept.md).
 
 ## Full evidence
 
-Evidence is full when the expected outcome and every variation are covered in every related business process, product, and module. What would prove each of them is settled in the [scenario](scenarios.md#completeness).
+Evidence is full when the expected outcome and every variation are covered in every related business process, product, and module. What would prove each of them is settled in the [scenario](scenarios.md#completeness). A scenario is verified when its evidence is full, for software and manual steps alike. If it is in effect for different [audiences](delivery.md#partial-rollout), this is judged for each of them.
 
 A change proposal must describe how each piece of evidence will be obtained. Without that, the proposal is incomplete and cannot be agreed.
 

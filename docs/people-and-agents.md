@@ -18,7 +18,7 @@ flowchart LR
 
 When someone joins a team, they get its defaults. When they leave, their defaults and adjustments end. Approvals they have already given still count; approvals still missing and objections still open move to whoever takes over.
 
-If a team lead or product owner leaves, the approvals they delegated end too, and nobody can approve in their place until a successor is named.
+If a team lead or product owner leaves, their delegations end too, and nobody can approve in their place until a successor is named. Approvals already given by a delegate still count. If a delegate leaves, approval returns to whoever delegated it.
 
 One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product, business process, or team, whatever the company calls them.
 
@@ -61,9 +61,9 @@ People, teams, agents, and Loom communicate through messages of a few types:
 | --- | --- |
 | Question | Something needs clarifying. It stays open until answered |
 | Answer | Replies to a question, or states that something is [not affected](proposals.md#impact-on-other-scenarios) |
-| Opinion | What someone thinks, when [asked](proposals.md#opinions). It does not block anything |
-| Approval | Someone responsible agrees |
-| Objection | Someone responsible does not agree, and why. It holds up the proposal |
+| Opinion | What someone [thinks](proposals.md#opinions) of a proposal. It does not block anything |
+| Approval | Someone whose approval is needed agrees |
+| Objection | Someone whose approval is needed does not agree, and why. It holds up the proposal |
 | Notification | Something has changed or needs attention. Sent by Loom |
 
 Every message belongs to something in the model, such as a proposal, a scenario, or a user need, so the discussion stays with what it is about. Conversations can still happen elsewhere, but whatever matters for the outcome is recorded in Loom.

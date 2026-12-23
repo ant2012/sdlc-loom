@@ -39,9 +39,11 @@ A product or business process joins an existing scenario through a proposal:
 - The product owners who already share the scenario are notified. Their approval is not needed, because their behavior stays the same.
 - New evidence is needed only for the one that joins. Evidence for the others stays valid.
 
-From then on, its product owner approves changes to the scenario like the others.
+The one that joins is treated as an [audience](delivery.md#partial-rollout) of its own. Once the proposal is agreed, the scenario is waiting to be delivered there, and it comes into effect there when it is. Nothing changes for the others.
 
-Leaving a shared scenario works in the same way. When the last one leaves, the scenario is [retired](proposals.md#retiring).
+If a newer version of the scenario is already agreed but not in effect yet, the product owner who joins approves that version too. From then on, they approve changes to the scenario like the others.
+
+Leaving a shared scenario works in the same way. The scenario stays in effect for the one that leaves until its behavior is switched off or removed there. When the last one leaves, the scenario is [retired](proposals.md#retiring).
 
 ## Completeness
 

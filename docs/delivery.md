@@ -29,7 +29,7 @@ flowchart LR
     V -.->|evidence no longer matches| I
 ```
 
-Each version of a scenario goes through these states. It is ready once every module it needs is both verified and released, and every business ops team whose work it changes has adopted it. [Evidence that comes after the start](#evidence-that-comes-after-the-start) is not needed for this. If a company does not switch behavior on separately, a version comes into effect as soon as it is released everywhere and the business ops teams start working the new way.
+Each version of a scenario goes through these states. It is ready for an [audience](#partial-rollout) once every module needed for that audience is both verified and released, and every business ops team whose work it changes there has adopted it. [Evidence that comes after the start](#evidence-that-comes-after-the-start) is not needed for this. If a company does not switch behavior on separately, a version comes into effect as soon as it is released everywhere and the business ops teams start working the new way.
 
 ```mermaid
 stateDiagram-v2
@@ -42,13 +42,18 @@ stateDiagram-v2
     Agreed --> Superseded: newer version agreed first
     Ready --> InEffect: switched on for someone
     Agreed --> InEffect: switched on before it is ready
-    InEffect --> Ready: switched off for everyone
+    InEffect --> Ready: switched off, still ready
+    InEffect --> Agreed: switched off, not ready
+    Agreed --> Proposed: approvals must be confirmed again
+    Ready --> Proposed: approvals must be confirmed again
+    Ready --> Agreed: evidence no longer matches
     Agreed --> Withdrawn: cancelled
     Ready --> Withdrawn: cancelled
     InEffect --> Withdrawn: pilot dropped
     Ready --> Superseded: newer version agreed first
-    InEffect --> Superseded: replaced for everyone
+    InEffect --> Superseded: replaced by a newer version
     InEffect --> Retired: retirement approved, behavior switched off or removed
+    Superseded --> InEffect: newer version switched off
     Withdrawn --> [*]
     Retired --> [*]
     Superseded --> [*]
@@ -65,17 +70,24 @@ An audience is a group that gets the same behavior. It can be everyone.
 
 Loom needs to know which version is switched on for which audience. It only reads this information and never switches anything itself.
 
-The rollout is approved as part of the proposal. It says which audiences get the new version, in what order, and whether this is a pilot. Switching the version on and off within the approved rollout needs no new approval. Going beyond it does. Who does the switching is up to the company.
+The rollout is approved as part of the proposal. It says which audiences get the new version, in what order, and whether this is a pilot. Switching the version on and off within the approved rollout needs no new approval. Going beyond it does, except for [switching off](#switching-off). Who does the switching is up to the company.
 
 Loom compares what is switched on with the approved rollout and points out any difference, but does not block it.
 
-Every partial rollout must end. The proposal says what ends it, such as a date or a result to reach. There are three outcomes:
+Every partial rollout must end. The proposal says what ends it, such as a date or a result to reach. There are four outcomes:
 
 - **Everyone gets it.** The earlier version is superseded.
 - **It is dropped.** The product owner [withdraws](proposals.md#withdrawing-an-agreed-change) the new version, and the earlier version is in effect for everyone again.
 - **The difference stays for good.** A new proposal turns it into one scenario with a variation.
+- **A newer version overtakes it.** The proposal for the newer version says whether the rollout continues until the newer version replaces it, or ends at once. If it ends at once, the earlier version is in effect for that audience until the newer one arrives. The overtaken version is superseded.
 
 If the end point passes without an outcome, Loom keeps pointing it out. Extending the rollout goes beyond what was approved, so it needs approval.
+
+### Switching off
+
+A version can be switched off at any time without approval, even after it has reached everyone. The earlier version is then in effect again, because that is what people get.
+
+This is temporary. Loom keeps pointing it out until one of two things happens: the version is switched on again, which needs no new approval, or a proposal makes the return to the earlier version permanent.
 
 ### Batches
 
