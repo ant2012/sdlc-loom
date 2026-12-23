@@ -1,7 +1,5 @@
 # SDLC Loom: concept
 
-Status: draft
-
 | Document | Covers |
 | --- | --- |
 | [Products and systems](products-and-systems.md) | Products, systems, modules, and how they relate |
@@ -13,9 +11,6 @@ Status: draft
 | [Evidence and drift](evidence.md) | Proof that software does what scenarios say |
 | [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
 | [Work tracking](work-tracking.md) | The boundary with the work tracker |
-| [Open questions](open-questions.md) | What is still to be settled |
-
-In these documents, "Proposed, not yet agreed" marks ideas that are still under discussion. Everything else is settled.
 
 ## Problem
 
@@ -44,11 +39,11 @@ People, and agents acting for them, draft and propose. They turn discussions int
 | User need | Records what a stakeholder asks for and why, in their own words |
 | Proposal | Suggests adding, changing, or retiring scenarios, moving them to other modules, or changing a contract, agreed as a whole |
 | Decision | Records the result of a proposal: the choice, its owner, rationale, rejected alternatives, and optionally [when to revisit it](proposals.md#revisiting-decisions) |
-| Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, and modules |
+| Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
 | Message | A [question, answer, opinion, approval, objection, or notification](people-and-agents.md#messages) about something in the model |
-| Evidence | Ties a scenario to the code, tests, and releases that support it |
+| Evidence | Shows that the software, and the people using it, do what a scenario says |
 
-Scenarios are the primary object. Expected behavior and current behavior are recorded separately, because they often differ.
+Scenarios are the primary object.
 
 ## Principles
 

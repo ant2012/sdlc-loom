@@ -14,7 +14,7 @@ Once a proposal is agreed, teams plan the work in their own tracker.
 
 ## References
 
-Loom is aware of the work tracker. Tickets refer to the scenarios they deliver, and Loom refers to the tickets, so either can be found from the other.
+Loom is aware of the work tracker. Tickets refer to the scenarios they deliver, or to the proposal if it changes no scenario, and Loom refers to the tickets, so either can be found from the other.
 
 Loom only reads the tracker: it shows progress from it, but never creates, moves, or closes tickets.
 
@@ -31,6 +31,6 @@ A closed ticket does not make a scenario verified. Only evidence does.
 
 ## Work without a scenario
 
-Loom shows work that refers to no scenario, but does not block it. The team lead decides whether the work changes expected behavior. If it does, it needs a proposal. If it does not, that is recorded and Loom does not raise it again.
+Loom shows work that refers to no scenario or proposal, but does not block it. The team lead decides whether the work changes expected behavior. If it does, it needs a proposal. If it does not, that is recorded and Loom does not raise it again.
 
 Fixing a bug needs no proposal, because it brings the software back to what the scenario already says. The ticket refers to that scenario.

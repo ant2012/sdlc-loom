@@ -7,22 +7,23 @@ Loom attaches to what a company already has. Companies understand these terms di
 | Side | Abstractions |
 | --- | --- |
 | Organization | Business domain, product, [business process](business-processes.md), person, team |
-| Software | System, system module, contract (API or event), repository |
+| Software | System, system module, contract (API or event) |
 | Work | Ticket, release |
 
-A business domain is an optional way to group products and business processes. No rules depend on it.
+Products and business processes can be children of a business domain. This is optional: either can exist without a domain. No rules depend on it.
 
 - Product and system are separate, and the relationship is many-to-many: a product can rely on several systems, and a system can serve several products. Neither contains the other.
 - Products can be related directly, not only through shared systems: one can be built on top of another, and products can be sold together.
 - Scenarios belong to the product side. They describe what the customer or the business can expect, whichever systems deliver it. Products expect them through [business processes](business-processes.md).
 - Delivery belongs to the system side. One scenario may need changes in several systems.
 - Tickets deliver scenarios but do not define them. The scenario remains after the ticket is closed.
-- Communication goes between people, directly or as a team. Evidence comes from repositories, tests, and releases.
 
 ```mermaid
 flowchart LR
     D[Decision] -->|shapes| S[Scenario]
-    B[Business process] -->|serves| P[Product]
+    N[Business domain] -.->|optional parent of| P[Product]
+    N -.->|optional parent of| B[Business process]
+    B -->|serves| P
     B -->|expects| S
     P -->|built on| P
     P ---|sold with| P

@@ -20,18 +20,19 @@ When someone joins a team, they get its defaults. When they leave, their default
 
 One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product, business process, or team, whatever the company calls them.
 
-## Kinds of responsibility
+## Kinds of links
 
-Each link says what kind of responsibility it is:
+Each link says what kind it is:
 
 | Kind | Meaning |
 | --- | --- |
 | Approves | A proposal cannot be agreed without them |
 | Delivers | They make the software do what the scenario says |
+| Has a stake | They depend on a business process or answer for its result. They are notified and can record user needs, but do not approve because of this link. See [Stakeholder](business-processes.md#stakeholder) |
 
 These are fixed, because Loom's rules depend on them. Companies can add their own kinds, which Loom only displays.
 
-Being asked for an opinion is not a responsibility. See [Opinions](proposals.md#opinions).
+Being asked for an opinion does not create a link. See [Opinions](proposals.md#opinions).
 
 ## Approval
 
@@ -45,7 +46,7 @@ Loom uses these links to find the people a proposal affects and notifies them, s
 
 ## Gaps
 
-Loom points out every product, business process, system, module, scenario, or anything else in the model that nobody is responsible for.
+Loom points out every product, business process, system, module, scenario, or anything else in the model that nobody is responsible for. Having a stake in something does not count as being responsible for it.
 
 - If nobody can approve something, a proposal that touches it cannot be agreed until someone is named.
 - Personal adjustments do not reduce what the team is responsible for. If they leave part of it with no one, Loom shows the team lead a gap inside the team. This does not block proposals, because the team lead can still approve.

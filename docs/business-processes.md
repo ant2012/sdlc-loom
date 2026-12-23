@@ -8,6 +8,7 @@ Some systems are used by customers, others by the company itself. Both are descr
 
 A business process is how a certain kind of work gets done, from start to finish. It can involve several systems, several groups of people, and manual steps.
 
+- A business process can be a child of a [business domain](products-and-systems.md), just like a product. This is optional.
 - A business process can use several systems, and a system can support several business processes.
 - A business process can serve several products, and it can differ from product to product. What is the same for all products is described once, in scenarios they share. Where a product differs, the difference is a variation of the shared scenario. If little is left in common, the product has its own scenario.
 - Loom shows which products a process serves and where it differs between them, so a change made for one product does not silently change the others.
@@ -39,7 +40,7 @@ There are two types of team:
 | Dev | Builds and changes the systems |
 | Business ops | Carries out the business process, using the systems |
 
-Stakeholders form business ops teams, which have team leads like any other team. The product owner is the intermediary between business ops teams and dev teams.
+Business ops teams have team leads like any other team. The product owner is the intermediary between business ops teams and dev teams.
 
 ```mermaid
 flowchart LR
@@ -58,7 +59,9 @@ Everything else about teams applies to both types: default responsibility, perso
 
 ## Stakeholder
 
-A stakeholder is a person or team that depends on a business process or answers for its result. Like product owner and team lead, this is a link to a particular thing, not a job title. Stakeholders are usually business ops teams and their members. Customers are stakeholders too.
+A stakeholder is any person or team that [has a stake](people-and-agents.md#kinds-of-links) in a business process: they depend on it or answer for its result. This is a link to a particular process, not a type of team or a job title. A dev team can have a stake in a process too.
+
+Business ops teams have a stake by default in the processes they carry out. Customers are stakeholders too.
 
 - Stakeholders say what they need and whether a scenario describes it correctly.
 - A stakeholder outside the business ops teams approves only if the product owner asks them to.
