@@ -27,9 +27,21 @@ Scenarios do not overlap: each expected behavior is described in exactly one sce
 
 A scenario that depends on behavior described elsewhere refers to that scenario instead of repeating it. This is the only link between scenarios.
 
-Loom checks every proposal for possible overlap with other scenarios that are agreed or in effect. The people approving the proposal decide whether an overlap is real. If it is not, that is recorded and Loom does not raise it again. If it is, it has to be resolved before the proposal is agreed, by referring to the existing scenario, sharing it, or changing it in the same proposal.
+Loom checks every proposal for possible overlap with other scenarios that are agreed or in effect, and with scenarios in other open proposals. The people approving the proposal decide whether an overlap is real. If it is not, that is recorded and Loom does not raise it again. If it is, it has to be resolved before the proposal is agreed, by referring to the other scenario, sharing it, or changing it in the same proposal.
 
 Concurrent proposals to change the same scenario are not an overlap. They are alternatives until one is agreed.
+
+## Sharing
+
+A product or business process joins an existing scenario through a proposal:
+
+- Its product owner approves, because it now expects this behavior. The leads of teams that have to change something for it approve as well.
+- The product owners who already share the scenario are notified. Their approval is not needed, because their behavior stays the same.
+- New evidence is needed only for the one that joins. Evidence for the others stays valid.
+
+From then on, its product owner approves changes to the scenario like the others.
+
+Leaving a shared scenario works in the same way. When the last one leaves, the scenario is [retired](proposals.md#retiring).
 
 ## Completeness
 

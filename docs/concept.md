@@ -8,7 +8,7 @@
 | [Scenarios](scenarios.md) | What a scenario is, overlap, and completeness |
 | [Proposals](proposals.md) | How scenarios are proposed, approved, changed, and retired |
 | [Delivery and rollout](delivery.md) | States, release, partial rollout, and replacing systems |
-| [Evidence and drift](evidence.md) | Proof that software does what scenarios say |
+| [Evidence and drift](evidence.md) | Proof that what scenarios say really happens, drift, and conflicts |
 | [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
 | [Work tracking](work-tracking.md) | The boundary with the work tracker |
 
@@ -37,8 +37,8 @@ People, and agents acting for them, draft and propose. They turn discussions int
 | --- | --- |
 | Scenario | Describes expected business behavior in language every role understands |
 | User need | Records what a stakeholder asks for and why, in their own words |
-| Proposal | Suggests adding, changing, or retiring scenarios, moving them to other modules, or changing a contract, agreed as a whole |
-| Decision | Records the result of a proposal: the choice, its owner, rationale, rejected alternatives, and optionally [when to revisit it](proposals.md#revisiting-decisions) |
+| Proposal | Suggests adding, changing, sharing, or retiring scenarios, moving them to other modules, or changing a contract, agreed as a whole |
+| Decision | Records the result of a proposal: the choice, who approved it, rationale, rejected alternatives, and optionally [when to revisit it](proposals.md#revisiting-decisions) |
 | Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
 | Message | A [question, answer, opinion, approval, objection, or notification](people-and-agents.md#messages) about something in the model |
 | Evidence | Shows that the software, and the people using it, do what a scenario says |

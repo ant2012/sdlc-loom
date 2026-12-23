@@ -34,3 +34,5 @@ A closed ticket does not make a scenario verified. Only evidence does.
 Loom shows work that refers to no scenario or proposal, but does not block it. The team lead decides whether the work changes expected behavior. If it does, it needs a proposal. If it does not, that is recorded and Loom does not raise it again.
 
 Fixing a bug needs no proposal, because it brings the software back to what the scenario already says. The ticket refers to that scenario.
+
+If no scenario describes the behavior yet, the bug can still be fixed. The correct behavior is then proposed as a scenario, so that it is covered from then on.

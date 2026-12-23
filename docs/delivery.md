@@ -8,11 +8,14 @@ Agreed and in effect are also different things. When a proposal is agreed, its v
 
 ## States
 
-Verified, released, and in effect are three separate things.
+Verified, released, adopted, and in effect are separate things.
 
 - **Verified:** the evidence shows that the software does what the scenario says.
 - **Released:** that software is in production, possibly switched off.
-- **In effect:** it is switched on, and customers or the business actually get this behavior.
+- **Adopted:** the business ops team is ready to work the new way, and its lead has confirmed it.
+- **In effect:** customers or the business actually get this behavior, whether it is verified or not.
+
+A version should be verified before it comes into effect. Loom does not block releases, so this is not guaranteed. If a version is in effect but not verified, Loom points it out as a problem, unless the missing evidence is [expected later](#evidence-that-comes-after-the-start).
 
 Verified and released are tracked for each module the scenario needs. They are independent: a module can be verified before it is released, or released switched off and verified in production.
 
@@ -26,7 +29,7 @@ flowchart LR
     V -.->|evidence no longer matches| I
 ```
 
-Each version of a scenario goes through these states. It is ready once every module it needs is both verified and released, apart from [evidence collected during a pilot](#evidence-collected-during-a-pilot). If a company does not switch behavior on separately, a version that becomes ready is in effect at once.
+Each version of a scenario goes through these states. It is ready once every module it needs is both verified and released, and every business ops team whose work it changes has adopted it. [Evidence that comes after the start](#evidence-that-comes-after-the-start) is not needed for this. If a company does not switch behavior on separately, a version comes into effect as soon as it is released everywhere and the business ops teams start working the new way.
 
 ```mermaid
 stateDiagram-v2
@@ -35,11 +38,15 @@ stateDiagram-v2
     Proposed --> InEffect: existing behavior approved
     Proposed --> Agreed: change approved
     Proposed --> Withdrawn
-    Agreed --> Ready: verified and released everywhere
+    Agreed --> Ready: modules ready, business ops teams have adopted it
     Agreed --> Superseded: newer version agreed first
     Ready --> InEffect: switched on for someone
+    Agreed --> InEffect: switched on before it is ready
     InEffect --> Ready: switched off for everyone
-    Ready --> Withdrawn: dropped after a trial
+    Agreed --> Withdrawn: cancelled
+    Ready --> Withdrawn: cancelled
+    InEffect --> Withdrawn: pilot dropped
+    Ready --> Superseded: newer version agreed first
     InEffect --> Superseded: replaced for everyone
     InEffect --> Retired: retirement approved, behavior switched off or removed
     Withdrawn --> [*]
@@ -53,7 +60,7 @@ New behavior is often switched on for some users first, tried as a pilot, or swi
 
 An audience is a group that gets the same behavior. It can be everyone.
 
-- **One version per audience.** For any audience, a scenario has at most one version in effect and at most one agreed version waiting to be delivered. Different audiences can have different versions at the same time.
+- **One version per audience.** For any audience, a scenario has at most one version in effect and at most one agreed version waiting to be delivered. Different audiences can have different versions at the same time. If audiences overlap, the proposal says which version applies to people who belong to both.
 - **Lasting differences are variations.** If two audiences are meant to get different behavior for good, that is one scenario with a variation, not two versions.
 
 Loom needs to know which version is switched on for which audience. It only reads this information and never switches anything itself.
@@ -65,7 +72,7 @@ Loom compares what is switched on with the approved rollout and points out any d
 Every partial rollout must end. The proposal says what ends it, such as a date or a result to reach. There are three outcomes:
 
 - **Everyone gets it.** The earlier version is superseded.
-- **It is dropped.** The new version is withdrawn, the reason is recorded, and the earlier version is in effect for everyone again.
+- **It is dropped.** The product owner [withdraws](proposals.md#withdrawing-an-agreed-change) the new version, and the earlier version is in effect for everyone again.
 - **The difference stays for good.** A new proposal turns it into one scenario with a variation.
 
 If the end point passes without an outcome, Loom keeps pointing it out. Extending the rollout goes beyond what was approved, so it needs approval.
@@ -74,9 +81,14 @@ If the end point passes without an outcome, Loom keeps pointing it out. Extendin
 
 Scenarios that were split or combined are switched together: an audience gets all the new scenarios of the batch or none of them. Other scenarios approved in one proposal can be rolled out one after another, if the approved rollout says so.
 
-### Evidence collected during a pilot
+### Evidence that comes after the start
 
-Some evidence can only be collected once real users get the new behavior. A scenario can say that certain evidence is collected during the pilot. Everything else must be verified before the version is switched on for the pilot audience, and the version cannot go to everyone until its evidence is full.
+Some evidence can only be collected once the version is in effect. The scenario says which evidence this is and when it is expected. Until then, Loom shows it as expected, not as a problem. There are two cases:
+
+- **Pilots.** Evidence that needs real users is collected during the pilot. All evidence should be full before the version goes to everyone.
+- **[Manual steps](evidence.md#manual-steps).** Their traces exist only once people work the new way.
+
+Everything else should be verified before the version is switched on. If expected evidence does not arrive in time, Loom points it out.
 
 ## Replacing a system
 
@@ -87,4 +99,4 @@ Scenarios do not depend on the systems that deliver them, so replacing or rewrit
 - **Moving gradually.** The old and new modules can deliver the same scenario at the same time for different audiences.
 - **Finishing.** The old system can be switched off once every scenario it delivered is taken over by other modules or retired. Loom shows what is left.
 
-Moving scenarios to other modules without changing them is a pure move. It is proposed like any other change, but only the leads of the teams involved approve it, for both the old and the new modules. Product owners are notified. Their approval is not needed, because what they approved stays the same.
+Moving scenarios to other modules without changing them is a pure move. It is proposed like any other change, but only the leads of the teams involved approve it: for the old and the new modules, and for any business ops team whose work changes with the new system. Product owners are notified. Their approval is not needed, because what they approved stays the same.

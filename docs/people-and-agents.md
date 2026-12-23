@@ -16,7 +16,9 @@ flowchart LR
     H -->|personal adjustment| X
 ```
 
-When someone joins a team, they get its defaults. When they leave, their defaults and adjustments end. Approvals they have already given still count; approvals still missing move to whoever takes over. If a team lead leaves, nobody can approve for the team until a new lead is named.
+When someone joins a team, they get its defaults. When they leave, their defaults and adjustments end. Approvals they have already given still count; approvals still missing and objections still open move to whoever takes over.
+
+If a team lead or product owner leaves, the approvals they delegated end too, and nobody can approve in their place until a successor is named.
 
 One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product, business process, or team, whatever the company calls them.
 
@@ -27,7 +29,7 @@ Each link says what kind it is:
 | Kind | Meaning |
 | --- | --- |
 | Approves | A proposal cannot be agreed without them |
-| Delivers | They make the software do what the scenario says |
+| Delivers | They make what the scenario says happen: dev teams through software, business ops teams through their work |
 | Has a stake | They depend on a business process or answer for its result. They are notified and can record user needs, but do not approve because of this link. See [Stakeholder](business-processes.md#stakeholder) |
 
 These are fixed, because Loom's rules depend on them. Companies can add their own kinds, which Loom only displays.
@@ -46,7 +48,7 @@ Loom uses these links to find the people a proposal affects and notifies them, s
 
 ## Gaps
 
-Loom points out every product, business process, system, module, scenario, or anything else in the model that nobody is responsible for. Having a stake in something does not count as being responsible for it.
+Loom points out every product, business process, system, module, scenario, or anything else in the model that nobody is responsible for, including manual steps that nobody carries out. Having a stake in something does not count as being responsible for it.
 
 - If nobody can approve something, a proposal that touches it cannot be agreed until someone is named.
 - Personal adjustments do not reduce what the team is responsible for. If they leave part of it with no one, Loom shows the team lead a gap inside the team. This does not block proposals, because the team lead can still approve.
@@ -72,6 +74,6 @@ An agent acts on behalf of a person or a team. There are no independent agents.
 
 An agent takes on the links of the person or team it acts for. It follows what they are responsible for, and when their responsibility changes, so does the agent's. It sees only what they may see; an agent acting for a team sees what the team as a whole may see, not what each member may see personally.
 
-An agent can draft, check, ask, and answer for them. It can also summarize a proposal and recommend whether to approve it. It can never approve: approval is always given by a person, because that is where someone takes responsibility.
+An agent can draft, check, ask, and answer for them. It can also summarize a proposal and recommend whether to approve it. It can never approve: approval is always given by a person, because that is where someone takes responsibility. For the same reason, it can only suggest that something is [not affected](proposals.md#impact-on-other-scenarios); a person confirms it.
 
 Whatever an agent does shows both the agent and who it acts for, so people always know whether they are dealing with a person or an agent, and the history stays clear.

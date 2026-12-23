@@ -25,7 +25,7 @@ A business process is how a certain kind of work gets done, from start to finish
 
 - Every business process has at least one product owner, who approves its scenarios.
 - A business process can have several product owners, however many products it serves.
-- The owner of a product that the process serves also approves, but only the scenarios that product shares.
+- The owner of a product that the process serves also approves, but only the scenarios that apply to that product.
 
 Product owners can share responsibility for the whole process or divide its scenarios between them. A scenario needs approval from every product owner responsible for it.
 
@@ -37,8 +37,8 @@ There are two types of team:
 
 | Type | Does |
 | --- | --- |
-| Dev | Builds and changes the systems |
-| Business ops | Carries out the business process, using the systems |
+| Dev | Delivers scenarios by building and changing the systems |
+| Business ops | Delivers scenarios by carrying out the business process, using the systems |
 
 Business ops teams have team leads like any other team. The product owner is the intermediary between business ops teams and dev teams.
 
@@ -53,7 +53,9 @@ flowchart LR
     S -->|delivered by| M
 ```
 
-Each lead approves for their own team. The dev lead approves that the team will deliver a change. The business ops lead approves that the team will work this way. The business ops lead's approval is needed when a scenario changes what the business ops team does. Otherwise the business ops team is only notified.
+The rule is the same for both types: the lead of every team that has to change its software or its work must approve. The dev lead approves that the team will build it, and the business ops lead approves that the team will work this way. Other teams that deliver the scenario are only notified.
+
+A team can deliver a whole process or only some of its scenarios, so different teams can carry out different steps.
 
 Everything else about teams applies to both types: default responsibility, personal adjustments, delegation, and gaps.
 
@@ -82,6 +84,7 @@ A user need is an object of its own. It records what a stakeholder asks for and 
 - A user need is not a ticket. It says what is wanted, not what work is planned.
 - One user need can lead to several proposals, and one proposal can answer several user needs.
 - A user need needs no approval. The product owner takes it up in a proposal or declines it, and a reason is recorded for declining.
+- If a proposal is withdrawn or its new version is dropped, the user needs it was meant to answer are unanswered again.
 - Customers do not use Loom, so someone in the company records their needs for them. Such a need never identifies the customer, because nothing in Loom may expose [production data](evidence.md#production-data).
 
 ## Support for the product owner

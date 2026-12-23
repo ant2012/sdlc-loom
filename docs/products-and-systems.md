@@ -51,7 +51,7 @@ Wherever these documents say module, they mean the whole system if it has no mod
 A contract is what a module promises to the modules that use it. A scenario is a promise to the business; a contract is a promise between teams that makes scenarios possible.
 
 - The team responsible for a module is responsible for its contracts.
-- Loom knows which modules use a contract, and through them, which scenarios depend on it. If it cannot tell whether a module is affected by a change, it treats it as affected.
+- Loom knows which modules use a contract, and through them, which scenarios depend on it. If it cannot tell whether a module is affected by a change, it treats it as affected until the lead of the team responsible for that module confirms that it is not. As with [scenarios](proposals.md#impact-on-other-scenarios), that answer is not evidence.
 - If a contract change does not affect the modules that use it, nobody has to approve it.
 - If it does, the change needs a proposal, even if no scenario changes. The leads of all affected teams approve it, because their teams have to adapt. Product owners are notified, as with a [pure move](delivery.md#replacing-a-system).
 - If a scenario changes too, it is part of the same proposal, with the usual approvals.
