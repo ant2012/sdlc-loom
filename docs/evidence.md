@@ -4,7 +4,17 @@ Part of the [SDLC Loom concept](concept.md).
 
 ## Full evidence
 
-Evidence is full when the expected outcome and every variation are covered in every related product and module. What would prove each of them is settled in the [scenario](scenarios.md#completeness).
+Evidence is full when the expected outcome and every variation are covered in every related business process, product, and module. What would prove each of them is settled in the [scenario](scenarios.md#completeness).
+
+A change proposal must describe how each piece of evidence will be obtained. Without that, the proposal is incomplete and cannot be agreed.
+
+## Manual steps
+
+Manual steps are proven in the same way as anything else. Actions that people take in a system can always be tracked, so the proposal names the trace that shows the step was done. If a step happens outside any system, the proposal says where its result is recorded, or adds a place to record it.
+
+Loom records that the trace exists, never the [production data](#production-data) in it.
+
+The only exception is [existing behavior](starting-coverage.md#two-kinds-of-scenario). It is described as it is, so it may include a manual step that leaves no trace. The scenario can still be approved, but the step is explicitly marked as having no evidence until a change proposal adds a trace.
 
 ## Drift
 
@@ -14,7 +24,7 @@ Evidence belongs to a specific version of a module, or of the whole system if it
 
 This depends on precise relationships: a scenario is linked to the modules that deliver it, not only to the system.
 
-If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and the owner of every product that uses it. They either fix the software, which needs no proposal, or propose a change to the scenario. Until then the scenario stays in effect and the mismatch stays visible.
+If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a change to the scenario. Until then the scenario stays in effect and the mismatch stays visible.
 
 Loom shows the mismatch but does not block anything. Whether to stop a release is up to the company.
 

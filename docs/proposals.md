@@ -24,8 +24,9 @@ A decision is the recorded result of a proposal: what was chosen, why, and what 
 
 A scenario is agreed when everyone whose approval is needed has approved it:
 
-- the product owner, who approves what should happen;
+- the product owner, who approves what should happen; if there are [several](business-processes.md#approval), because of shared products or a shared process, each one must approve;
 - the team lead, who approves that the team will deliver it; if several teams deliver it, the lead of each one must approve;
+- the business ops lead, if the scenario changes [how the team works](business-processes.md#dev-and-business-ops-teams);
 - anyone the product owner or team lead asks to approve as well.
 
 The team lead normally asks the team to make this choice together. Which members must also approve is up to the team lead. A product owner can ask others to approve in the same way.

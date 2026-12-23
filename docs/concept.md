@@ -5,12 +5,13 @@ Status: draft
 | Document | Covers |
 | --- | --- |
 | [Products and systems](products-and-systems.md) | Products, systems, modules, and how they relate |
+| [Business processes](business-processes.md) | Processes, dev and business ops teams, stakeholders, and user needs |
 | [People and agents](people-and-agents.md) | Teams, responsibility, approval, and agents |
 | [Scenarios](scenarios.md) | What a scenario is, overlap, and completeness |
 | [Proposals](proposals.md) | How scenarios are proposed, approved, changed, and retired |
 | [Delivery and rollout](delivery.md) | States, release, partial rollout, and replacing systems |
 | [Evidence and drift](evidence.md) | Proof that software does what scenarios say |
-| [Starting coverage](starting-coverage.md) | Describing products that already exist |
+| [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
 | [Work tracking](work-tracking.md) | The boundary with the work tracker |
 | [Open questions](open-questions.md) | What is still to be settled |
 
@@ -24,7 +25,7 @@ The problem is sharpest where products share systems. Different products can exp
 
 ## Role
 
-Loom actively helps shape the product; it is not just a record of what people already wrote down.
+Loom actively helps shape products and business processes; it is not just a record of what people already wrote down.
 
 Loom itself checks and notifies. It:
 
@@ -40,9 +41,10 @@ People, and agents acting for them, draft and propose. They turn discussions int
 | Object | Purpose |
 | --- | --- |
 | Scenario | Describes expected business behavior in language every role understands |
+| User need | Records what a stakeholder asks for and why, in their own words |
 | Proposal | Suggests adding, changing, or retiring scenarios, or moving them to other modules, agreed as a whole |
 | Decision | Records the result of a proposal: the choice, its owner, rationale, rejected alternatives, and when to revisit it |
-| Relationship | Links people, teams, products, scenarios, decisions, systems, and modules |
+| Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, and modules |
 | Communication | A typed message between people, teams, or agents: proposal, question, objection, approval, notification, evidence |
 | Evidence | Ties a scenario to the code, tests, and releases that support it |
 

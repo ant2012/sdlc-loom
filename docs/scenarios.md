@@ -23,7 +23,7 @@ All scenarios are visible to everyone in the company, so anyone, or an agent act
 
 ## No overlap
 
-Scenarios do not overlap: each expected behavior is described in exactly one scenario. Several products can share a scenario. A change to a shared scenario needs approval from the owner of every product that shares it.
+Scenarios do not overlap: each expected behavior is described in exactly one scenario. Several business processes and products can share a scenario. A change to it needs approval from every [product owner responsible](business-processes.md#approval) for it.
 
 A scenario that depends on behavior described elsewhere refers to that scenario instead of repeating it. This is the only link between scenarios.
 
@@ -35,8 +35,8 @@ Concurrent proposals to change the same scenario are not an overlap. They are al
 
 Whether evidence is enough is settled by the scenario itself, not judged after delivery. For full evidence to be possible, the scenario must:
 
-- be detailed enough to show, for the expected outcome and every variation, what would prove it;
-- have its relationships to products and modules well identified, so it is clear where each piece of evidence comes from.
+- be detailed enough to show, for the expected outcome and every variation, what would prove it and [how that evidence is obtained](evidence.md);
+- have its relationships to business processes, products, and modules well identified, so it is clear where each piece of evidence comes from.
 
 Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships. The people approving the proposal decide whether each one is a real problem. If it is not, that is recorded and Loom does not raise it again.
 

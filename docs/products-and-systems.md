@@ -6,13 +6,13 @@ Loom attaches to what a company already has. Companies understand these terms di
 
 | Side | Abstractions |
 | --- | --- |
-| Organization | Business domain, product, person, team |
+| Organization | Business domain, product, [business process](business-processes.md), person, team |
 | Software | System, system module, contract (API or event), repository |
 | Work | Initiative, epic, ticket, release |
 
 - Product and system are separate, and the relationship is many-to-many: a product can rely on several systems, and a system can serve several products. Neither contains the other.
 - Products can be related directly, not only through shared systems: one can be built on top of another, and products can be sold together.
-- Scenarios belong to the product side. They describe what the customer or the business can expect, whichever systems deliver it.
+- Scenarios belong to the product side. They describe what the customer or the business can expect, whichever systems deliver it. Products expect them through [business processes](business-processes.md).
 - Delivery belongs to the system side. One scenario may need changes in several systems.
 - Tickets deliver scenarios but do not define them. The scenario remains after the ticket is closed.
 - Communication goes between people, directly or as a team. Evidence comes from repositories, tests, and releases.
@@ -20,7 +20,8 @@ Loom attaches to what a company already has. Companies understand these terms di
 ```mermaid
 flowchart LR
     D[Decision] -->|shapes| S[Scenario]
-    P[Product] -->|expects| S
+    B[Business process] -->|serves| P[Product]
+    B -->|expects| S
     P -->|built on| P
     P ---|sold with| P
     S -->|delivered by| M[System module]

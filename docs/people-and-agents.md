@@ -4,7 +4,7 @@ Part of the [SDLC Loom concept](concept.md).
 
 ## Teams and responsibility
 
-A team is just a group of people. The basic link is between a person and anything in the model: a product, a scenario, a decision, a system, a module, or a contract. A team can hold the same link.
+A team is just a group of people. There are two types of team, dev and business ops, described in [Business processes](business-processes.md#dev-and-business-ops-teams). The basic link is between a person and anything in the model: a product, a business process, a scenario, a decision, a system, a module, or a contract. A team can hold the same link.
 
 A team's responsibility is the default for its members. Within the team, each person's responsibility can be adjusted: added, narrowed, or removed. Only these differences need to be recorded.
 
@@ -18,7 +18,7 @@ flowchart LR
 
 When someone joins a team, they get its defaults. When they leave, their defaults and adjustments end. Approvals they have already given still count; approvals still missing move to whoever takes over. If a team lead leaves, nobody can approve for the team until a new lead is named.
 
-One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product or team, whatever the company calls them.
+One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product, business process, or team, whatever the company calls them.
 
 ## Kinds of responsibility
 
@@ -45,7 +45,7 @@ Loom uses these links to find the people a proposal affects and notifies them, s
 
 ## Gaps
 
-Loom points out every product, system, module, scenario, or anything else in the model that nobody is responsible for.
+Loom points out every product, business process, system, module, scenario, or anything else in the model that nobody is responsible for.
 
 - If nobody can approve something, a proposal that touches it cannot be agreed until someone is named.
 - Personal adjustments do not reduce what the team is responsible for. If they leave part of it with no one, Loom shows the team lead a gap inside the team. This does not block proposals, because the team lead can still approve.
