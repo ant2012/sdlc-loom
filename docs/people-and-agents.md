@@ -42,7 +42,7 @@ Approving is the exception to team defaults: when a team's approval is needed, t
 
 Team leads and product owners can delegate approval for a particular thing to someone else. That person's approval then counts as theirs. Whoever delegates stays accountable and can take the delegation back at any time.
 
-If several people approve the same thing, all of them must approve.
+Which approvals a proposal needs is described in [Who approves what](proposals.md#who-approves-what).
 
 Loom uses these links to find the people a proposal affects and notifies them, so its author does not have to know whom to ask.
 
@@ -72,7 +72,7 @@ Every message belongs to something in the model, such as a proposal, a scenario,
 
 An agent acts on behalf of a person or a team. There are no independent agents.
 
-An agent takes on the links of the person or team it acts for. It follows what they are responsible for, and when their responsibility changes, so does the agent's. It sees only what they may see; an agent acting for a team sees what the team as a whole may see, not what each member may see personally.
+An agent takes on the links of the person or team it acts for. It follows what they are responsible for, and when their responsibility changes, so does the agent's. All scenarios are visible to everyone, but other information may be restricted. An agent sees only what the person or team may see; an agent acting for a team sees what the team as a whole may see, not what each member may see personally.
 
 An agent can draft, check, ask, and answer for them. It can also summarize a proposal and recommend whether to approve it. It can never approve: approval is always given by a person, because that is where someone takes responsibility. For the same reason, it can only suggest that something is [not affected](proposals.md#impact-on-other-scenarios); a person confirms it.
 

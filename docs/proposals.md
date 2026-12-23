@@ -20,46 +20,61 @@ What follows is described in [Delivery and rollout](delivery.md).
 
 The author can withdraw a proposal that is not agreed yet. A withdrawn proposal is kept with the reason it was withdrawn, so the same idea is not discussed again from the start.
 
-A decision is the recorded result of a proposal: what was chosen, why, and what was rejected. It does not change on its own. Changing a decision takes a new proposal, and the earlier decision is kept as history.
+## Who approves what
+
+One rule covers everything that is shared: a product owner approves a change if it changes what their product or business process gets. A team lead approves if their team has to change its software or its work. The others are notified.
+
+| Situation | Approve | Notified |
+| --- | --- | --- |
+| New, changed, split, combined, or retired scenario | Product owners of the process and of every product that gets something different; leads of every team that has to change its software or its work | Other product owners who share it; other teams that deliver it; stakeholders |
+| Existing behavior described as a scenario | Product owners responsible for it; leads of the teams that deliver it | Stakeholders |
+| Change to one product's variation of a shared scenario | Product owners of the process and of that product; leads of teams that have to change something | Other product owners who share it |
+| [Joining or leaving](scenarios.md#sharing) a shared scenario | Product owners of the process and of the one that joins or leaves; leads of teams that have to change something | Other product owners who share it |
+| [Pure move](delivery.md#replacing-a-system) | Leads of the old and new modules, and of business ops teams whose work changes | Product owners |
+| [Contract change](products-and-systems.md#contracts) that affects other teams | Leads of all affected teams | Product owners |
+| Going beyond an approved [rollout](delivery.md#partial-rollout) | The same people as for the change itself | The same people as for the change itself |
+| [Withdrawing](delivery.md#withdrawing) an agreed change | All product owners who had to approve it; for pure moves and contract changes, the team leads who approved it | Team leads and stakeholders |
+| [Switching off](delivery.md#switching-off), or on again | Nobody | Product owners and team leads |
+
+If several people are responsible for the same thing, all of them must approve. Approval can be [delegated](people-and-agents.md#approval).
 
 ## Agreement
 
-A scenario is agreed when everyone whose approval is needed has approved it:
+A proposal is agreed when everyone whose approval is needed has approved it.
 
-- the product owner, who approves what should happen; if there are [several](business-processes.md#approval), because of shared products or a shared process, each one must approve;
-- the lead of every team that has to change its software or its work to deliver it, whether it is a [dev or a business ops team](business-processes.md#dev-and-business-ops-teams);
-- anyone the product owner or team lead asks to approve as well.
+- Loom shows who has approved, whose approval is still missing, and who objected and why. It can remind people, but silence never counts as approval.
+- The team lead normally asks the team to make this choice together.
+- A product owner or team lead can ask others to approve as well. Whoever asked can take the request back. The approval is then no longer needed, and an objection from that person no longer holds up the proposal.
+- Only someone whose approval is needed can object. An objection holds up the proposal until the person who raised it withdraws it. Anyone else can ask questions or give an [opinion](#opinions).
+- If the content of a proposal is revised, approvals already given must be confirmed again.
 
-The team lead normally asks the team to make this choice together. Which members must also approve is up to the team lead. A product owner can ask others to approve in the same way.
-
-Two kinds of proposal leave scenarios unchanged and need approval only from the leads of the teams affected: a [pure move](delivery.md#replacing-a-system), where only the modules that deliver the scenarios change, and a [contract change](products-and-systems.md#contracts) that affects other teams.
-
-Loom shows who has approved, whose approval is still missing, and who objected and why. It can remind people, but silence never counts as approval.
-
-If the content of a proposal is revised, approvals already given must be confirmed again. Only someone whose approval is needed can object. An objection holds up the proposal until the person who raised it withdraws it. Anyone else can ask questions or give an [opinion](#opinions).
-
-[Joining or leaving a shared scenario](scenarios.md#sharing) does not need approval from the product owners who already share it.
+A decision is the recorded result of a proposal: what was chosen, why, and what was rejected. It does not change on its own. Changing a decision takes a new proposal, and the earlier decision is kept as history.
 
 ## Changes
 
 An agreed scenario is changed through a proposal. A scenario can have several proposals open at the same time. Loom shows everyone involved in one of them the others, so nobody approves a proposal without knowing about the alternatives.
 
-Each proposal goes through agreement on its own, with its own approvals. When one is agreed, the others for the same scenario stay open but are now compared with the newly agreed version, and approvals already given to them must be confirmed again. Loom also repeats its checks for overlap and impact on them.
+Each proposal goes through agreement on its own. When one is agreed, the others for the same scenario stay open but are now compared with the newly agreed version, and approvals already given to them must be confirmed again. Loom also repeats its checks for overlap and impact on them.
 
-If a scenario is in a [partial rollout](delivery.md#partial-rollout), a proposal to change it says what happens to that rollout: it continues until the new version replaces it, or ends when the new version is agreed. If the version a proposal builds on is dropped, approvals already given to the proposal must be confirmed again.
+If a scenario is in a [partial rollout](delivery.md#partial-rollout), a proposal to change it says what happens to that rollout: it continues until the new version replaces it, or ends when the new version is agreed.
 
-A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole, once everyone needed has approved. If part of it is ready sooner, its author can split it into separate proposals.
+A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole. If part of it is ready sooner, its author can split it into separate proposals.
+
+If the version a proposal or an agreed change builds on is dropped or withdrawn, approvals already given to it must be confirmed again. An agreed change counts as a proposal until they are.
 
 ## Impact on other scenarios
 
-When a scenario changes, Loom checks the scenarios that refer to it, and there are two outcomes:
+When a scenario is added, changed, or retired, Loom checks the scenarios that refer to it and the scenarios delivered by the same modules. There are two outcomes:
 
-- **Not affected.** The referring scenario still holds as written. Nobody is asked anything.
-- **Affected.** The referring scenario has to change too. It becomes part of the proposal, and the people who approve it must approve the proposal.
+- **Not affected.** The other scenario still holds as written. Nobody is asked anything.
+- **Affected.** The other scenario has to change too. It becomes part of the proposal, and the people who approve it must approve the proposal.
 
 So nobody is asked about a change only because they are nearby. Either their scenario changes and their approval is needed, or it does not.
 
-Loom works this out mainly by analyzing the code and the relationships between scenarios and modules. If it cannot tell, it treats the scenario as affected until everyone whose approval would be needed for that scenario confirms that it is not. An agent can analyze and suggest the answer, but a person has to confirm it, because the answer makes their approval unnecessary.
+Loom works this out mainly by analyzing the code and the relationships between scenarios and modules. If it cannot tell, the link between the scenarios decides what happens:
+
+- **The other scenario refers to the changed one.** Loom treats it as affected until everyone whose approval would be needed for it confirms that it is not. An agent can analyze and suggest the answer, but a person has to confirm it, because the answer makes their approval unnecessary.
+- **They only share a module.** Loom shows the possible impact to the product owners of both, but this does not hold up the proposal. Once the module changes, the evidence of the other scenario has to be [renewed](evidence.md#drift), so a real problem still comes to light.
 
 Not being able to tell can be common, especially before there is any code. It happens when:
 
@@ -79,7 +94,7 @@ Anyone can give an opinion on a proposal, and a product owner or team lead can a
 - a missing opinion does not block the proposal;
 - whoever asked stays responsible for the approval and decides what to do with the opinion.
 
-If the person's agreement is really needed, approval is [delegated](people-and-agents.md#approval) to them, or they are asked to approve as well.
+If the person's agreement is really needed, approval is delegated to them, or they are asked to approve as well.
 
 ## Revisiting decisions
 
@@ -91,24 +106,8 @@ They either confirm the decision, with a new date or condition if needed, or ope
 
 ## Splitting and combining
 
-Scenarios can be split or combined. The old and new scenarios form one batch: they are approved together in one proposal, and replaced together for each [audience](delivery.md#batches). The old scenarios stay in effect until all the new ones can replace them, so expected behavior is never missing or described twice.
-
-## Withdrawing an agreed change
-
-An agreed change can be withdrawn until it is in effect for everyone, including during a pilot. This only goes back to what is already in effect, so it needs no new proposal:
-
-- A change is withdrawn as a whole, as it was agreed. All product owners who had to approve it must agree. Pure moves and contract changes are withdrawn by the team leads who approved them.
-- To withdraw only a part, someone makes a new proposal with what should remain, and the people it affects approve it. A [batch](#splitting-and-combining) of split or combined scenarios can only be withdrawn whole.
-- Parts that are already in effect for everyone stay as they are.
-- The reason is recorded with the decision.
-- The team leads and stakeholders are notified, and the [user needs](business-processes.md#user-need) the change was meant to answer are unanswered again.
-- A team lead cannot withdraw a change to a scenario alone. If the team can no longer deliver, the lead raises it with the product owner.
-- If other agreed changes build on it, approvals given to them must be confirmed again.
-
-Whenever approvals of an agreed change must be confirmed again, it counts as a proposal until they are.
-
-Once a version is in effect for everyone, going back for good is a change like any other and needs a proposal. It can still be [switched off](delivery.md#switching-off) at any time.
+Scenarios can be split or combined. The old and new scenarios form one batch: they are approved together in one proposal, and replaced together for each [audience](delivery.md#audiences). The old scenarios stay in effect until all the new ones can replace them, so expected behavior is never missing or described twice.
 
 ## Retiring
 
-A scenario that is no longer wanted is retired through a proposal, with the same approval process. It stays in effect until the behavior is switched off for everyone or removed from the software, and is then kept as history. If the behavior is only switched off, Loom keeps pointing out the leftover code until it is removed, because it could be switched on again.
+A scenario that is no longer wanted is retired through a proposal. It stays in effect until the behavior is switched off for everyone or removed from the software, and is then kept as history. If the behavior is only switched off, Loom keeps pointing out the leftover code until it is removed, because it could be switched on again.

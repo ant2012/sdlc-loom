@@ -25,7 +25,7 @@ Loom checks whether tickets and scenarios are aligned, and points out where they
 - an agreed scenario that no ticket delivers;
 - a ticket that describes something different from the scenario it refers to;
 - an open ticket that refers to a version that was superseded, withdrawn, or retired, unless it removes leftover code;
-- a closed ticket whose scenario has no full evidence, apart from evidence that is [expected later](delivery.md#evidence-that-comes-after-the-start).
+- a scenario whose tickets are all closed but whose evidence is not full, apart from evidence that is [expected later](delivery.md#evidence-that-comes-after-the-start).
 
 A closed ticket does not make a scenario verified. Only evidence does.
 

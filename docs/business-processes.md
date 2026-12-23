@@ -21,13 +21,13 @@ A business process is how a certain kind of work gets done, from start to finish
 - The only difference is who takes part: customers in an external process, business ops teams in an internal one. Many processes have both.
 - A process that serves no product serves the company itself.
 
-## Approval
+## Product owners
 
-- Every business process has at least one product owner, who approves its scenarios.
-- A business process can have several product owners, however many products it serves.
-- The owner of a product that the process serves also approves, but only the scenarios that apply to that product.
+- Every business process has at least one product owner. It can have several, however many products it serves.
+- Product owners can share responsibility for the whole process or divide its scenarios between them.
+- The owner of a product that the process serves is responsible only for the scenarios that apply to that product.
 
-Product owners can share responsibility for the whole process or divide its scenarios between them. A scenario needs approval from every product owner responsible for it.
+Which of them approve a change is described in [Who approves what](proposals.md#who-approves-what).
 
 Loom does not restrict the size of a business process or how many product owners it has. It can suggest splitting a process, but the product owners decide.
 
@@ -53,7 +53,7 @@ flowchart LR
     S -->|delivered by| M
 ```
 
-The rule is the same for both types: the lead of every team that has to change its software or its work must approve. The dev lead approves that the team will build it, and the business ops lead approves that the team will work this way. Other teams that deliver the scenario are only notified.
+The approval rule is the same for both types. The dev lead approves that the team will build a change, and the business ops lead approves that the team will work this way.
 
 A team can deliver a whole process or only some of its scenarios, so different teams can carry out different steps.
 
@@ -66,7 +66,7 @@ A stakeholder is any person or team that [has a stake](people-and-agents.md#kind
 Business ops teams have a stake by default in the processes they carry out. Customers are stakeholders too.
 
 - Stakeholders say what they need and whether a scenario describes it correctly.
-- A stakeholder outside the business ops teams approves only if the product owner asks them to.
+- A stakeholder outside the business ops teams approves only if a product owner or team lead asks them to.
 - When stakeholders need different things, the product owner aligns them.
 
 Customers and stakeholders inside the company go through the same flow, with two differences:
@@ -74,7 +74,7 @@ Customers and stakeholders inside the company go through the same flow, with two
 | | Inside the company | Customers |
 | --- | --- | --- |
 | Use Loom | Yes, they record their own needs and are notified | No, someone in the company does this for them |
-| Approve | If the product owner asks them to; business ops leads also when a scenario changes how their team works | Never |
+| Approve | If a product owner or team lead asks them to; business ops leads also when a scenario changes how their team works | Never |
 
 ## User need
 
@@ -100,6 +100,6 @@ Loom helps the product owner to:
 - remember user needs that nobody has answered, because silence never declines a need;
 - show stakeholders what happened to their user needs: proposed, agreed, in effect, or declined and why.
 
-When a scenario comes into effect, Loom notifies everyone whose need it answers, or whoever recorded the need for a customer. If it is in effect only for some [audiences](delivery.md#partial-rollout), the notification says which. If it did not really solve the need, they record a new one.
+When a scenario comes into effect, Loom notifies everyone whose need it answers, or whoever recorded the need for a customer. If it is in effect only for some [audiences](delivery.md#audiences), the notification says which. If it did not really solve the need, they record a new one.
 
 Loom only checks and notifies. The product owner, or an agent acting for them, drafts proposals from user needs. Loom does not prioritize user needs: that is up to the product owner, and planning stays in the [work tracker](work-tracking.md).

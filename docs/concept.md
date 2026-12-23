@@ -5,9 +5,9 @@
 | [Products and systems](products-and-systems.md) | Products, systems, modules, and how they relate |
 | [Business processes](business-processes.md) | Processes, dev and business ops teams, stakeholders, and user needs |
 | [People and agents](people-and-agents.md) | Teams, responsibility, approval, messages, and agents |
-| [Scenarios](scenarios.md) | What a scenario is, overlap, and completeness |
-| [Proposals](proposals.md) | How scenarios are proposed, approved, changed, and retired |
-| [Delivery and rollout](delivery.md) | States, release, partial rollout, and replacing systems |
+| [Scenarios](scenarios.md) | What a scenario is, overlap, sharing, and completeness |
+| [Proposals](proposals.md) | Who approves what, and how scenarios are changed and retired |
+| [Delivery and rollout](delivery.md) | Audiences, states, partial rollout, going back, and replacing systems |
 | [Evidence and drift](evidence.md) | Proof that what scenarios say really happens, drift, and conflicts |
 | [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
 | [Work tracking](work-tracking.md) | The boundary with the work tracker |
@@ -30,6 +30,39 @@ Loom itself checks and notifies. It:
 - shows the impact of a proposal before anyone approves it.
 
 People, and agents acting for them, draft and propose. They turn discussions into scenarios, ask questions, and suggest changes. Loom never makes a proposal itself, and nothing is agreed until the people responsible approve it.
+
+## How it works
+
+```mermaid
+flowchart LR
+    N[User need] --> P[Proposal]
+    P --> I[Impact is worked out]
+    I --> A[People approve]
+    A --> D[Teams deliver]
+    D --> V[Evidence shows it works]
+    V --> E[In effect]
+    E -.->|drift or a new need| P
+```
+
+1. Someone records what they [need](business-processes.md#user-need), or goes straight to a proposal.
+2. A [proposal](proposals.md) describes what should happen as one or more [scenarios](scenarios.md).
+3. Loom works out what else the proposal affects and finds the people involved.
+4. Everyone [whose approval is needed](proposals.md#who-approves-what) approves. The proposal is agreed, and the decision is recorded.
+5. Teams plan the work in their own [tracker](work-tracking.md) and [deliver](delivery.md) it.
+6. [Evidence](evidence.md) shows that what the scenario says really happens.
+7. The new version comes into effect, for everyone at once or for one audience after another.
+8. Loom keeps watching. If the software or the work drifts away from the scenario, it tells the people responsible.
+
+What already exists is [described first](starting-coverage.md) in the same way, so that Loom can find impact from the start.
+
+| Term | Meaning |
+| --- | --- |
+| Version | One state of a scenario. Every agreed change creates a new one |
+| Audience | A group that gets the same behavior |
+| Agreed | Everyone whose approval is needed has approved |
+| Verified | The evidence is full |
+| In effect | People actually get this behavior |
+| Drift | What really happens no longer matches the version in effect |
 
 ## Core objects
 

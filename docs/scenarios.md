@@ -13,6 +13,21 @@ It is not a requirement, a ticket, or a UI flow. It stays true even if the softw
 
 A scenario says what should happen. A decision says why it was settled that way. One decision can shape many scenarios, so a proposal to change it shows which ones to revisit.
 
+## Two kinds of scenario
+
+A proposed scenario is one of two kinds. Both go through the same process, and [the same kinds of people](proposals.md#who-approves-what) approve them.
+
+| | Existing behavior | Change |
+| --- | --- | --- |
+| Says | This is how it works today | This is how it should work |
+| Once approved | In effect at once | Agreed, then [delivered](delivery.md) and put into effect |
+
+If existing behavior should be different, it is approved as it is, and then changed through a proposal of the other kind.
+
+A scenario for existing behavior keeps a reference to what it was taken from. The approver can check that source, and it counts as the scenario's first evidence.
+
+Existing behavior is not only described at the start. If it is found later without a scenario, it is proposed in the same way.
+
 ## Size
 
 Loom does not restrict the size of a scenario. It can suggest splitting or combining scenarios, but the people who write them decide.
@@ -23,7 +38,7 @@ All scenarios are visible to everyone in the company, so anyone, or an agent act
 
 ## No overlap
 
-Scenarios do not overlap: each expected behavior is described in exactly one scenario. Several business processes and products can share a scenario. A change to it needs approval from every [product owner responsible](business-processes.md#approval) for it.
+Scenarios do not overlap: each expected behavior is described in exactly one scenario. Several business processes and products can share a scenario.
 
 A scenario that depends on behavior described elsewhere refers to that scenario instead of repeating it. This is the only link between scenarios.
 
@@ -33,15 +48,13 @@ Concurrent proposals to change the same scenario are not an overlap. They are al
 
 ## Sharing
 
-A product or business process joins an existing scenario through a proposal:
+A product or business process joins an existing scenario through a proposal. The product owners who already share it are only [notified](proposals.md#who-approves-what), because their behavior stays the same. New evidence is needed only for the one that joins. Evidence for the others stays valid.
 
-- Its product owner approves, because it now expects this behavior. The leads of teams that have to change something for it approve as well.
-- The product owners who already share the scenario are notified. Their approval is not needed, because their behavior stays the same.
-- New evidence is needed only for the one that joins. Evidence for the others stays valid.
+Where a product needs something different, it has a variation of the shared scenario. Changing only that variation does not need approval from the other product owners either.
 
-The one that joins is treated as an [audience](delivery.md#partial-rollout) of its own. Once the proposal is agreed, the scenario is waiting to be delivered there, and it comes into effect there when it is. Nothing changes for the others.
+The one that joins is treated as an [audience](delivery.md#audiences) of its own. Once the proposal is agreed, the scenario is waiting to be delivered there, and it comes into effect there when it is. If the one that joins already behaves as the scenario says, the scenario is in effect there as soon as the proposal is agreed. Nothing changes for the others.
 
-If a newer version of the scenario is already agreed but not in effect yet, the product owner who joins approves that version too. From then on, they approve changes to the scenario like the others.
+If a newer version of the scenario is already agreed but not in effect yet, the product owner who joins approves that version too, and the proposal says which one of the two is delivered there first. From then on, they approve changes to the scenario like the others.
 
 Leaving a shared scenario works in the same way. The scenario stays in effect for the one that leaves until its behavior is switched off or removed there. When the last one leaves, the scenario is [retired](proposals.md#retiring).
 
