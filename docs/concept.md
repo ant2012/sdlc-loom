@@ -6,6 +6,17 @@ Status: draft
 
 In a company with many products and teams, the link between what was intended, what was decided, and what was built gets lost. Decisions live in meetings and chats, affected teams find out late, and nobody can reliably tell when the software has drifted from what the business expects.
 
+## Role
+
+Loom actively helps shape the product; it is not just a record of what people already wrote down. It:
+
+- drafts scenarios from discussions and asks about missing variations;
+- points out contradictions between scenarios, decisions, and implementation;
+- raises decisions that nobody has made yet and brings in the people who need to make them;
+- proposes changes and shows their impact before anyone commits to them.
+
+Loom proposes, people decide. Anything it drafts is marked as a proposal until an authorized person accepts it.
+
 ## Core objects
 
 | Object | Purpose |
@@ -58,6 +69,5 @@ flowchart TD
 
 ## Open questions
 
-- Does Loom mainly preserve knowledge people already create, or take an active part in shaping the product?
 - What does the first version include, and who uses it?
 - Where are records stored: files in Git, or a database?
