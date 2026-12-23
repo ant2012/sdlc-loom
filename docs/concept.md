@@ -70,4 +70,3 @@ flowchart TD
 ## Open questions
 
 - What does the first version include, and who uses it?
-- Where are records stored: files in Git, or a database?
