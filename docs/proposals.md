@@ -1,0 +1,82 @@
+# Proposals
+
+Part of the [SDLC Loom concept](concept.md).
+
+Impact is worked out before anything is agreed, because the people affected have to approve first.
+
+```mermaid
+flowchart TD
+    A[Proposal made] --> B[Loom finds affected scenarios, products, modules, and people]
+    B --> C{People assess it}
+    C -->|Objection| D[Owners and leads align]
+    D -->|Revised| B
+    D -->|Dropped| W[Proposal withdrawn]
+    C -->|Everyone needed has approved| E[Proposal agreed]
+    E --> F[Decisions recorded with reasons]
+    F --> G[Teams deliver]
+```
+
+What follows is described in [Delivery and rollout](delivery.md).
+
+A decision is the recorded result of a proposal: what was chosen, why, and what was rejected. It does not change on its own. Changing a decision takes a new proposal, and the earlier decision is kept as history.
+
+## Agreement
+
+A scenario is agreed when everyone whose approval is needed has approved it:
+
+- the product owner, who approves what should happen;
+- the team lead, who approves that the team will deliver it; if several teams deliver it, the lead of each one must approve;
+- anyone the product owner or team lead asks to approve as well.
+
+The team lead normally asks the team to make this choice together. Which members must also approve is up to the team lead. A product owner can ask others to approve in the same way.
+
+The exception is a [pure move](delivery.md#replacing-a-system), where scenarios stay the same and only the modules that deliver them change. It needs approval only from the team leads.
+
+Loom shows who has approved, whose approval is still missing, and who objected and why. It can remind people, but silence never counts as approval.
+
+## Changes
+
+An agreed scenario is changed through a proposal. A scenario can have several proposals open at the same time. Loom shows everyone involved in one of them the others, so nobody approves a proposal without knowing about the alternatives.
+
+Each proposal goes through agreement on its own, with its own approvals. When one is agreed, the others for the same scenario stay open but are now compared with the newly agreed version, and approvals already given to them must be confirmed again.
+
+A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole, once everyone needed has approved. If part of it is ready sooner, its author can split it into separate proposals.
+
+## Impact on other scenarios
+
+When a scenario changes, Loom checks the scenarios that refer to it, and there are two outcomes:
+
+- **Not affected.** The referring scenario still holds as written. Nobody is asked anything.
+- **Affected.** The referring scenario has to change too. It becomes part of the proposal, and the people who approve it must approve the proposal.
+
+So nobody is asked about a change only because they are nearby. Either their scenario changes and their approval is needed, or it does not.
+
+Loom works this out mainly by analyzing the code and the relationships between scenarios and modules. If it cannot tell, it treats the scenario as affected until someone responsible for it, or an agent acting for them, answers that it is not.
+
+Not being able to tell is an exception, and a sign that something is missing from the model. It can happen when:
+
+- the proposed change has no code yet, and its description leaves the effect open;
+- the dependency is not in the code, because it is a business expectation, a manual step, or a system Loom cannot analyze;
+- the behavior depends on configuration or data rather than on code.
+
+An answer of "not affected" is a statement, not evidence. Loom records who gave it and explicitly marks it as having no evidence, so it is never mistaken for something Loom has established itself.
+
+The answer lets the proposal go ahead, but the mark stays until evidence replaces it. Once the change is implemented, the evidence of the scenario in question has to be renewed. If it still matches, the statement is proven and the mark is removed. If it does not, this is handled as [drift](evidence.md#drift).
+
+## Opinions
+
+A product owner or team lead can ask anyone for an opinion on a proposal. This is a choice made for one proposal, not a responsibility:
+
+- the opinion is visible to everyone, but does not count as approval;
+- a missing opinion does not block the proposal;
+- whoever asked stays responsible for the approval and decides what to do with the opinion.
+
+If the person's agreement is really needed, approval is [delegated](people-and-agents.md#approval) to them, or they are asked to approve as well.
+
+## Splitting and combining
+
+Scenarios can be split or combined. The old and new scenarios form one batch: they are approved together in one proposal, and replaced together for each [audience](delivery.md#batches). The old scenarios stay in effect until all the new ones can replace them, so expected behavior is never missing or described twice.
+
+## Retiring
+
+A scenario that is no longer wanted is retired through a proposal, with the same approval process. It stays in effect until the behavior is switched off for everyone or removed from the software, and is then kept as history. If the behavior is only switched off, Loom keeps pointing out the leftover code until it is removed, because it could be switched on again.

@@ -1,0 +1,61 @@
+# People and agents
+
+Part of the [SDLC Loom concept](concept.md).
+
+## Teams and responsibility
+
+A team is just a group of people. The basic link is between a person and anything in the model: a product, a scenario, a decision, a system, a module, or a contract. A team can hold the same link.
+
+A team's responsibility is the default for its members. Within the team, each person's responsibility can be adjusted: added, narrowed, or removed. Only these differences need to be recorded.
+
+```mermaid
+flowchart LR
+    H[Person] -->|member of| T[Team]
+    L[Team lead] -->|approves for| T
+    T -->|default responsibility| X[Anything in the model]
+    H -->|personal adjustment| X
+```
+
+When someone joins a team, they get its defaults. When they leave, their defaults and adjustments end. Approvals they have already given still count; approvals still missing move to whoever takes over. If a team lead leaves, nobody can approve for the team until a new lead is named.
+
+One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product or team, whatever the company calls them.
+
+## Kinds of responsibility
+
+Each link says what kind of responsibility it is:
+
+| Kind | Meaning |
+| --- | --- |
+| Approves | A proposal cannot be agreed without them |
+| Delivers | They make the software do what the scenario says |
+
+These are fixed, because Loom's rules depend on them. Companies can add their own kinds, which Loom only displays.
+
+Being asked for an opinion is not a responsibility. See [Opinions](proposals.md#opinions).
+
+## Approval
+
+Approving is the exception to team defaults: when a team's approval is needed, the team lead gives it, not every member.
+
+Team leads and product owners can delegate approval for a particular thing to someone else. That person's approval then counts as theirs. Whoever delegates stays accountable and can take the delegation back at any time.
+
+If several people approve the same thing, all of them must approve.
+
+Loom uses these links to find the people a proposal affects and notifies them, so its author does not have to know whom to ask.
+
+## Gaps
+
+Loom points out every product, system, module, scenario, or anything else in the model that nobody is responsible for.
+
+- If nobody can approve something, a proposal that touches it cannot be agreed until someone is named.
+- Personal adjustments do not reduce what the team is responsible for. If they leave part of it with no one, Loom shows the team lead a gap inside the team. This does not block proposals, because the team lead can still approve.
+
+## Agents
+
+An agent acts on behalf of a person or a team. There are no independent agents.
+
+An agent takes on the links of the person or team it acts for. It follows what they are responsible for, and when their responsibility changes, so does the agent's. It sees only what they may see; an agent acting for a team sees what the team as a whole may see, not what each member may see personally.
+
+An agent can draft, check, ask, and answer for them. It can also summarize a proposal and recommend whether to approve it. It can never approve: approval is always given by a person, because that is where someone takes responsibility.
+
+Whatever an agent does shows both the agent and who it acts for, so people always know whether they are dealing with a person or an agent, and the history stays clear.
