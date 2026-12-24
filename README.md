@@ -4,7 +4,7 @@ Process tooling that keeps product intent, decisions, teams, and AI agents conne
 
 Start with the [concept](docs/concept.md).
 
-The [prototype](https://github.com/ant2012/sdlc-loom-prototype) tries it out on a real system.
+The [prototype](https://ant2012.github.io/sdlc-loom-prototype/) tries it out on a real system.
 
 ## Videos
 
