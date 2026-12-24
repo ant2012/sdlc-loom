@@ -6,6 +6,13 @@ Start with the [concept](docs/concept.md).
 
 The [prototype](https://github.com/ant2012/sdlc-loom-prototype) tries it out on a real system.
 
+## Videos
+
+| Meet SDLC Loom (3 min) | SDLC Loom, by role (4 min) |
+| --- | --- |
+| [![Watch Meet SDLC Loom on YouTube](https://i.ytimg.com/vi/RnB97EcjJbw/maxresdefault.jpg)](https://youtu.be/RnB97EcjJbw) | [![Watch SDLC Loom, by role on YouTube](https://i.ytimg.com/vi/7bJEbQNcDkY/maxresdefault.jpg)](https://youtu.be/7bJEbQNcDkY) |
+| The problem, and how Loom solves it | How each role works with Loom, following one change to production |
+
 ## License
 
 [MIT](LICENSE)
