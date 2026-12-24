@@ -10,7 +10,7 @@ Planning stays in the work tracker. Loom does not manage tasks, estimates, prior
 | Who approved it and why | Who does it and when |
 | Whether it is proven | How far the work has progressed |
 
-Once a proposal is agreed, teams plan the work in their own tracker.
+Once a proposal is agreed, teams plan the work in their own tracker. Tickets deliver scenarios but do not define them. The scenario remains after the ticket is closed.
 
 ## References
 

@@ -31,12 +31,12 @@ One rule covers everything that is shared: a product owner approves a change if 
 | Change to one product's variation of a shared scenario | Product owners of the process and of that product; leads of teams that have to change something | Other product owners who share it |
 | [Joining or leaving](scenarios.md#sharing) a shared scenario | Product owners of the process and of the one that joins or leaves; leads of teams that have to change something | Other product owners who share it |
 | [Pure move](delivery.md#replacing-a-system) | Leads of the old and new modules, and of business ops teams whose work changes | Product owners |
-| [Contract change](products-and-systems.md#contracts) that affects other teams | Leads of all affected teams | Product owners |
+| [Contract change](systems.md#contracts) that affects other teams | Leads of all affected teams | Product owners |
 | Going beyond an approved [rollout](delivery.md#partial-rollout) | The same people as for the change itself | The same people as for the change itself |
 | [Withdrawing](delivery.md#withdrawing) an agreed change | All product owners who had to approve it; for pure moves and contract changes, the team leads who approved it | Team leads and stakeholders |
 | [Switching off](delivery.md#switching-off), or on again | Nobody | Product owners and team leads |
 
-If several people are responsible for the same thing, all of them must approve. Approval can be [delegated](people-and-agents.md#approval).
+If several people are responsible for the same thing, all of them must approve. Approval can be [delegated](people.md#approval).
 
 ## Agreement
 

@@ -1,10 +1,12 @@
-# People and agents
+# People
 
 Part of the [SDLC Loom concept](concept.md).
 
+Who is who, what they are responsible for, and who can approve.
+
 ## Teams and responsibility
 
-A team is just a group of people. There are two types of team, dev and business ops, described in [Business processes](business-processes.md#dev-and-business-ops-teams). The basic link is between a person and anything in the model: a product, a business process, a scenario, a decision, a system, a module, or a contract. A team can hold the same link.
+A team is just a group of people. There are two types of team, [dev and business ops](#dev-and-business-ops-teams). The basic link is between a person and anything in the model: a product, a business process, a scenario, a decision, a system, a module, or a contract. A team can hold the same link.
 
 A team's responsibility is the default for its members. Within the team, each person's responsibility can be adjusted: added, narrowed, or removed. Only these differences need to be recorded.
 
@@ -22,6 +24,42 @@ If a team lead or product owner leaves, their delegations end too, and nobody ca
 
 One person can hold different responsibilities for different things. A role is what someone does for a particular thing, not a job title. Product owner and team lead are simply the people who approve for a given product, business process, or team, whatever the company calls them.
 
+## Dev and business ops teams
+
+There are two types of team:
+
+| Type | Does |
+| --- | --- |
+| Dev | Delivers scenarios by building and changing the systems |
+| Business ops | Delivers scenarios by carrying out the business process, using the systems |
+
+Business ops teams have team leads like any other team. The product owner is the intermediary between business ops teams and dev teams.
+
+```mermaid
+flowchart LR
+    A[Business ops team] -->|user needs| O[Product owner]
+    O -->|proposals| D[Dev team]
+    A -->|carries out| B[Business process]
+    B -->|serves| P[Product]
+    B -->|expects| S[Scenario]
+    D -->|delivers| M[System module]
+    S -->|delivered by| M
+```
+
+The approval rule is the same for both types. The dev lead approves that the team will build a change, and the business ops lead approves that the team will work this way.
+
+A team can deliver a whole process or only some of its scenarios, so different teams can carry out different steps.
+
+Everything else about teams applies to both types: default responsibility, personal adjustments, delegation, and gaps.
+
+## Product owners
+
+- Every business process has at least one product owner. It can have several, however many products it serves.
+- Product owners can share responsibility for the whole process or divide its scenarios between them.
+- The owner of a product that the process serves is responsible only for the scenarios that apply to that product.
+
+Which of them approve a change is described in [Who approves what](proposals.md#who-approves-what).
+
 ## Kinds of links
 
 Each link says what kind it is:
@@ -30,7 +68,7 @@ Each link says what kind it is:
 | --- | --- |
 | Approves | A proposal cannot be agreed without them |
 | Delivers | They make what the scenario says happen: dev teams through software, business ops teams through their work |
-| Has a stake | They depend on a business process or answer for its result. They are notified and can record user needs, but do not approve because of this link. See [Stakeholder](business-processes.md#stakeholder) |
+| Has a stake | They depend on a business process or answer for its result. They are notified and can record user needs, but do not approve because of this link. See [Stakeholder](user-needs.md#stakeholder) |
 
 These are fixed, because Loom's rules depend on them. Companies can add their own kinds, which Loom only displays.
 
@@ -52,28 +90,3 @@ Loom points out every product, business process, system, module, scenario, or an
 
 - If nobody can approve something, a proposal that touches it cannot be agreed until someone is named.
 - Personal adjustments do not reduce what the team is responsible for. If they leave part of it with no one, Loom shows the team lead a gap inside the team. This does not block proposals, because the team lead can still approve.
-
-## Messages
-
-People, teams, agents, and Loom communicate through messages of a few types:
-
-| Message | Meaning |
-| --- | --- |
-| Question | Something needs clarifying. It stays open until answered |
-| Answer | Replies to a question, or states that something is [not affected](proposals.md#impact-on-other-scenarios) |
-| Opinion | What someone [thinks](proposals.md#opinions) of a proposal. It does not block anything |
-| Approval | Someone whose approval is needed agrees |
-| Objection | Someone whose approval is needed does not agree, and why. It holds up the proposal |
-| Notification | Something has changed or needs attention. Sent by Loom |
-
-Every message belongs to something in the model, such as a proposal, a scenario, or a user need, so the discussion stays with what it is about. Conversations can still happen elsewhere, but whatever matters for the outcome is recorded in Loom.
-
-## Agents
-
-An agent acts on behalf of a person or a team. There are no independent agents.
-
-An agent takes on the links of the person or team it acts for. It follows what they are responsible for, and when their responsibility changes, so does the agent's. All scenarios are visible to everyone, but other information may be restricted. An agent sees only what the person or team may see; an agent acting for a team sees what the team as a whole may see, not what each member may see personally.
-
-An agent can draft, check, ask, and answer for them. It can also summarize a proposal and recommend whether to approve it. It can never approve: approval is always given by a person, because that is where someone takes responsibility. For the same reason, it can only suggest that something is [not affected](proposals.md#impact-on-other-scenarios); a person confirms it.
-
-Whatever an agent does shows both the agent and who it acts for, so people always know whether they are dealing with a person or an agent, and the history stays clear.
