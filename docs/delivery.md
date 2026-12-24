@@ -113,7 +113,7 @@ An agreed change can be withdrawn until it is in effect for everyone, including 
 - A change is withdrawn as a whole, as it was agreed. Parts that are already in effect for everyone stay as they are.
 - To withdraw only a part, someone makes a new proposal with what should remain, and the people it affects approve it. A [batch](#batches) of split or combined scenarios can only be withdrawn whole.
 - The reason is recorded with the decision.
-- The [user needs](business-processes.md#user-need) the change was meant to answer are unanswered again.
+- The [user needs](user-needs.md#user-need) the change was meant to answer are unanswered again.
 - A team lead cannot withdraw a change to a scenario. If the team can no longer deliver, the lead raises it with the product owner.
 
 ## Replacing a system

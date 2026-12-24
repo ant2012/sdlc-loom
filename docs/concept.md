@@ -1,16 +1,33 @@
 # SDLC Loom: concept
 
-| Document | Covers |
+The documents are grouped by topic. If you are new, read this page first, then the documents for [your role](#where-to-start).
+
+| Topic | Document | Covers |
+| --- | --- | --- |
+| The model | [Products](products.md) | Business domains, products, and how they relate |
+| | [Systems](systems.md) | Systems, modules, and contracts |
+| | [Business processes](business-processes.md) | How work gets done, for customers and inside the company |
+| | [Scenarios](scenarios.md) | What a scenario is, overlap, sharing, and completeness |
+| People | [People](people.md) | Teams, product owners, responsibility, and approval |
+| | [User needs](user-needs.md) | Stakeholders, what they ask for, and what happens to it |
+| | [Agents and messages](agents-and-messages.md) | What agents can do, and how everyone communicates |
+| How change happens | [Proposals](proposals.md) | Who approves what, and how scenarios are changed and retired |
+| | [Delivery and rollout](delivery.md) | Audiences, states, partial rollout, going back, and replacing systems |
+| | [Evidence and drift](evidence.md) | Proof that what scenarios say really happens, drift, and conflicts |
+| Working with what exists | [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
+| | [Work tracking](work-tracking.md) | The boundary with the work tracker |
+| Reference | [Glossary](glossary.md) | What the terms mean |
+
+## Where to start
+
+| If you | Read first |
 | --- | --- |
-| [Products and systems](products-and-systems.md) | Products, systems, modules, and how they relate |
-| [Business processes](business-processes.md) | Processes, dev and business ops teams, stakeholders, and user needs |
-| [People and agents](people-and-agents.md) | Teams, responsibility, approval, messages, and agents |
-| [Scenarios](scenarios.md) | What a scenario is, overlap, sharing, and completeness |
-| [Proposals](proposals.md) | Who approves what, and how scenarios are changed and retired |
-| [Delivery and rollout](delivery.md) | Audiences, states, partial rollout, going back, and replacing systems |
-| [Evidence and drift](evidence.md) | Proof that what scenarios say really happens, drift, and conflicts |
-| [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
-| [Work tracking](work-tracking.md) | The boundary with the work tracker |
+| own a product or a business process | [Scenarios](scenarios.md), [User needs](user-needs.md), [Proposals](proposals.md) |
+| lead a dev team | [Systems](systems.md), [Proposals](proposals.md), [Delivery and rollout](delivery.md) |
+| lead a business ops team | [Business processes](business-processes.md), [People](people.md), [Delivery and rollout](delivery.md) |
+| depend on a business process | [User needs](user-needs.md), [Scenarios](scenarios.md) |
+| work with agents | [Agents and messages](agents-and-messages.md), [Scenarios](scenarios.md) |
+| bring Loom into a company | [Starting coverage](starting-coverage.md), [People](people.md), [Work tracking](work-tracking.md) |
 
 ## Problem
 
@@ -44,7 +61,7 @@ flowchart LR
     E -.->|drift or a new need| P
 ```
 
-1. Someone records what they [need](business-processes.md#user-need), or goes straight to a proposal.
+1. Someone records what they [need](user-needs.md#user-need), or goes straight to a proposal.
 2. A [proposal](proposals.md) describes what should happen as one or more [scenarios](scenarios.md).
 3. Loom works out what else the proposal affects and finds the people involved.
 4. Everyone [whose approval is needed](proposals.md#who-approves-what) approves. The proposal is agreed, and the decision is recorded.
@@ -55,14 +72,34 @@ flowchart LR
 
 What already exists is [described first](starting-coverage.md) in the same way, so that Loom can find impact from the start.
 
-| Term | Meaning |
+The terms are explained in the [glossary](glossary.md).
+
+## How everything connects
+
+Loom attaches to what a company already has. Companies understand these terms differently, so Loom fixes the relationships between them and lets each company map its own meaning onto them.
+
+| Side | Abstractions |
 | --- | --- |
-| Version | One state of a scenario. Every agreed change creates a new one |
-| Audience | A group that gets the same behavior |
-| Agreed | Everyone whose approval is needed has approved |
-| Verified | The evidence is full |
-| In effect | People actually get this behavior |
-| Drift | What really happens no longer matches the version in effect |
+| Organization | Business domain, product, [business process](business-processes.md), person, team |
+| Software | System, system module, contract (API or event) |
+| Work | Ticket, release |
+
+```mermaid
+flowchart LR
+    D[Decision] -->|shapes| S[Scenario]
+    N[Business domain] -.->|optional parent of| P[Product]
+    N -.->|optional parent of| B[Business process]
+    B -->|serves| P
+    B -->|expects| S
+    P -->|built on| P
+    P ---|sold with| P
+    S -->|delivered by| M[System module]
+    Y[System] -->|consists of| M
+    M -->|exposes| C[Contract]
+    M -->|depends on| M
+    K[Ticket] -->|delivers| S
+    E[Evidence] -->|supports| S
+```
 
 ## Core objects
 
@@ -73,7 +110,7 @@ What already exists is [described first](starting-coverage.md) in the same way, 
 | Proposal | Suggests adding, changing, sharing, or retiring scenarios, moving them to other modules, or changing a contract, agreed as a whole |
 | Decision | Records the result of a proposal: the choice, who approved it, rationale, rejected alternatives, and optionally [when to revisit it](proposals.md#revisiting-decisions) |
 | Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
-| Message | A [question, answer, opinion, approval, objection, or notification](people-and-agents.md#messages) about something in the model |
+| Message | A [question, answer, opinion, approval, objection, or notification](agents-and-messages.md#messages) about something in the model |
 | Evidence | Shows that the software, and the people using it, do what a scenario says |
 
 Scenarios are the primary object.
