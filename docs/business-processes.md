@@ -8,7 +8,7 @@ Some systems are used by customers, others by the company itself. Both are descr
 
 A business process is how a certain kind of work gets done, from start to finish. It can involve several systems, several groups of people, and manual steps.
 
-- A business process can be a child of a [business domain](products.md), just like a product. This is optional.
+- A business process has no [business domain](products.md) of its own. It is in the domains of the products it serves, which can be several.
 - A business process can use several systems, and a system can support several business processes.
 - A business process can serve several products, and it can differ from product to product. What is the same for all products is described once, in scenarios they share. Where a product differs, the difference is a variation of the shared scenario. If little is left in common, the product has its own scenario.
 - Loom shows which products a process serves and where it differs between them, so a change made for one product does not silently change the others.

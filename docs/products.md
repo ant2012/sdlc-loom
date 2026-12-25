@@ -4,7 +4,7 @@ Part of the [SDLC Loom concept](concept.md).
 
 What products are part of, how they relate to systems, and how they relate to each other.
 
-Products and business processes can be children of a business domain. This is optional: either can exist without a domain. No rules depend on it.
+Products can be children of a business domain. This is optional: a product can exist without one. Business processes are in a domain only through the products they serve, so a process can be in several. No rules depend on it.
 
 - Product and system are separate, and the relationship is many-to-many: a product can rely on several systems, and a system can serve several products. Neither contains the other.
 - Products can be related directly, not only through shared systems: one can be built on top of another, and products can be sold together.
