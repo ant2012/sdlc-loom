@@ -10,7 +10,7 @@ Short meanings of the terms used in these documents. Each one links to the full 
 | [Agreed](proposals.md#agreement) | Everyone whose approval is needed has approved |
 | [Audience](delivery.md#audiences) | A group that gets the same behavior |
 | [Batch](delivery.md#batches) | Scenarios that were split or combined, and are switched together |
-| [Business domain](products.md) | An optional parent of products and business processes |
+| [Business domain](products.md) | An optional parent of products. Business processes are in it through the products they serve |
 | [Business process](business-processes.md#business-process) | How a certain kind of work gets done, from start to finish |
 | [Conflict](evidence.md#conflicts-between-scenarios) | The software does what one scenario says and because of that breaks another |
 | [Contract](systems.md#contracts) | What a module promises to the modules that use it |

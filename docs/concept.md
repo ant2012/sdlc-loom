@@ -88,8 +88,7 @@ Loom attaches to what a company already has. Companies understand these terms di
 flowchart LR
     D[Decision] -->|shapes| S[Scenario]
     N[Business domain] -.->|optional parent of| P[Product]
-    N -.->|optional parent of| B[Business process]
-    B -->|serves| P
+    B[Business process] -->|serves| P
     B -->|expects| S
     P -->|built on| P
     P ---|sold with| P
