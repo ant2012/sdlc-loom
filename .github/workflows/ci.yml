@@ -84,6 +84,14 @@ jobs:
             fi
           done < <(git ls-files '*.dbml')
           exit "$failed"
+      - name: Images of the views
+        run: |
+          python3 scripts/draw-views.py
+          git add --intent-to-add docs/views
+          if ! git diff --exit-code --stat -- docs/views; then
+            echo "::error::The images do not match the model. Run scripts/draw-views.py and commit the result."
+            exit 1
+          fi
 
   # The one check that main requires.
   ci:

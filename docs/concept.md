@@ -17,7 +17,7 @@ The documents are grouped by topic. If you are new, read this page first, then t
 | Working with what exists | [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
 | | [Work tracking](work-tracking.md) | The boundary with the work tracker |
 | Reference | [Glossary](glossary.md) | What the terms mean |
-| | [Detailed model](model.dbml) | Every object, relationship, and rule, in DBML |
+| | [Detailed model](model.md) | Every object, relationship, and rule, in diagrams and in DBML |
 
 ## Where to start
 

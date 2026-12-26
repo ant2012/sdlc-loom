@@ -11,7 +11,8 @@
 //   - "Derived" notes name what Loom works out, so it is not recorded.
 //   - subject_type and subject_id together point to one thing in the model.
 //   - The files in views/ each show one topic. They only pick tables from this file,
-//     so a new table also has to be added to a view.
+//     so a new table also has to be added to a view. model.md shows them as images, which
+//     scripts/draw-views.py draws again after a change here, in a view, or in its layout.
 
 Project sdlc_loom {
   Note: 'The SDLC Loom concept as a detailed model'
