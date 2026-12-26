@@ -158,15 +158,12 @@
 <text x="1019" y="976" fill="#1f2937">withdrawn_reason</text>
 <text x="1197" y="976" fill="#6b7280" text-anchor="end">text</text>
 <rect x="1007" y="656" width="202" height="330" rx="3" fill="none" stroke="#6b7280"/>
-<rect x="371" y="1103" width="160" height="90" rx="3" fill="#f3f4f6"/>
+<rect x="371" y="1103" width="160" height="60" rx="3" fill="#f3f4f6"/>
 <path d="M371 1133v-27q0-3 3-3h154q3 0 3 3v27z" fill="#6b7280"/>
 <text x="383" y="1123" fill="#ffffff" font-weight="bold">scenario</text>
 <text x="383" y="1153" fill="#1f2937" font-weight="bold">id</text>
 <text x="519" y="1153" fill="#6b7280" text-anchor="end">id</text>
-<text x="383" y="1183" fill="#1f2937">name</text>
-<text x="491" y="1183" fill="#6b7280" text-anchor="end">text</text>
-<text x="519" y="1183" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<rect x="371" y="1103" width="160" height="90" rx="3" fill="none" stroke="#6b7280"/>
+<rect x="371" y="1103" width="160" height="60" rx="3" fill="none" stroke="#6b7280"/>
 <rect x="250" y="656" width="219" height="240" rx="3" fill="#f3f4f6"/>
 <path d="M250 686v-27q0-3 3-3h213q3 0 3 3v27z" fill="#6b7280"/>
 <text x="262" y="676" fill="#ffffff" font-weight="bold">team_responsibility</text>

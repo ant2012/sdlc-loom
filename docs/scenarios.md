@@ -4,6 +4,7 @@ Part of the [SDLC Loom concept](concept.md).
 
 A scenario describes one business situation and what should happen in it, written so that every role reads it the same way. It contains:
 
+- a name;
 - the situation: who, and in what circumstances;
 - the expected outcome;
 - variations, where the outcome changes.
@@ -14,7 +15,7 @@ A scenario says what should happen. A decision says why it was settled that way.
 
 ## Versions
 
-Every agreed change to what a scenario says creates a new version. Joining, leaving, moving to other modules, and retiring do not, because the scenario still says the same.
+Every agreed change to what a scenario says, or to its name, creates a new version. Joining, leaving, moving to other modules, and retiring do not, because the scenario still says the same.
 
 A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#full-evidence) still counts. An outcome is only the same if the situation, the products it applies to, and what would prove it are the same too. Saying how an outcome is proven that had no proof before does not make it a different one.
 
@@ -29,11 +30,13 @@ A proposed scenario is one of two kinds. Both go through the same process, and [
 
 If existing behavior should be different, it is approved as it is, and then changed through a proposal of the other kind.
 
-Every outcome of existing behavior keeps a reference to what it was taken from, so the approver can check that source. A source is not [evidence](evidence.md): it shows what someone read, not that it really happens.
+Every outcome of existing behavior keeps references to what it was taken from, so the approver can check those sources. A source in the software also says which version of the module was read. Once a newer one is released, Loom shows that the source is outdated, which is only a hint to look again. A source is not [evidence](evidence.md): it shows what someone read, not that it really happens.
 
 ### Correcting a description
 
 A description of existing behavior can turn out to be wrong although the software never changed. It is corrected with a new version of the same kind, approved by the same people. Nothing has to be delivered, so the correction takes the place of the wrong version as soon as it is approved, wherever that version is in effect.
+
+A new name alone is agreed in the same way, and takes effect as soon as it is approved. All outcomes stay the same.
 
 If an agreed change builds on the wrong version and is not in effect yet, its approvals must be [confirmed again](proposals.md#changes), because it may repeat the mistake.
 
@@ -49,7 +52,7 @@ Existing behavior is described as it is, even if it looks like a mistake. Anyone
 
 ## Size
 
-Loom does not restrict the size of a scenario. It can suggest splitting or combining scenarios, but the people who write them decide.
+Loom does not restrict the size of a scenario. It can suggest splitting or combining scenarios, but the people who write them decide. A suggestion is not a [finding](proposals.md#findings): it holds nothing up, and nobody has to dismiss it.
 
 ## Visibility
 
@@ -75,7 +78,7 @@ Delivery is [tracked separately](delivery.md#audiences) for the one that joins. 
 
 If a newer version of the scenario is already agreed but not in effect yet, the product owner who joins approves that version too. Which one of the two is delivered there first is up to the company. From then on, they approve changes to the scenario like the others.
 
-Leaving a shared scenario works in the same way. The scenario stays in effect for the one that leaves until its behavior is switched off or removed there. When the last one leaves, the scenario is [retired](proposals.md#retiring).
+Leaving a shared scenario works in the same way. The scenario stays in effect for the one that leaves until its behavior is switched off or removed there. If it never applied there, because the description was wrong, it ends as soon as the proposal is agreed. When the last one leaves, the scenario is [retired](proposals.md#retiring).
 
 ## Completeness
 

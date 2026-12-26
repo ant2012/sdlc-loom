@@ -107,15 +107,12 @@
 <text x="611" y="158" fill="#6b7280" text-anchor="end">text</text>
 <text x="639" y="158" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <rect x="458" y="18" width="193" height="150" rx="3" fill="none" stroke="#316896"/>
-<rect x="816" y="213" width="160" height="90" rx="3" fill="#f3f4f6"/>
+<rect x="816" y="213" width="160" height="60" rx="3" fill="#f3f4f6"/>
 <path d="M816 243v-27q0-3 3-3h154q3 0 3 3v27z" fill="#6b7280"/>
 <text x="828" y="233" fill="#ffffff" font-weight="bold">scenario</text>
 <text x="828" y="263" fill="#1f2937" font-weight="bold">id</text>
 <text x="964" y="263" fill="#6b7280" text-anchor="end">id</text>
-<text x="828" y="293" fill="#1f2937">name</text>
-<text x="936" y="293" fill="#6b7280" text-anchor="end">text</text>
-<text x="964" y="293" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<rect x="816" y="213" width="160" height="90" rx="3" fill="none" stroke="#6b7280"/>
+<rect x="816" y="213" width="160" height="60" rx="3" fill="none" stroke="#6b7280"/>
 <g fill="#64748b" font-size="12" text-anchor="middle">
 <text x="79" y="293" font-size="20">*</text>
 <text x="-44" y="289">1</text>
