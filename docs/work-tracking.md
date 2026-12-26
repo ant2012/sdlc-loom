@@ -14,7 +14,7 @@ Once a proposal is agreed, teams plan the work in their own tracker. Tickets del
 
 ## References
 
-Loom is aware of the work tracker. Tickets refer to the scenarios they deliver, or to the proposal if it changes no scenario, and Loom refers to the tickets, so either can be found from the other.
+Loom is aware of the work tracker. A ticket refers to the agreed change it delivers, or to the scenario if it fixes a bug, and Loom refers to the tickets, so either can be found from the other.
 
 Loom only reads the tracker: it shows progress from it, but never creates, moves, or closes tickets.
 
@@ -22,10 +22,10 @@ Loom only reads the tracker: it shows progress from it, but never creates, moves
 
 Loom checks whether tickets and scenarios are aligned, and points out where they are not. It does not block anything or change the ticket. It looks for:
 
-- an agreed scenario that no ticket delivers;
-- a ticket that describes something different from the scenario it refers to;
-- an open ticket that refers to a version that was superseded, withdrawn, or retired, unless it removes leftover code;
-- a scenario whose tickets are all closed but whose evidence is not full, apart from evidence that is [expected later](delivery.md#evidence-that-comes-after-the-start).
+- an agreed change that no ticket delivers;
+- a ticket that describes something different from the change or scenario it refers to;
+- an open ticket for a change that was withdrawn or replaced, or for a scenario that was retired, unless it removes leftover code;
+- a change whose tickets are all closed but which is not [verified](evidence.md#full-evidence), apart from evidence that is [expected later](delivery.md#evidence-that-comes-after-the-start).
 
 A closed ticket does not make a scenario verified. Only evidence does.
 

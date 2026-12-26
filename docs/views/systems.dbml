@@ -1,0 +1,13 @@
+// Systems: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table system
+  table module
+  table module_version
+  table module_dependency
+  table contract
+  table contract_version
+  table contract_use
+
+  enum contract_kind
+} from '../model.dbml'

@@ -1,0 +1,17 @@
+// Scenarios: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table scenario
+  table scenario_version
+  table outcome
+  table version_outcome
+  table outcome_product
+  table outcome_doubt
+  table scenario_dependency
+  table proof
+
+  // What these refer to, from other topics
+  table product
+
+  enum version_kind
+} from '../model.dbml'

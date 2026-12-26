@@ -1,0 +1,61 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "user_need",
+        "schemaName": "public",
+        "x": 546.1982421875,
+        "y": -178.64208984374997
+      },
+      {
+        "name": "user_need_process",
+        "schemaName": "public",
+        "x": 893.1840820312499,
+        "y": -178.64208984374997
+      },
+      {
+        "name": "user_need_decline",
+        "schemaName": "public",
+        "x": 546.1982421875,
+        "y": -342.6162109375
+      },
+      {
+        "name": "user_need_answer",
+        "schemaName": "public",
+        "x": 894.399658203125,
+        "y": -55.29394531249986
+      },
+      {
+        "name": "business_process",
+        "schemaName": "public",
+        "x": 894.399658203125,
+        "y": 146.35888671875
+      },
+      {
+        "name": "proposal_change",
+        "schemaName": "public",
+        "x": 546.1982421875,
+        "y": 81.35888671875
+      },
+      {
+        "name": "team",
+        "schemaName": "public",
+        "x": 230.31201171875006,
+        "y": -178.64208984374997
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

@@ -1,0 +1,266 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "person",
+        "schemaName": "public",
+        "x": 309.59224008594754,
+        "y": 675.7242754991727
+      },
+      {
+        "name": "team",
+        "schemaName": "public",
+        "x": 253.48872446094754,
+        "y": 310.4800078121548
+      },
+      {
+        "name": "team_member",
+        "schemaName": "public",
+        "x": 268.03022836719754,
+        "y": 501.1874172744762
+      },
+      {
+        "name": "team_responsibility",
+        "schemaName": "public",
+        "x": 655.7729040342199,
+        "y": 310.4800078121548
+      },
+      {
+        "name": "stake",
+        "schemaName": "public",
+        "x": 201.73530649219754,
+        "y": 187.18975914741588
+      },
+      {
+        "name": "approval_delegation",
+        "schemaName": "public",
+        "x": 655.7729040342199,
+        "y": 592.2766124417218
+      },
+      {
+        "name": "agent",
+        "schemaName": "public",
+        "x": -7.846503886137441,
+        "y": 303.84081884488324
+      },
+      {
+        "name": "business_process",
+        "schemaName": "public",
+        "x": 1037.534651684065,
+        "y": 187.18975914741588
+      },
+      {
+        "name": "role",
+        "schemaName": "public",
+        "x": -91.96977163280246,
+        "y": 541.1874172744763
+      },
+      {
+        "name": "module",
+        "schemaName": "public",
+        "x": 1037.534651684065,
+        "y": 521.7489716498349
+      },
+      {
+        "name": "product",
+        "schemaName": "public",
+        "x": 1037.534651684065,
+        "y": 369.1456795558944
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_id"
+        ],
+        "secondTableName": "team_member",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "person",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "person_id"
+        ],
+        "secondTableName": "team_member",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_id"
+        ],
+        "secondTableName": "team_responsibility",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "person",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "to_person_id"
+        ],
+        "secondTableName": "approval_delegation",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "person",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "person_id"
+        ],
+        "secondTableName": "agent",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_id"
+        ],
+        "secondTableName": "agent",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "parent_team_id"
+        ],
+        "secondTableName": "team",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "role",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "role_id"
+        ],
+        "secondTableName": "team_member",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_id"
+        ],
+        "secondTableName": "stake",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "stake",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team_member",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "from_team_member_id"
+        ],
+        "secondTableName": "approval_delegation",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team_responsibility",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_responsibility_id"
+        ],
+        "secondTableName": "approval_delegation",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

@@ -17,6 +17,7 @@ The documents are grouped by topic. If you are new, read this page first, then t
 | Working with what exists | [Starting coverage](starting-coverage.md) | Describing products and processes that already exist |
 | | [Work tracking](work-tracking.md) | The boundary with the work tracker |
 | Reference | [Glossary](glossary.md) | What the terms mean |
+| | [Detailed model](model.md) | Every object, relationship, and rule, in diagrams and in DBML |
 
 ## Where to start
 
@@ -64,7 +65,7 @@ flowchart LR
 1. Someone records what they [need](user-needs.md#user-need), or goes straight to a proposal.
 2. A [proposal](proposals.md) describes what should happen as one or more [scenarios](scenarios.md).
 3. Loom works out what else the proposal affects and finds the people involved.
-4. Everyone [whose approval is needed](proposals.md#who-approves-what) approves. The proposal is agreed, and the decision is recorded.
+4. Everyone [whose approval is needed](proposals.md#who-approves-what) approves. The proposal is agreed, and is kept as the decision.
 5. Teams plan the work in their own [tracker](work-tracking.md) and [deliver](delivery.md) it.
 6. [Evidence](evidence.md) shows that what the scenario says really happens.
 7. The new version comes into effect, for everyone at once or for one audience after another.
@@ -87,11 +88,11 @@ Loom attaches to what a company already has. Companies understand these terms di
 ```mermaid
 flowchart LR
     D[Decision] -->|shapes| S[Scenario]
-    N[Business domain] -.->|optional parent of| P[Product]
+    N[Business domain] -->|parent of| P[Product]
     B[Business process] -->|serves| P
     B -->|expects| S
     P -->|built on| P
-    P ---|sold with| P
+    P -->|sold with| P
     S -->|delivered by| M[System module]
     Y[System] -->|consists of| M
     M -->|exposes| C[Contract]
@@ -107,9 +108,10 @@ flowchart LR
 | Scenario | Describes expected business behavior in language every role understands |
 | User need | Records what a stakeholder asks for and why, in their own words |
 | Proposal | Suggests adding, changing, sharing, or retiring scenarios, moving them to other modules, or changing a contract, agreed as a whole |
-| Decision | Records the result of a proposal: the choice, who approved it, rationale, rejected alternatives, and optionally [when to revisit it](proposals.md#revisiting-decisions) |
+| Decision | An agreed proposal: the choice, who approved it, why, and rejected alternatives |
 | Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
-| Message | A [question, answer, opinion, approval, objection, or notification](agents-and-messages.md#messages) about something in the model |
+| Approval | What someone whose approval is needed [answered](proposals.md#agreement): yes, or an objection and why |
+| Message | A [question, answer, or opinion](agents-and-messages.md#messages) about a proposal |
 | Evidence | Shows that the software, and the people using it, do what a scenario says |
 
 Scenarios are the primary object.
@@ -125,4 +127,5 @@ Scenarios are the primary object.
 - Agents act on behalf of people and teams, never on their own.
 - Loom shows problems but does not block work or releases.
 - Loom does not plan work. Planning stays in the work tracker.
+- Loom does not plan or approve rollouts. It only tracks who gets which version.
 - Chat, issue trackers, and code hosting are channels and integration points, not where knowledge lives.

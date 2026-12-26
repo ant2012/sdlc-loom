@@ -1,0 +1,228 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "business_domain",
+        "schemaName": "public",
+        "x": -222.22543010936843,
+        "y": 248
+      },
+      {
+        "name": "product",
+        "schemaName": "public",
+        "x": 88,
+        "y": 216
+      },
+      {
+        "name": "product_sold_with",
+        "schemaName": "public",
+        "x": 57.52294921875,
+        "y": 55.5861920484884
+      },
+      {
+        "name": "business_process",
+        "schemaName": "public",
+        "x": 458.0042403428778,
+        "y": 212.74877483636214
+      },
+      {
+        "name": "process_product",
+        "schemaName": "public",
+        "x": 49.899169921875,
+        "y": 420.827185309186
+      },
+      {
+        "name": "process_scenario",
+        "schemaName": "public",
+        "x": 778.363509624485,
+        "y": 348.9064569696849
+      },
+      {
+        "name": "process_scenario_product",
+        "schemaName": "public",
+        "x": 428.4673751085028,
+        "y": 420.827185309186
+      },
+      {
+        "name": "scenario",
+        "schemaName": "public",
+        "x": 816.2944698669269,
+        "y": 212.74877483636214
+      },
+      {
+        "name": "uncovered_part",
+        "schemaName": "public",
+        "x": 458.0042403428778,
+        "y": 17.748774836362145
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_domain",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_domain_id"
+        ],
+        "secondTableName": "product",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "product",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "dependent_product_id"
+        ],
+        "secondTableName": "product_sold_with",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "product",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "parent_product_id"
+        ],
+        "secondTableName": "product_sold_with",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "process_product",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "product",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "product_id"
+        ],
+        "secondTableName": "process_product",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "process_scenario",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_id"
+        ],
+        "secondTableName": "process_scenario",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "business_process_id",
+          "scenario_id"
+        ],
+        "firstTableName": "process_scenario_product",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "business_process_id",
+          "scenario_id"
+        ],
+        "secondTableName": "process_scenario",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "business_process_id",
+          "product_id"
+        ],
+        "firstTableName": "process_scenario_product",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "business_process_id",
+          "product_id"
+        ],
+        "secondTableName": "process_product",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "uncovered_part",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

@@ -1,0 +1,21 @@
+// Messages and work items: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table message
+  table message_recipient
+  table ticket
+  table ticket_reference
+
+  // What these refer to, from other topics
+  table agent
+  table proposal
+  table finding
+  table proposal_change
+  table scenario
+
+  enum change_kind
+  enum message_kind
+  enum finding_kind
+  enum finding_state
+  enum proposal_state
+} from '../model.dbml'

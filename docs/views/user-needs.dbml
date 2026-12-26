@@ -1,0 +1,16 @@
+// User needs: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table user_need
+  table user_need_process
+  table user_need_decline
+  table user_need_answer
+
+  // What these refer to, from other topics
+  table business_process
+  table proposal_change
+  table team
+
+  enum change_kind
+  enum team_type
+} from '../model.dbml'

@@ -1,0 +1,194 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "scenario",
+        "schemaName": "public",
+        "x": -351.48840942928587,
+        "y": 361.84535604586864
+      },
+      {
+        "name": "scenario_version",
+        "schemaName": "public",
+        "x": -109.29550827423162,
+        "y": 233.84535604586864
+      },
+      {
+        "name": "outcome",
+        "schemaName": "public",
+        "x": -89.36630905548162,
+        "y": 639.0070921985815
+      },
+      {
+        "name": "outcome_product",
+        "schemaName": "public",
+        "x": -407.18225708553587,
+        "y": 639.0070921985815
+      },
+      {
+        "name": "proof",
+        "schemaName": "public",
+        "x": 198.47516913696063,
+        "y": 639.0070921985815
+      },
+      {
+        "name": "product",
+        "schemaName": "public",
+        "x": -444.78186646053587,
+        "y": 760.4777773150702
+      },
+      {
+        "name": "version_outcome",
+        "schemaName": "public",
+        "x": -109.29550827423162,
+        "y": 506.70449172576843
+      },
+      {
+        "name": "scenario_dependency",
+        "schemaName": "public",
+        "x": -500.15637817928587,
+        "y": 232
+      },
+      {
+        "name": "outcome_doubt",
+        "schemaName": "public",
+        "x": -89.36630905548162,
+        "y": 839.0070921985815
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_id"
+        ],
+        "secondTableName": "scenario_version",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "previous_version_id"
+        ],
+        "secondTableName": "scenario_version",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "outcome",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "outcome_id"
+        ],
+        "secondTableName": "outcome_product",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "product",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "product_id"
+        ],
+        "secondTableName": "outcome_product",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_version_id"
+        ],
+        "secondTableName": "scenario_dependency",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "depends_on_scenario_id"
+        ],
+        "secondTableName": "scenario_dependency",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "outcome",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "outcome_id"
+        ],
+        "secondTableName": "proof",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "outcome",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "outcome_id"
+        ],
+        "secondTableName": "outcome_doubt",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

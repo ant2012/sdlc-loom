@@ -1,0 +1,22 @@
+// Delivery and rollout: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table audience
+  table in_effect
+  table in_effect_module
+  table adoption
+
+  // What these refer to, from other topics
+  table business_process
+  table module
+  table module_version
+  table product
+  table proposal_change
+  table proposal_change_module
+  table scenario_version
+  table team
+
+  enum change_kind
+  enum team_type
+  enum version_kind
+} from '../model.dbml'

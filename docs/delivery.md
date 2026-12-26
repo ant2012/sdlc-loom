@@ -8,12 +8,15 @@ Agreed and in effect are also different things. When a proposal is agreed, its v
 
 ## Audiences
 
-An audience is a group that gets the same behavior. It can be everyone. Different audiences can have different versions of the same scenario at the same time.
+An audience is a group of users in one product that gets the same behavior. It can be everyone who uses the product. Different audiences can have different versions of the same scenario at the same time.
 
-- **One version per audience.** For any audience, a scenario has at most one version in effect and at most one agreed version waiting to be delivered. If audiences overlap, the proposal says which version applies to people who belong to both.
+- **Users and product together.** Behavior depends on both, so someone who uses two products can get a different version in each. The same kind of users in two products are two audiences.
+- **Who the users are.** They are whoever takes part in the business process, including the company's own people. Loom names the group, never who is in it.
+- **One version per audience.** In any business process, a scenario has for each audience at most one version in effect and at most one agreed version waiting to be delivered. Audiences can overlap only within one product. For users who belong to both, Loom reads which version they get.
+- **Each process on its own.** If several business processes share a scenario, its state is tracked separately in each of them, so it can be in effect in one and still waiting in another.
 - **Lasting differences are variations.** If two audiences are meant to get different behavior for good, that is one scenario with a variation, not two versions.
 
-Loom needs to know which version is in effect for which audience. It only reads this information and never switches anything itself.
+Loom needs to know which version is in effect for which audience in which business process. It only reads this information and never switches anything itself.
 
 ## States
 
@@ -35,7 +38,7 @@ flowchart LR
     V -.->|evidence no longer matches| I
 ```
 
-The next diagram shows one version of a scenario for one audience.
+The next diagram shows one version of a scenario for one audience in one business process.
 
 ```mermaid
 stateDiagram-v2
@@ -64,35 +67,31 @@ If a company does not switch behavior on separately, a version comes into effect
 
 New behavior is often switched on for some users first, tried as a pilot, or switched off again. These are not new or retired scenarios. They are versions of the same scenario, in effect for different audiences.
 
-The rollout is approved as part of the proposal. It says which audiences get the new version, in what order, and whether this is a pilot. Switching the version on and off within the approved rollout needs no new approval. Going beyond it does. Who does the switching is up to the company.
+Loom only tracks this. Who gets the new version, when, and in what order is not part of a proposal and needs no approval in Loom. It is up to the company, like the switching itself. A proposal says what should happen, not how it is rolled out.
 
-Loom compares what is switched on with the approved rollout and points out any difference.
-
-Every partial rollout must end. The proposal says what ends it, such as a date or a result to reach. There are four outcomes:
+Loom shows which audiences have which version, and how long a version has been in effect for only some of them. Temporary differences between audiences are the company's business, but lasting ones have to be agreed. So Loom keeps pointing out a partial rollout until one of these happens:
 
 - **Everyone gets it.** The earlier version is superseded.
 - **It is dropped.** The new version is [withdrawn](#withdrawing), and the earlier version is in effect for everyone again.
 - **The difference stays for good.** A new proposal turns it into one scenario with a variation.
-- **A newer version overtakes it.** The proposal for the newer version says whether the rollout continues until the newer version replaces it, or ends at once. If it ends at once, the earlier version is in effect for that audience until the newer one arrives. The overtaken version is superseded.
-
-If the end point passes without an outcome, Loom keeps pointing it out. Extending the rollout goes beyond what was approved, so it needs approval.
+- **A newer version replaces it.** Until then, each audience keeps the version it has, unless the company switches it.
 
 ### Batches
 
-Scenarios that were split or combined are switched together: an audience gets all the new scenarios of the batch or none of them. Other scenarios approved in one proposal can be rolled out one after another, if the approved rollout says so.
+Scenarios that were split or combined are switched together: an audience gets all the new scenarios of the batch or none of them. If an audience gets only some of them, Loom points it out. Other scenarios approved in one proposal can be rolled out one after another.
 
 ### Evidence that comes after the start
 
 Some evidence can only be collected once the version is in effect. The scenario says which evidence this is and when it is expected. Until then, Loom shows it as expected, not as a problem. There are two cases:
 
 - **Pilots.** Evidence that needs real users is collected during the pilot. All evidence should be full before the version goes to everyone.
-- **[Manual steps](evidence.md#manual-steps).** Their traces exist only once people work the new way.
+- **[Work done by people](evidence.md#work-done-by-people).** Its traces exist only once people work the new way.
 
 Everything else should be verified before the version is switched on. If expected evidence does not arrive in time, Loom points it out.
 
 ## Going back
 
-| | Switching off | Withdrawing | New proposal |
+| | Switching off | Withdrawing | Another change |
 | --- | --- | --- | --- |
 | When | At any time | Until the change is in effect for everyone | Once it is in effect for everyone |
 | Lasts | Temporarily | For good | For good |
@@ -104,17 +103,17 @@ In each case the earlier version is in effect again. If there was no earlier ver
 
 A version can be switched off at any time without approval, even after it has reached everyone.
 
-Loom keeps pointing it out until one of three things happens: the version is switched on again, which needs no new approval; a newer version replaces it; or going back is made permanent by withdrawing the change or through a proposal. A version that is switched off does not count as waiting to be delivered.
+Loom keeps pointing it out until one of three things happens: the version is switched on again, which needs no new approval; a newer version replaces it; or going back is made permanent, by withdrawing the change or by another change. A version that is switched off does not count as waiting to be delivered.
 
 ### Withdrawing
 
-An agreed change can be withdrawn until it is in effect for everyone, including during a pilot. This only goes back to what is already in effect, so it needs no new proposal.
+An agreed change can be withdrawn until it is in effect for everyone, including during a pilot. This only goes back to what is already in effect. It takes a small proposal of its own, which says only what it withdraws and why.
 
 - A change is withdrawn as a whole, as it was agreed. Parts that are already in effect for everyone stay as they are.
 - To withdraw only a part, someone makes a new proposal with what should remain, and the people it affects approve it. A [batch](#batches) of split or combined scenarios can only be withdrawn whole.
-- The reason is recorded with the decision.
+- The people who had to approve the change approve the withdrawal, as described in [Who approves what](proposals.md#who-approves-what). Once they have, the change is withdrawn at once.
 - The [user needs](user-needs.md#user-need) the change was meant to answer are unanswered again.
-- A team lead cannot withdraw a change to a scenario. If the team can no longer deliver, the lead raises it with the product owner.
+- If a team can no longer deliver a change to a scenario, its lead can propose to withdraw it, but the product owners decide.
 
 ## Replacing a system
 

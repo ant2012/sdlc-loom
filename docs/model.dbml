@@ -1,0 +1,976 @@
+// SDLC Loom: the model in detail.
+//
+// This file states what the objects of the concept are, how they relate, and how
+// many of each there can be. It is a model of the concept, not a database design:
+// an id only means "this thing has an identity of its own".
+//
+// How to read it
+//   - "not null" means the concept requires it. Everything else is optional.
+//   - A table with only references is a many-to-many relationship.
+//   - "Rule" notes state what the structure alone cannot.
+//   - "Derived" notes name what Loom works out, so it is not recorded.
+//   - The files in views/ each show one topic. They only pick tables from this file,
+//     so a new table also has to be added to a view. model.md shows them as images, which
+//     scripts/draw-views.py draws again after a change here, in a view, or in its layout.
+
+Project sdlc_loom {
+  Note: 'The SDLC Loom concept as a detailed model'
+}
+
+// ---------------------------------------------------------------- Products
+
+Table business_domain {
+  id id [pk]
+  name text [not null]
+  Note: '''
+  The parent of products. No other rules depend on it.
+  Derived: the domains of a business process are those of the products it serves.
+  '''
+}
+
+Table product {
+  id id [pk]
+  business_domain_id id [not null, ref: > business_domain.id, note: 'Exactly one domain']
+  name text [not null]
+  Note: '''
+  Something the company offers to customers, or to its own people: an internal product.
+  The same rules hold for both.
+  Derived: the systems it relies on, through its scenarios and the modules that deliver them.
+  Derived: built on another product, when a scenario that applies to this product depends on one
+  that applies to the other product but not to this one.
+  '''
+}
+
+Table product_sold_with {
+  dependent_product_id id [not null, ref: > product.id, note: 'The product that is sold with the parent']
+  parent_product_id id [not null, ref: > product.id, note: 'The product it is sold with']
+  indexes {
+    (dependent_product_id, parent_product_id) [pk]
+  }
+  Note: '''
+  One way: the dependent product is sold with the parent product. It can also be sold on its own.
+  Rule: a product is not sold with itself, and two products are not each other's parent.
+  Rule: stated through scenarios that both products share.
+  '''
+}
+
+// ------------------------------------------------------- Business processes
+
+Table business_process {
+  id id [pk]
+  parent_process_id id [ref: > business_process.id, note: 'The process it is a part of. Empty at the top']
+  position int [note: 'Reading order within the parent. Has no effect on behavior']
+  name text [not null]
+  Note: '''
+  Processes form a tree. A subprocess is a process like any other.
+  Rule: a process is not above itself in the tree.
+  Rule: has at least one product owner, its own or from above; without one, it is a gap.
+  Rule: has no business domain of its own.
+  Derived: owned or delivered by the teams of the nearest process above, for each of the two
+  separately, if no team owns or delivers the process itself.
+  Derived: a stake in a process is also a stake in every process below it.
+  Derived: also serves every product that the processes below it serve.
+  Scenarios do not pass along the tree. Each belongs to the process that expects it.
+  Rearranging the tree needs no proposal.
+  '''
+}
+
+Table process_product {
+  business_process_id id [not null, ref: > business_process.id]
+  product_id id [not null, ref: > product.id]
+  indexes {
+    (business_process_id, product_id) [pk]
+  }
+  Note: '''
+  The process serves the product. Work inside the company serves an internal product.
+  Rule: every process serves at least one product, its own or through the processes below it.
+  Rule: a process that expects scenarios has at least one of its own.
+  '''
+}
+
+Table process_scenario {
+  business_process_id id [not null, ref: > business_process.id]
+  scenario_id id [not null, ref: > scenario.id]
+  position int [note: 'Reading order only. Has no effect on behavior']
+  indexes {
+    (business_process_id, scenario_id) [pk]
+  }
+  Note: '''
+  The process expects the scenario.
+  Rule: every scenario that is not retired is expected by at least one process.
+  Rule: added and removed only by an agreed proposal (join, leave).
+  '''
+}
+
+Table process_scenario_product {
+  business_process_id id [not null]
+  scenario_id id [not null]
+  product_id id [not null]
+  indexes {
+    (business_process_id, scenario_id, product_id) [pk]
+  }
+  Note: '''
+  Which of the products served by the process the scenario applies to.
+  This is the only link between a product and a scenario.
+  Rule: at least one for every scenario that a process expects.
+  '''
+}
+
+Ref: process_scenario_product.(business_process_id, scenario_id) > process_scenario.(business_process_id, scenario_id)
+Ref: process_scenario_product.(business_process_id, product_id) > process_product.(business_process_id, product_id)
+
+Table uncovered_part {
+  id id [pk]
+  business_process_id id [ref: > business_process.id]
+  module_id id [ref: > module.id]
+  description text [not null, note: 'What is known to exist, and why it has no scenario if there is a reason']
+  Note: '''
+  A part that is known to exist, but that no scenario describes.
+  Rule: exactly one of business process or module.
+  Rule: recorded and removed without approval, by anyone or an agent acting for them. Removed once a scenario covers it.
+  Derived: the uncovered parts of a product are those of the processes that serve it, and of a system those of its modules.
+  Loom never claims that these are all.
+  '''
+}
+
+// --------------------------------------------------------------- Scenarios
+
+Enum version_kind {
+  existing_behavior [note: 'This is how it works today']
+  change [note: 'This is how it should work']
+}
+
+Table scenario {
+  id id [pk]
+  name text [not null]
+  Note: '''
+  The identity that stays the same across versions.
+  Rule: scenarios do not overlap. Each expected behavior is in exactly one.
+  Rule: visible to everyone in the company.
+  '''
+}
+
+Table scenario_version {
+  id id [pk]
+  scenario_id id [not null, ref: > scenario.id]
+  kind version_kind [not null]
+  number int [note: 'Given when agreed. Empty while proposed']
+  previous_version_id id [ref: > scenario_version.id, note: 'The version it changes or corrects. Empty for the first one']
+  situation text [not null, note: 'Who, and in what circumstances']
+  indexes {
+    (scenario_id, number) [unique]
+  }
+  Note: '''
+  One state of a scenario. Does not change once agreed.
+  Existing behavior is in effect as soon as it is approved. A change is delivered first.
+  Existing behavior with a previous version corrects a description that was wrong. The software stays as it is.
+  Rule: a correction takes the place of the version it corrects wherever that one is in effect.
+  Rule: several proposed versions of a scenario can exist at once, as alternatives.
+  Rule: while proposed, previous_version moves to the newest agreed version. It is fixed once agreed.
+  For a correction, it is the version in effect instead.
+  Rule: if a version is corrected, an agreed change that builds on it and is not yet in effect must be confirmed
+  again, and moves to the correction.
+  Rule: previous_version is of the same scenario, and not always the number just before, because
+  a version can be withdrawn.
+  '''
+}
+
+Table outcome {
+  id id [pk]
+  situation text [note: 'When a variation applies. Empty for the main outcome']
+  expected_outcome text [not null]
+  source text [note: 'What existing behavior was taken from. Empty if a change brought it in']
+  Note: '''
+  What should happen, with its proofs. Does not change once agreed.
+  A variation is a lasting difference. A temporary one is a version for an audience.
+  Rule: every outcome of a version for existing behavior has a source, unless a change brought it in.
+  A source shows what was read, not that it really happens, so it is not evidence.
+  '''
+}
+
+Table version_outcome {
+  scenario_version_id id [not null, ref: > scenario_version.id]
+  outcome_id id [not null, ref: > outcome.id]
+  indexes {
+    (scenario_version_id, outcome_id) [pk]
+  }
+  Note: '''
+  Each version has one main outcome and any number of variations.
+  A new version reuses the outcomes that stay the same, so their evidence still counts.
+  Rule: exactly one outcome of a version has no situation: the main one.
+  Rule: an outcome is reused only by versions of the same scenario.
+  Rule: an outcome is reused only if the situation of the version, its products, and its proofs stay the same too.
+  Giving proofs to an outcome that has none does not make it a different one.
+  '''
+}
+
+Table outcome_product {
+  outcome_id id [not null, ref: > outcome.id]
+  product_id id [not null, ref: > product.id]
+  indexes {
+    (outcome_id, product_id) [pk]
+  }
+  Note: '''
+  Products a variation is limited to. None means it applies to all that share the scenario.
+  Rule: only for variations, never for the main outcome.
+  Rule: the scenario applies to these products.
+  '''
+}
+
+Table outcome_doubt {
+  id id [pk]
+  outcome_id id [not null, ref: > outcome.id]
+  why text [not null, note: 'What looks wrong, and who is harmed by it']
+  closed_by_id id [ref: > person.id, note: 'Empty while it stands']
+  closed_reason text [note: 'Why it is meant to be like this. Required when closed']
+  Note: '''
+  What is described looks like a mistake. Says nothing about whether the description is right.
+  Rule: raised by anyone, or an agent acting for them. Does not hold up an approval.
+  Rule: closed by a product owner responsible for the scenario, never by an agent.
+  Rule: only for an outcome of existing behavior, or of a version in effect. In a change that is still
+  proposed, it is a finding, a question, or an objection.
+  Derived: over, once no version that is proposed, agreed, or in effect has the outcome.
+  '''
+}
+
+Table scenario_dependency {
+  scenario_version_id id [not null, ref: > scenario_version.id]
+  depends_on_scenario_id id [not null, ref: > scenario.id, note: 'The scenario, not one of its versions']
+  indexes {
+    (scenario_version_id, depends_on_scenario_id) [pk]
+  }
+  Note: '''
+  Relies on behavior described in another scenario instead of repeating it. The only link between scenarios.
+  Rule: a scenario does not depend on itself.
+  '''
+}
+
+Table proof {
+  id id [pk]
+  outcome_id id [not null, ref: > outcome.id]
+  what_proves_it text [not null]
+  how_obtained text [not null, note: 'For work done by people, the trace it leaves and where. Never the data in it']
+  recheck_every interval [note: 'How often it is checked again. Set if it depends on work done by people']
+  due_after_start interval [note: 'How long after the version comes into effect it is due. Empty if it is due before the start']
+  Note: '''
+  What would prove an outcome, settled before the version is agreed.
+  Rule: every outcome that a change adds or rewords has at least one. One that it keeps can still have none.
+  Rule: if an outcome depends on work done by people, a proof shows that the work was done.
+  Derived: an outcome without a proof is marked as having no evidence.
+  '''
+}
+
+// ----------------------------------------------------------------- Systems
+
+Enum contract_kind {
+  api
+  event
+}
+
+Table system {
+  id id [pk]
+  name text [not null]
+}
+
+Table module {
+  id id [pk]
+  system_id id [not null, ref: > system.id]
+  name text [not null]
+  indexes {
+    (system_id, name) [unique]
+  }
+  Note: '''
+  Rule: every system has at least one.
+  Derived: the only module of a system is the whole system.
+  Everything else points to modules, never to systems.
+  '''
+}
+
+Table module_version {
+  id id [pk]
+  module_id id [not null, ref: > module.id]
+  name text [not null]
+  released_at timestamp [note: 'In production, possibly switched off. Empty if not released']
+  out_of_production_at timestamp [note: 'Empty while in production']
+  indexes {
+    (module_id, name) [unique]
+  }
+  Note: '''
+  If modules are delivered together, they share the version name of the system.
+  Several versions of a module can be in production at once.
+  What it uses and depends on is read from the code where possible.
+  Otherwise it is the same as for the previous version until someone corrects it.
+  '''
+}
+
+Table module_dependency {
+  module_version_id id [not null, ref: > module_version.id]
+  depends_on_module_id id [not null, ref: > module.id, note: 'Whichever version of it is running']
+  indexes {
+    (module_version_id, depends_on_module_id) [pk]
+  }
+  Note: '''
+  A dependency that no contract covers. Loom points it out.
+  Rule: not recorded if the module version uses a contract of the other module that covers it.
+  Rule: a module does not depend on itself.
+  Derived: all dependencies of a module version are these and the ones through contract_use.
+  '''
+}
+
+Table contract {
+  id id [pk]
+  module_id id [not null, ref: > module.id, note: 'The module that promises it']
+  kind contract_kind [not null]
+  name text [not null]
+}
+
+Table contract_version {
+  id id [pk]
+  contract_id id [not null, ref: > contract.id]
+  number int [not null]
+  promise text [not null]
+  added_in_id id [ref: > module_version.id, note: 'The first module version that offers it. Empty while only agreed']
+  dropped_in_id id [ref: > module_version.id, note: 'The first module version that no longer offers it. Empty while offered']
+  indexes {
+    (contract_id, number) [unique]
+  }
+  Note: '''
+  Old and new versions can exist side by side.
+  Rule: added_in and dropped_in are versions of the module that the contract belongs to.
+  Derived: offered by every module version from added_in until dropped_in, in order of release.
+  '''
+}
+
+Table contract_use {
+  module_version_id id [not null, ref: > module_version.id, note: 'The module version that relies on it']
+  contract_version_id id [not null, ref: > contract_version.id]
+  indexes {
+    (module_version_id, contract_version_id) [pk]
+  }
+  Note: '''
+  Derived: a contract version can be removed once no module version in production uses it.
+  Derived: dropped too early, if one in production uses it and none in production offers it.
+  '''
+}
+
+// ------------------------------------------------------------------ People
+
+Enum team_type {
+  dev
+  business_ops
+}
+
+Enum responsibility_kind {
+  owns [note: 'Decides what should happen in it: a product or a business process']
+  delivers [note: 'Makes it happen: a business process or a module']
+}
+
+Table person {
+  id id [pk]
+  name text [not null]
+}
+
+Table team {
+  id id [pk]
+  parent_team_id id [ref: > team.id, note: 'Empty at the top of the company']
+  name text [not null]
+  type team_type [note: 'Empty if the team delivers nothing']
+  Note: '''
+  Teams form a tree that describes the company.
+  Rule: a team is not above itself in the tree.
+  Rule: type is required for a team that delivers something.
+  Rule: responsibility, approval, and stakes do not pass up or down the tree.
+  Derived: a gap in a team is shown to the lead of the nearest team above it that has one.
+  '''
+}
+
+Table role {
+  id id [pk]
+  name text [not null, unique, note: 'What the company calls it']
+  approves_for responsibility_kind [note: 'Empty if it approves nothing']
+  Note: '''
+  Defined by the company. Rules depend on approves_for, never on the name.
+  These documents say product owner for a role that approves for what a team owns,
+  and team lead for one that approves for what a team delivers.
+  Rule: there is at least one role of each of these two.
+  '''
+}
+
+Table team_member {
+  id id [pk]
+  team_id id [not null, ref: > team.id]
+  person_id id [not null, ref: > person.id]
+  role_id id [not null, ref: > role.id]
+  indexes {
+    (team_id, person_id, role_id) [unique]
+  }
+  Note: '''
+  One person in one role in one team. A person can have several roles in a team, and different roles in different teams.
+  Rule: in a team, at most one person has a role that approves for what it delivers: the lead.
+  Rule: any number can have a role that approves for what it owns. All of them must approve.
+  Derived: a team without a lead is a gap.
+  Derived: a team that owns something and has no product owner is a gap.
+  '''
+}
+
+Table team_responsibility {
+  id id [pk]
+  team_id id [not null, ref: > team.id]
+  kind responsibility_kind [not null]
+  product_id id [ref: > product.id]
+  business_process_id id [ref: > business_process.id]
+  module_id id [ref: > module.id]
+  ended_at timestamp [note: 'Empty while it lasts. Kept, so that old approvals can still be explained']
+  Note: '''
+  What a team owns or delivers. Always held by a team, never by a person.
+  Who must approve a proposal follows from this and from the roles in the team.
+  Rule: exactly one of product, business process, or module.
+  Rule: each kind only points to the subjects named in responsibility_kind.
+  Rule: a team has the same responsibility only once at a time.
+  Rule: product owners approve if a proposal changes what something their team owns gets.
+  Rule: the lead approves if the team has to change its software or its work.
+  Derived: whoever delivers a module answers for its contracts.
+  Derived: a scenario is owned by the teams that own the processes that expect it and the products
+  it applies to. It is delivered by the teams that deliver those processes and its modules.
+  Derived: passes down to subprocesses that have no team of their own for the same kind.
+  Derived: a gap is a product or process nobody owns, or a module nobody delivers.
+  Derived: the teams responsible for a system are those that deliver its modules.
+  '''
+}
+
+Table stake {
+  team_id id [not null, ref: > team.id]
+  business_process_id id [not null, ref: > business_process.id]
+  indexes {
+    (team_id, business_process_id) [pk]
+  }
+  Note: '''
+  The team depends on the business process or answers for its result. Gives no right to approve.
+  Derived: a business ops team has a stake in the processes it delivers.
+  '''
+}
+
+Table approval_delegation {
+  id id [pk]
+  from_team_member_id id [not null, ref: > team_member.id, note: 'The person and the role whose approval is delegated. Stays accountable']
+  team_responsibility_id id [ref: > team_responsibility.id, note: 'What it covers. Empty for everything the role approves for']
+  to_person_id id [not null, ref: > person.id]
+  ended_at timestamp [note: 'Can be ended at any time']
+  Note: '''
+  Approves proposals in someone's place. Only the approval is delegated, never the responsibility.
+  Rule: the role approves for something. Any such role can delegate.
+  Rule: the responsibility is of the same team, and of the kind the role approves for.
+  Rule: to_person needs no role of their own that approves.
+  Rule: ends when the person who delegated loses the role, to_person leaves, or the team gives up the responsibility.
+  '''
+}
+
+Table agent {
+  id id [pk]
+  name text [not null]
+  person_id id [ref: > person.id]
+  team_id id [ref: > team.id]
+  Note: '''
+  Rule: acts for exactly one person or one team.
+  Rule: never approves, and never confirms that something is not affected.
+  Derived: its responsibilities and stakes are those of whoever it acts for.
+  '''
+}
+
+// -------------------------------------------------------------- User needs
+
+Table user_need {
+  id id [pk]
+  text text [not null, note: 'What is asked for, in their own words']
+  why text [not null]
+  team_id id [ref: > team.id, note: 'The stakeholder. Empty for a customer, and never says which one']
+  recorded_by_id id [not null, ref: > person.id]
+  recorded_at timestamp [not null]
+  Note: '''
+  Rule: concerns at least one business process.
+  Derived: declined, once every product owner of its processes has declined it.
+  Derived: otherwise proposed, agreed, or in effect, like the answer that is furthest behind.
+  Derived: otherwise unanswered. Silence never declines a need.
+  '''
+}
+
+Table user_need_process {
+  user_need_id id [not null, ref: > user_need.id]
+  business_process_id id [not null, ref: > business_process.id]
+  indexes {
+    (user_need_id, business_process_id) [pk]
+  }
+  Note: 'What the user need concerns. A product owner can correct it.'
+}
+
+Table user_need_decline {
+  user_need_id id [not null, ref: > user_need.id]
+  product_owner_id id [not null, ref: > person.id]
+  reason text [not null]
+  indexes {
+    (user_need_id, product_owner_id) [pk]
+  }
+  Note: '''
+  One product owner declines the need. Several may have to, across all its processes.
+  Rule: only while nothing answers it.
+  '''
+}
+
+Table user_need_answer {
+  user_need_id id [not null, ref: > user_need.id]
+  proposal_change_id id [not null, ref: > proposal_change.id]
+  indexes {
+    (user_need_id, proposal_change_id) [pk]
+  }
+  Note: '''
+  The change answers the need. If a scenario already answers it, this is the change that brought in its version in effect.
+  Several needs can have the same answer, which shows how many asked for it.
+  Rule: recorded by a product owner of a process the need concerns, or by the author of the proposal.
+  A need can have several answers, also in different proposals.
+  Derived: an answer no longer counts if its change is withdrawn, or replaced before it is in effect for everyone.
+  Derived: the need is closed for good, once all answers that count are in effect for everyone. Later changes do not reopen it.
+  Derived: the need is unanswered again, if no answer counts any more.
+  '''
+}
+
+// --------------------------------------------------------------- Proposals
+
+Enum proposal_state {
+  draft [note: 'Only its author sees it']
+  open [note: 'Published, and waiting for approval']
+  agreed
+  withdrawn [note: 'By its author before it was agreed, or by another proposal afterwards']
+}
+
+Enum change_kind {
+  add
+  change
+  retire
+  join
+  leave
+  move [note: 'Other modules take over the scenario']
+  contract
+  withdraw [note: 'Gives up another proposal that was agreed']
+}
+
+Enum impact_result {
+  affected
+  not_affected
+  cannot_tell
+}
+
+Enum finding_kind {
+  overlap [note: 'Two scenarios describe the same behavior']
+  contradiction [note: 'Two scenarios ask for opposite things']
+  incomplete [note: 'Something is missing or vague']
+  question [note: 'Something has to be answered before the proposal is agreed']
+}
+
+Enum finding_state {
+  open [note: 'Nobody has decided yet']
+  resolved [note: 'The proposal was changed, and the problem is gone or the question answered']
+  dismissed [note: 'Judged not to be a problem']
+}
+
+Enum approval_answer {
+  approved
+  objected
+}
+
+Table proposal {
+  id id [pk]
+  title text [not null]
+  author_id id [not null, ref: > person.id]
+  drafted_by_agent_id id [ref: > agent.id]
+  state proposal_state [not null]
+  revision int [not null, note: 'Goes up when approvals must be confirmed again']
+  rationale text [note: 'Why. Required once published']
+  rejected_alternatives text
+  agreed_at timestamp [note: 'Empty until agreed']
+  withdrawn_reason text [note: 'Required if its author withdraws it. Otherwise the reason is in the proposal that withdraws it']
+  Note: '''
+  Agreed and withdrawn as a whole. Once agreed, it is the decision, and what it says does not change.
+  Derived: withdrawn after it was agreed, if it has agreed_at.
+  Derived: the earlier decisions it changes, from the previous versions of what it changes. An earlier
+  decision still stands for everything that no later one has changed.
+  Derived: who decided, from its approvals, and which scenarios it shaped, from its changes.
+  Rule: a draft is seen only by its author and an agent acting for them. It needs no approval, and can be deleted.
+  Rule: once published, it cannot become a draft again or be deleted, only withdrawn.
+  Rule: once published, it has at least one change.
+  Rule: never made by Loom itself.
+  '''
+}
+
+Table proposal_change {
+  id id [pk]
+  proposal_id id [not null, ref: > proposal.id]
+  kind change_kind [not null]
+  scenario_version_id id [ref: - scenario_version.id, note: 'The new version, for add and change']
+  scenario_id id [ref: > scenario.id, note: 'For retire, join, leave, and move']
+  contract_version_id id [ref: - contract_version.id, note: 'The new version, for contract']
+  withdraws_proposal_id id [ref: > proposal.id, note: 'The agreed proposal, for withdraw']
+  business_process_id id [ref: > business_process.id, note: 'For join and leave']
+  product_id id [ref: > product.id, note: 'For join and leave, if a product joins or leaves']
+  batch_number int [note: 'Changes with the same number in a proposal are switched on together. Empty if it can be switched on alone']
+  Note: '''
+  Rule: exactly one of scenario version, scenario, contract version, or withdrawn proposal, as the kind says.
+  Rule: withdraw is the only change in its proposal, and withdraws the other one as a whole.
+  Rule: withdraw is possible until the other proposal is in effect for everyone. It cannot be withdrawn itself.
+  Rule: only add and change create a scenario version. The others leave what it says the same.
+  Rule: add brings a new scenario, and change a new version of one. Both can describe existing behavior or a change.
+  Rule: a new scenario also joins at least one process in the same proposal.
+  Rule: every scenario version comes from exactly one change.
+  Rule: a contract version comes from at most one. It has none if it affects no other module.
+  Rule: splitting or combining retires the old scenarios and adds the new ones in one batch.
+  '''
+}
+
+Table proposal_change_module {
+  proposal_change_id id [not null, ref: > proposal_change.id]
+  module_id id [not null, ref: > module.id]
+  implemented_in_id id [ref: > module_version.id, note: 'The first module version that has the change. Empty while only planned']
+  indexes {
+    (proposal_change_id, module_id) [pk]
+  }
+  Note: '''
+  All modules that deliver the scenario once the change is in effect. For retire, all that delivered it until then.
+  Rule: only for add, change, join, move, and retire. Required for move.
+  For retire, implemented_in is the first module version without the code of the scenario.
+  Derived: leftover code, if the scenario is retired and no longer in effect, but one of its modules has no
+  released version without the code.
+  Derived: for a move, the modules that delivered the scenario before and are not listed stop doing so.
+  Derived: none means that only people deliver it.
+  Rule: implemented_in is a version of the same module.
+  Derived: released, if implemented_in is released. Verified, if the evidence is full,
+  apart from outcomes that the change kept and that have no proof.
+  Derived: the change is ready, when every module is verified and released and every team needed has adopted it.
+  '''
+}
+
+Table approver {
+  id id [pk]
+  proposal_id id [not null, ref: > proposal.id]
+  person_id id [not null, ref: > person.id]
+  team_responsibility_id id [ref: > team_responsibility.id, note: 'Why they are needed. Empty if they were asked']
+  asked_by_id id [ref: > person.id, note: 'Who asked them to approve as well']
+  request_ended_at timestamp [note: 'Set if whoever asked took the request back']
+  Note: '''
+  Someone whose approval a proposal needs.
+  Rule: either because of a team responsibility, or because they were asked.
+  Rule: the person has a role in that team that approves for that kind of responsibility.
+  Rule: only someone who is an approver for a team responsibility can ask others.
+  Rule: one person can be needed for several reasons. Each one is a row of its own.
+  '''
+}
+
+Table approval {
+  id id [pk]
+  approver_id id [not null, ref: > approver.id]
+  given_by_id id [not null, ref: > person.id, note: 'The approver, or whoever they delegated it to']
+  answer approval_answer [not null]
+  proposal_revision int [not null, note: 'The revision the answer is about']
+  reason text [note: 'Required for an objection']
+  given_at timestamp [not null]
+  withdrawn_at timestamp [note: 'For an objection']
+  Note: '''
+  What an approver answered. Always given by a person, never by an agent.
+  Rule: an approval counts only for the current revision of the proposal.
+  Rule: an objection stands until it is withdrawn, also after a revision.
+  Rule: silence is not an answer.
+  Derived: the proposal is agreed when every approver has approved, no objection stands, and no finding is open.
+  '''
+}
+
+Table impact {
+  id id [pk]
+  proposal_id id [not null, ref: > proposal.id]
+  proposal_revision int [not null, note: 'Worked out again for each revision']
+  scenario_id id [ref: > scenario.id]
+  module_id id [ref: > module.id, note: 'For a contract change']
+  result impact_result [not null, note: 'What Loom found']
+  reason text [not null, note: 'If affected, which outcome is no longer true, or which new case appears']
+  Note: '''
+  What else a revision of the proposal could affect.
+  Rule: only the impact of the current revision counts, with its confirmations.
+  Rule: either a scenario or a module.
+  Rule: an affected scenario becomes a change in the same proposal.
+  Rule: covers every scenario that depends on a changed one or shares a module with it, every module that uses
+  a changed contract, and whatever else Loom finds by reading the change.
+  Rule: cannot_tell counts as affected until confirmed, if the scenario depends on a changed one, or for a module.
+  Otherwise it is only shown, and does not hold up the proposal.
+  '''
+}
+
+Table impact_confirmation {
+  impact_id id [not null, ref: > impact.id]
+  person_id id [not null, ref: > person.id]
+  indexes {
+    (impact_id, person_id) [pk]
+  }
+  Note: '''
+  A person confirms "not affected". A statement, not evidence.
+  Derived: marked as having no evidence, until evidence collected after the change was implemented matches.
+  Rule: needed from everyone whose approval would be needed.
+  '''
+}
+
+Table finding {
+  id id [pk]
+  proposal_id id [not null, ref: > proposal.id]
+  kind finding_kind [not null]
+  scenario_id id [ref: > scenario.id, note: 'The scenario in the proposal. Empty for a question about the whole proposal']
+  other_scenario_id id [ref: > scenario.id, note: 'For an overlap or a contradiction']
+  description text [not null]
+  state finding_state [not null]
+  dismissed_by_id id [ref: > person.id]
+  dismissed_reason text
+  dismissed_revision int [note: 'The revision of the proposal they judged']
+  Note: '''
+  Something that has to be settled before the proposal is agreed.
+  Rule: a question is raised by a person, or by an agent acting for them. Everything else is raised by Loom.
+  Rule: a question is resolved by the author, by answering it in the proposal. The approvers then confirm the new revision.
+  Rule: scenario is empty only for a question.
+  Rule: for overlaps and contradictions, Loom compares the scenario with those that are agreed or in effect,
+  and with those in other open proposals.
+  Rule: a proposal cannot be agreed while it has an open finding.
+  Rule: dismissed by an approver of the proposal, who gives a reason. An agent cannot do it.
+  Rule: once dismissed, it is not raised again, unless a later revision changes the scenario in the proposal.
+  '''
+}
+
+// ---------------------------------------------------- Delivery and rollout
+
+Table audience {
+  id id [pk]
+  product_id id [not null, ref: > product.id]
+  users text [not null, note: 'A group, never who is in it']
+  is_everyone bool [not null, note: 'All users of the product']
+  indexes {
+    (product_id, users) [unique]
+  }
+  Note: '''
+  A group of users in one product. One user can get different behavior in different products.
+  Rule: audiences overlap only within one product.
+  Can be used for any scenario and process.
+  '''
+}
+
+Table in_effect {
+  id id [pk]
+  scenario_version_id id [not null, ref: > scenario_version.id]
+  business_process_id id [not null, ref: > business_process.id]
+  audience_id id [not null, ref: > audience.id]
+  started_at timestamp [not null]
+  ended_at timestamp [note: 'Empty while it is in effect']
+  Note: '''
+  A period in which users really got a version, in one business process and for one audience.
+  Rule: read from what is switched on. Loom neither plans nor approves a rollout.
+  Rule: at any time, at most one version of a scenario per process and audience.
+  Rule: the process expects the scenario for the product of the audience, or did until it left.
+  Rule: an audience gets every new scenario of a batch or none; otherwise Loom points it out.
+  Derived: why it ended. The change was withdrawn, a newer version is in effect, the scenario was
+  retired, or the process or product left it. If none of these, it was switched off.
+  Derived: partial rollout, while the version is in effect but not for everyone, and since when.
+  Derived: waiting to be delivered, if it is agreed, not withdrawn or replaced, and was never in effect there.
+  '''
+}
+
+Table in_effect_module {
+  in_effect_id id [not null, ref: > in_effect.id]
+  module_id id [not null, ref: > module.id]
+  indexes {
+    (in_effect_id, module_id) [pk]
+  }
+  Note: '''
+  The module delivered the version in that period. None means that only people did.
+  Rule: when a move to other modules takes effect, a new period starts with the same version.
+  '''
+}
+
+Table adoption {
+  proposal_change_id id [not null, ref: > proposal_change.id]
+  team_id id [not null, ref: > team.id]
+  confirmed_by_id id [not null, ref: > person.id, note: 'The team lead']
+  confirmed_at timestamp [not null]
+  indexes {
+    (proposal_change_id, team_id) [pk]
+  }
+  Note: '''
+  A business ops team is ready to work the new way. No row until it is.
+  Derived: needed from every business ops team whose lead had to approve the change.
+  '''
+}
+
+// ---------------------------------------------------------------- Evidence
+
+Table evidence {
+  id id [pk]
+  proof_id id [not null, ref: > proof.id]
+  business_process_id id [not null, ref: > business_process.id]
+  audience_id id [not null, ref: > audience.id]
+  module_version_id id [ref: > module_version.id, note: 'Empty for a trace of work done by people']
+  matches bool [not null]
+  where_observed text [not null, note: 'Never the data itself']
+  observed_at timestamp [not null]
+  outdated_by_id id [ref: > module_version.id, note: 'The first module version that affects it. Empty while it holds']
+  conflicts_with_scenario_id id [ref: > scenario.id, note: 'If it does not match because the software does what this scenario says']
+  Note: '''
+  One observation of whether an outcome really happens. Never changed: renewing it adds another one.
+  Rule: outdated_by is set also if Loom cannot tell whether the module version affects it.
+  Derived: also outdated, once recheck_every of its proof has passed.
+  Derived: counts, if it matches, is not outdated, and is the latest for its proof, process, audience, and module.
+  Derived: counts for every version that has the outcome. Evidence for everyone also counts for
+  smaller audiences of the same product, if they have the same outcome.
+  Derived: full, when every outcome has a proof, every proof is covered, and every related process, product, and module
+  is covered at least once. Not every combination is needed.
+  Rule: conflicts_with is another scenario, and only set if the evidence does not match.
+  Derived: drift, if the latest one does not match an outcome that is in effect, and names no other scenario.
+  Derived: conflict, if it does name one. Over, once newer evidence matches.
+  '''
+}
+
+// ------------------------------------------------- Messages and work items
+
+Enum message_kind {
+  question
+  answer
+  opinion
+}
+
+Table message {
+  id id [pk]
+  kind message_kind [not null]
+  proposal_id id [not null, ref: > proposal.id]
+  finding_id id [ref: > finding.id, note: 'If it is about a finding of the proposal']
+  person_id id [ref: > person.id, note: 'If a person says it']
+  agent_id id [ref: > agent.id, note: 'If an agent says it, for the person or team it acts for']
+  replies_to_id id [ref: > message.id, note: 'For an answer']
+  text text [not null]
+  sent_at timestamp [not null]
+  Note: '''
+  What people and agents say about a proposal. Does not hold it up.
+  Rule: from either a person or an agent.
+  Rule: the finding belongs to the same proposal.
+  Rule: an answer replies to a question, and is about the same proposal and finding.
+  Derived: a question is open until it has an answer.
+  Notifications are not messages. Loom works out what to tell and whom.
+  Approvals and objections are not messages. See approval.
+  '''
+}
+
+Table message_recipient {
+  message_id id [not null, ref: > message.id]
+  person_id id [not null, ref: > person.id]
+  indexes {
+    (message_id, person_id) [pk]
+  }
+  Note: 'Who is asked. Everyone who can see the proposal can read the message anyway.'
+}
+
+Table ticket {
+  id id [pk]
+  tracker_reference text [not null, unique]
+  is_closed bool [not null]
+  needs_no_scenario_by_id id [ref: > person.id, note: 'The team lead who decided that it changes no expected behavior']
+  Note: '''
+  Read from the work tracker. Loom never creates, moves, or closes one.
+  Derived: work without a scenario, if it has no reference and nobody decided that it needs none.
+  '''
+}
+
+Table ticket_reference {
+  id id [pk]
+  ticket_id id [not null, ref: > ticket.id]
+  proposal_change_id id [ref: > proposal_change.id, note: 'The agreed change it delivers']
+  scenario_id id [ref: > scenario.id, note: 'The scenario it fixes a bug in']
+  Note: '''
+  Rule: either a change or a scenario. A ticket can have several references.
+  Derived: an agreed change that no ticket delivers.
+  Derived: an open ticket for a change that was withdrawn or replaced.
+  Derived: a change whose tickets are all closed, but which is not verified.
+  '''
+}
+
+// ------------------------------------------------------------------ Groups
+
+TableGroup products {
+  business_domain
+  product
+  product_sold_with
+}
+
+TableGroup business_processes {
+  business_process
+  process_product
+  process_scenario
+  process_scenario_product
+  uncovered_part
+}
+
+TableGroup scenarios {
+  scenario
+  scenario_version
+  outcome
+  version_outcome
+  outcome_product
+  outcome_doubt
+  scenario_dependency
+  proof
+}
+
+TableGroup systems {
+  system
+  module
+  module_version
+  module_dependency
+  contract
+  contract_version
+  contract_use
+}
+
+TableGroup people {
+  person
+  team
+  role
+  team_member
+  team_responsibility
+  stake
+  approval_delegation
+  agent
+}
+
+TableGroup user_needs {
+  user_need
+  user_need_process
+  user_need_decline
+  user_need_answer
+}
+
+TableGroup proposals {
+  proposal
+  proposal_change
+  proposal_change_module
+  approver
+  approval
+  impact
+  impact_confirmation
+  finding
+}
+
+TableGroup delivery {
+  audience
+  in_effect
+  in_effect_module
+  adoption
+}
+
+TableGroup evidence_and_drift {
+  evidence
+}
+
+TableGroup messages_and_work {
+  message
+  message_recipient
+  ticket
+  ticket_reference
+}
