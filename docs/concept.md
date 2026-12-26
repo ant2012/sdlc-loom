@@ -108,7 +108,7 @@ flowchart LR
 | Scenario | Describes expected business behavior in language every role understands |
 | User need | Records what a stakeholder asks for and why, in their own words |
 | Proposal | Suggests adding, changing, sharing, or retiring scenarios, moving them to other modules, or changing a contract, agreed as a whole |
-| Decision | An agreed proposal: the choice, who approved it, why, and rejected alternatives |
+| Decision | An agreed proposal: the choice, who approved it, why, rejected alternatives, and accepted drawbacks |
 | Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
 | Approval | What someone whose approval is needed [answered](proposals.md#agreement): yes, or an objection and why |
 | Message | A [question, answer, or opinion](agents-and-messages.md#messages) about a proposal |

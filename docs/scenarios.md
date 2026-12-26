@@ -9,6 +9,8 @@ A scenario describes one business situation and what should happen in it, writte
 - the expected outcome;
 - variations, where the outcome changes.
 
+This is close to a use case with a basic flow and alternative flows, as in [Use-Case 2.0](https://queue.acm.org/detail.cfm?id=2912151), but a scenario describes outcomes, not steps.
+
 It is not a requirement, a ticket, or a UI flow. It stays true even if the software is rewritten.
 
 A scenario says what should happen. A decision says why it was settled that way. One decision can shape many scenarios, so a proposal to change it shows which ones to revisit.
@@ -65,6 +67,8 @@ A scenario starts with its situation and normally leads to the expected outcome.
 - **Where it leaves the normal way.** Variations are in order, and several can leave at the same point. One that can happen at any time has no place in the order.
 - **Whether the scenario ends there.** If it does, the expected outcome no longer happens. If it does not, the expected outcome still happens, together with that of the variation.
 
+The second is the difference between interrupting and non-interrupting events in [BPMN](https://www.omg.org/spec/BPMN).
+
 From this, Loom shows the scenario as a diagram. It does not describe steps in between, because how the software or the people get there can change while the scenario stays true. If it matters who passes what to whom, an outcome says so.
 
 ## What comes next
@@ -107,7 +111,31 @@ Whether evidence is enough is settled by the scenario itself, not judged after d
 - be detailed enough to show, for the expected outcome and every variation, what would prove it and [how that evidence is obtained](evidence.md);
 - have its relationships to business processes, products, and modules well identified, so it is clear where each piece of evidence comes from.
 
-Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships. To find missing variations, it goes through what usually goes wrong: something is refused, fails, is repeated, comes late, or is only partly done, or it depends on who does it, on a setting, or on what is changed afterwards. The people approving the proposal decide whether each one is a real problem. If it is not, any of them can [dismiss it](proposals.md#findings).
+Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships.
+
+An outcome is vague unless it:
+
+- has one meaning, so that everyone who reads it understands the same;
+- says one thing, so that it cannot be partly true;
+- can be proven, so that evidence either matches it or does not.
+
+These are three of the characteristics of a good requirement in [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html): unambiguous, singular, and verifiable.
+
+To find missing variations, Loom asks of each scenario what happens if something:
+
+- is refused or fails;
+- is repeated;
+- comes too early or too late;
+- happens in the wrong order;
+- is only partly done;
+- is more or less than expected;
+- is replaced by something else;
+- depends on who does it or on a setting;
+- is changed afterwards.
+
+Most of these cases follow the guide words of HAZOP ([IEC 61882](https://webstore.iec.ch/en/publication/24321)), a method for finding what can go wrong.
+
+The people approving the proposal decide whether each thing Loom points out is a real problem. If it is not, any of them can [dismiss it](proposals.md#findings).
 
 What is still unclear is recorded as an [open question](proposals.md#open-questions) of the proposal, which cannot be agreed until the question is settled.
 

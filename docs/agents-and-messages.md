@@ -12,7 +12,7 @@ An agent takes on the responsibilities and stakes of the person or team it acts 
 
 An agent can draft, check, ask, and answer for them. It can also summarize a proposal and recommend whether to approve it. It can never approve: approval is always given by a person, because that is where someone takes responsibility. For the same reason, it can only suggest that something is [not affected](proposals.md#impact-on-other-scenarios); a person confirms it.
 
-For everything recorded, Loom keeps who did it and when. Whatever an agent does shows both the agent and who it acts for, so people always know whether they are dealing with a person or an agent, and the history stays clear.
+For everything recorded, Loom keeps who did it and when. Whatever an agent does shows both the agent and who it acts for, so people always know whether they are dealing with a person or an agent, and the history stays clear. [W3C PROV](https://www.w3.org/TR/prov-overview/) describes where things come from in the same way: who did something, and on whose behalf.
 
 ## Messages
 

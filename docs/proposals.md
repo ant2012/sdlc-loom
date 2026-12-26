@@ -24,6 +24,7 @@ What follows is described in [Delivery and rollout](delivery.md).
 - **What changes.** One or more changes to scenarios or contracts, or an agreed proposal that it [withdraws](delivery.md#withdrawing).
 - **Why.** The people who approve need to know the reason, so a proposal cannot be published without it.
 - **What was rejected.** The alternatives that were considered, if any.
+- **Which drawbacks are accepted.** The known downsides of the change, if any, so the people who approve accept them knowingly.
 - **Which modules deliver it.** For a new or changed scenario, for joining one, and for a move to other modules. For retiring one, the modules that delivered it until then. Loom uses this to work out the [impact](#impact-on-other-scenarios).
 
 ## Drafts
@@ -94,7 +95,7 @@ A proposal is agreed when everyone whose approval is needed has approved it and 
 - Only someone whose approval is needed can object. An objection holds up the proposal until the person who raised it withdraws it. Anyone else can ask questions or give an [opinion](#opinions).
 - If the content of a proposal is revised, approvals already given must be confirmed again, and so must every answer that something is [not affected](#impact-on-other-scenarios).
 
-A decision is an agreed proposal. It says what was chosen, why, and what was rejected, exactly as it was approved. A proposal is agreed as a whole, so it is one decision. If parts of a proposal need separate reasons, Loom can suggest splitting it, but the author decides. A decision does not change on its own. Changing it takes a new proposal, and the earlier decision is kept as history. It still stands for everything the new proposal does not change. Loom knows which earlier decisions a proposal changes from the versions it builds on.
+A decision is an agreed proposal. It says what was chosen, why, what was rejected, and which drawbacks were accepted, exactly as it was approved, much like a decision record in [MADR](https://adr.github.io/madr/). A proposal is agreed as a whole, so it is one decision. If parts of a proposal need separate reasons, Loom can suggest splitting it, but the author decides. A decision does not change on its own. Changing it takes a new proposal, and the earlier decision is kept as history. It still stands for everything the new proposal does not change. Loom knows which earlier decisions a proposal changes from the versions it builds on.
 
 ## Changes
 

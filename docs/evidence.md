@@ -4,7 +4,11 @@ Part of the [SDLC Loom concept](concept.md).
 
 ## Full evidence
 
-Evidence is full when the expected outcome and every variation are covered, and every related business process, product, and module is covered at least once. Not every combination of them needs evidence of its own. What would prove each of them is settled in the [scenario](scenarios.md#completeness). A scenario is verified when its evidence is full, for software and work done by people alike. If it is in effect for different [audiences](delivery.md#audiences), this is judged for each of them. Evidence for everyone who uses a product also counts for smaller audiences of it that get the same outcome, so what is tested before a pilot does not have to be tested again for the pilot.
+Evidence is full when the expected outcome and every variation are covered, and every related business process, product, and module is covered at least once. Not every combination of them needs evidence of its own. What would prove each of them is settled in the [scenario](scenarios.md#completeness).
+
+A scenario is verified when its evidence is full, for software and work done by people alike. If it is in effect for different [audiences](delivery.md#audiences), this is judged for each of them. Evidence for everyone who uses a product also counts for smaller audiences of it that get the same outcome, so what is tested before a pilot does not have to be tested again for the pilot.
+
+This follows the idea of an assurance case, as in [SACM](https://www.omg.org/spec/SACM) and [GSN](https://scsc.uk/gsn): an outcome is a claim, and it is only verified while evidence supports it.
 
 If a new version leaves an outcome as it was, the evidence for it still counts, for the audiences it was collected for. If a module that delivers it changes, the evidence is [renewed](#drift) as usual.
 

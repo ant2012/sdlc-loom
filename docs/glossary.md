@@ -14,7 +14,7 @@ Short meanings of the terms used in these documents. Each one links to the full 
 | [Business process](business-processes.md#business-process) | How a certain kind of work gets done, from start to finish |
 | [Conflict](evidence.md#conflicts-between-scenarios) | The software does what one scenario says and because of that breaks another |
 | [Contract](systems.md#contracts) | What a module promises to the modules that use it |
-| [Decision](proposals.md#agreement) | An agreed proposal: what was chosen, why, and what was rejected |
+| [Decision](proposals.md#agreement) | An agreed proposal: what was chosen, why, what was rejected, and which drawbacks were accepted |
 | [Drift](evidence.md#drift) | What really happens no longer matches the version in effect |
 | [Evidence](evidence.md) | Shows that the software, and the people using it, do what a scenario says |
 | [Gap](people.md#gaps) | Something in the model that nobody is responsible for |
