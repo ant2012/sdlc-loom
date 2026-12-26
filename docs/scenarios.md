@@ -69,8 +69,9 @@ From this, Loom shows the scenario as a diagram. It does not describe steps in b
 
 ## What comes next
 
-A scenario can say which scenarios can come next: after its expected outcome, which is the normal way, or after one of its variations. From this, Loom shows how a [business process](business-processes.md#business-process) flows and where it branches.
+A scenario can say which scenarios can come next: after its expected outcome, or after one of its variations. From this, Loom shows how a [business process](business-processes.md#business-process) flows and where it branches.
 
+- An outcome can lead to several scenarios. The situation of each one says when it applies, so the link does not repeat it. If that is not clear, the situation has to be more exact.
 - What comes next is part of the version, so it is agreed with it. If only this changes, the outcomes and their evidence stay the same.
 - It only shows the flow. It is not a dependency, so it is no reason to look for [impact](proposals.md#impact-on-other-scenarios).
 - If several processes share a scenario, each shows only what comes next among the scenarios it expects itself.

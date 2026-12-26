@@ -191,8 +191,8 @@ Table outcome_next {
     (scenario_version_id, outcome_id, next_scenario_id) [pk]
   }
   Note: '''
-  Which scenario can come next in the process, after this outcome. The main outcome gives the normal way,
-  and a variation gives a branch.
+  Which scenario can come next in the process, after this outcome. An outcome can lead to several.
+  Rule: the situation of the next scenario says when it applies. The link does not repeat it.
   Rule: only shows the flow. It is not a dependency, and no reason to look for impact.
   Rule: belongs to the version and is agreed with it. The outcome stays the same if only this changes.
   Rule: a scenario does not lead to itself.
