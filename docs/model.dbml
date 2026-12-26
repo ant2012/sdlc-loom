@@ -11,6 +11,7 @@
 //   - "Derived" notes name what Loom works out, so it is not recorded.
 //   - For everything recorded, Loom also keeps who did it, for whom if it was an agent, and when.
 //     A table names a person, an agent, or a time only where the concept depends on it.
+//     This is the idea of W3C PROV: https://www.w3.org/TR/prov-overview/
 //   - The files in views/ each show one topic. They only pick tables from this file,
 //     so a new table also has to be added to a view. model.md shows them as images, which
 //     scripts/draw-views.py draws again after a change here, in a view, or in its layout.
@@ -224,11 +225,13 @@ Table version_outcome {
     (scenario_version_id, outcome_id) [pk]
   }
   Note: '''
-  Each version has one main outcome and any number of variations.
+  Each version has one main outcome and any number of variations, like the flows in Use-Case 2.0:
+  https://queue.acm.org/detail.cfm?id=2912151
   A new version reuses the outcomes that stay the same, so their evidence still counts.
   Rule: exactly one outcome of a version has no situation: the main one.
   Rule: the main outcome has no position and no ends_here. Every variation has ends_here.
   Variations with the same position leave at the same point. Nothing says what happens in between.
+  ends_here is the difference between interrupting and non-interrupting events in BPMN: https://www.omg.org/spec/BPMN
   Derived: the sequence of a scenario, from its situation past each variation to the main outcome.
   Rule: an outcome is reused only by versions of the same scenario.
   Rule: an outcome is reused only if the situation of the version, its products, its proofs, and ends_here
@@ -286,7 +289,8 @@ Table proof {
   recheck_every interval [note: 'How often it is checked again. Set if it depends on work done by people']
   due_after_start interval [note: 'How long after the version comes into effect it is due. Empty if it is due before the start']
   Note: '''
-  What would prove an outcome, settled before the version is agreed.
+  What would prove an outcome, settled before the version is agreed. It makes the outcome verifiable,
+  as in ISO/IEC/IEEE 29148: https://www.iso.org/standard/72089.html
   Rule: every outcome that a change adds or rewords has at least one. One that it keeps can still have none.
   Rule: if an outcome depends on work done by people, a proof shows that the work was done.
   Derived: an outcome without a proof is marked as having no evidence.
@@ -600,7 +604,7 @@ Enum impact_result {
 Enum finding_kind {
   overlap [note: 'Two scenarios describe the same behavior']
   contradiction [note: 'Two scenarios ask for opposite things']
-  incomplete [note: 'Something is missing or vague']
+  incomplete [note: 'Something is missing, or an outcome is vague: it has several meanings, says several things, or cannot be proven']
   question [note: 'Something has to be answered before the proposal is agreed']
 }
 
@@ -624,10 +628,12 @@ Table proposal {
   revision int [not null, note: 'Goes up when approvals must be confirmed again']
   rationale text [note: 'Why. Required once published']
   rejected_alternatives text
+  accepted_drawbacks text [note: 'Known downsides that the people who approve accept']
   agreed_at timestamp [note: 'Empty until agreed']
   withdrawn_reason text [note: 'Required if its author withdraws it. Otherwise the reason is in the proposal that withdraws it']
   Note: '''
   Agreed and withdrawn as a whole. Once agreed, it is the decision, and what it says does not change.
+  As a decision, it is much like a record in MADR: https://adr.github.io/madr/
   Derived: withdrawn after it was agreed, if it has agreed_at.
   Derived: the earlier decisions it changes, from the previous versions of what it changes. An earlier
   decision still stands for everything that no later one has changed.
@@ -770,6 +776,7 @@ Table finding {
   dismissed_revision int [note: 'The revision of the proposal they judged']
   Note: '''
   Something that has to be settled before the proposal is agreed.
+  Loom looks for missing variations mostly with the guide words of HAZOP, IEC 61882: https://webstore.iec.ch/en/publication/24321
   Rule: a question is raised by a person, or by an agent acting for them. Everything else is raised by Loom.
   Rule: a question is resolved by the author, by answering it in the proposal. The approvers then confirm the new revision.
   Rule: scenario is empty only for a question.
@@ -861,6 +868,8 @@ Table evidence {
   conflicts_with_scenario_id id [ref: > scenario.id, note: 'If it does not match because the software does what this scenario says']
   Note: '''
   One observation of whether an outcome really happens. Never changed: renewing it adds another one.
+  It supports an outcome as evidence supports a claim in an assurance case, as in SACM and GSN:
+  https://www.omg.org/spec/SACM and https://scsc.uk/gsn
   Rule: outdated_by is set also if Loom cannot tell whether the module version affects it.
   Derived: also outdated, once recheck_every of its proof has passed.
   Derived: counts, if it matches, is not outdated, and is the latest for its proof, process, audience, and module.

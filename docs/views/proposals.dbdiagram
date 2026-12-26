@@ -35,13 +35,13 @@
         "name": "business_process",
         "schemaName": "public",
         "x": 1328.5690938942696,
-        "y": 566.8136285419175
+        "y": 603.8136285419175
       },
       {
         "name": "contract_version",
         "schemaName": "public",
         "x": 978.9326171875,
-        "y": 574.2171917339929
+        "y": 586.2171917339929
       },
       {
         "name": "module",
@@ -59,7 +59,7 @@
         "name": "product",
         "schemaName": "public",
         "x": 1302.6340353005196,
-        "y": 415.31996489445305
+        "y": 452.31996489445305
       },
       {
         "name": "scenario",
