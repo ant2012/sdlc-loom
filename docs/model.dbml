@@ -9,6 +9,8 @@
 //   - A table with only references is a many-to-many relationship.
 //   - "Rule" notes state what the structure alone cannot.
 //   - "Derived" notes name what Loom works out, so it is not recorded.
+//   - For everything recorded, Loom also keeps who did it, for whom if it was an agent, and when.
+//     A table names a person, an agent, or a time only where the concept depends on it.
 //   - The files in views/ each show one topic. They only pick tables from this file,
 //     so a new table also has to be added to a view. model.md shows them as images, which
 //     scripts/draw-views.py draws again after a change here, in a view, or in its layout.
@@ -135,16 +137,10 @@ Table uncovered_part {
 
 // --------------------------------------------------------------- Scenarios
 
-Enum version_kind {
-  existing_behavior [note: 'This is how it works today']
-  change [note: 'This is how it should work']
-}
-
 Table scenario {
   id id [pk]
-  name text [not null]
   Note: '''
-  The identity that stays the same across versions.
+  The identity that stays the same across versions. Its name and content are in the versions.
   Rule: scenarios do not overlap. Each expected behavior is in exactly one.
   Rule: visible to everyone in the company.
   '''
@@ -153,17 +149,18 @@ Table scenario {
 Table scenario_version {
   id id [pk]
   scenario_id id [not null, ref: > scenario.id]
-  kind version_kind [not null]
   number int [note: 'Given when agreed. Empty while proposed']
   previous_version_id id [ref: > scenario_version.id, note: 'The version it changes or corrects. Empty for the first one']
+  name text [not null]
   situation text [not null, note: 'Who, and in what circumstances']
   indexes {
     (scenario_id, number) [unique]
   }
   Note: '''
   One state of a scenario. Does not change once agreed.
-  Existing behavior is in effect as soon as it is approved. A change is delivered first.
-  Existing behavior with a previous version corrects a description that was wrong. The software stays as it is.
+  Describes existing behavior or a change, as the proposal change that brings it in says.
+  Existing behavior with a previous version corrects a description that was wrong, or only the name.
+  The software stays as it is.
   Rule: a correction takes the place of the version it corrects wherever that one is in effect.
   Rule: several proposed versions of a scenario can exist at once, as alternatives.
   Rule: while proposed, previous_version moves to the newest agreed version. It is fixed once agreed.
@@ -179,18 +176,29 @@ Table outcome {
   id id [pk]
   situation text [note: 'When a variation applies. Empty for the main outcome']
   expected_outcome text [not null]
-  source text [note: 'What existing behavior was taken from. Empty if a change brought it in']
   Note: '''
   What should happen, with its proofs. Does not change once agreed.
   A variation is a lasting difference. A temporary one is a version for an audience.
-  Rule: every outcome of a version for existing behavior has a source, unless a change brought it in.
-  A source shows what was read, not that it really happens, so it is not evidence.
+  Rule: every outcome of a version for existing behavior has at least one source, unless a change brought it in.
+  '''
+}
+
+Table outcome_source {
+  id id [pk]
+  outcome_id id [not null, ref: > outcome.id]
+  where_read text [not null, note: 'The place in the code or document. Never production data']
+  module_version_id id [ref: > module_version.id, note: 'The version that was read. Empty for a document']
+  Note: '''
+  What an outcome of existing behavior was taken from, so that an approver can check it.
+  Shows what was read, not that it really happens, so it is not evidence.
+  Derived: outdated, if a newer version of the module is released. Only a hint: the outcome still stands.
   '''
 }
 
 Table version_outcome {
   scenario_version_id id [not null, ref: > scenario_version.id]
   outcome_id id [not null, ref: > outcome.id]
+  position int [note: 'Reading order only. Has no effect on behavior']
   indexes {
     (scenario_version_id, outcome_id) [pk]
   }
@@ -200,7 +208,7 @@ Table version_outcome {
   Rule: exactly one outcome of a version has no situation: the main one.
   Rule: an outcome is reused only by versions of the same scenario.
   Rule: an outcome is reused only if the situation of the version, its products, and its proofs stay the same too.
-  Giving proofs to an outcome that has none does not make it a different one.
+  Giving proofs to an outcome that has none, or adding sources, does not make it a different one.
   '''
 }
 
@@ -553,6 +561,11 @@ Enum change_kind {
   withdraw [note: 'Gives up another proposal that was agreed']
 }
 
+Enum behavior_kind {
+  existing [note: 'This is how it works today']
+  changed [note: 'This is how it should work']
+}
+
 Enum impact_result {
   affected
   not_affected
@@ -605,6 +618,7 @@ Table proposal_change {
   id id [pk]
   proposal_id id [not null, ref: > proposal.id]
   kind change_kind [not null]
+  behavior behavior_kind [note: 'Whether it describes existing behavior or a change. For add, change, join, and leave']
   scenario_version_id id [ref: - scenario_version.id, note: 'The new version, for add and change']
   scenario_id id [ref: > scenario.id, note: 'For retire, join, leave, and move']
   contract_version_id id [ref: - contract_version.id, note: 'The new version, for contract']
@@ -618,7 +632,11 @@ Table proposal_change {
   Rule: withdraw is possible until the other proposal is in effect for everyone. It cannot be withdrawn itself.
   Rule: only add and change create a scenario version. The others leave what it says the same.
   Rule: add brings a new scenario, and change a new version of one. Both can describe existing behavior or a change.
-  Rule: a new scenario also joins at least one process in the same proposal.
+  Rule: behavior is required for add, change, join, and leave, and empty for the others.
+  Existing behavior takes effect as soon as the proposal is agreed. A change is delivered first.
+  Rule: join for existing behavior means that it already works this way there, and leave that it never applied
+  there and the description was wrong.
+  Rule: a new scenario also joins at least one process in the same proposal. If the scenario is a change, so is the join.
   Rule: every scenario version comes from exactly one change.
   Rule: a contract version comes from at most one. It has none if it affects no other module.
   Rule: splitting or combining retires the old scenarios and adds the new ones in one batch.
@@ -765,6 +783,7 @@ Table in_effect {
   Note: '''
   A period in which users really got a version, in one business process and for one audience.
   Rule: read from what is switched on. Loom neither plans nor approves a rollout.
+  For existing behavior, it starts or ends when the proposal is agreed.
   Rule: at any time, at most one version of a scenario per process and audience.
   Rule: the process expects the scenario for the product of the audience, or did until it left.
   Rule: an audience gets every new scenario of a batch or none; otherwise Loom points it out.
@@ -810,6 +829,7 @@ Table evidence {
   audience_id id [not null, ref: > audience.id]
   module_version_id id [ref: > module_version.id, note: 'Empty for a trace of work done by people']
   matches bool [not null]
+  observed text [note: 'What happened. Required if it does not match. Never the data itself']
   where_observed text [not null, note: 'Never the data itself']
   observed_at timestamp [not null]
   outdated_by_id id [ref: > module_version.id, note: 'The first module version that affects it. Empty while it holds']
@@ -841,6 +861,7 @@ Table message {
   id id [pk]
   kind message_kind [not null]
   proposal_id id [not null, ref: > proposal.id]
+  scenario_id id [ref: > scenario.id, note: 'If it is about one scenario in the proposal']
   finding_id id [ref: > finding.id, note: 'If it is about a finding of the proposal']
   person_id id [ref: > person.id, note: 'If a person says it']
   agent_id id [ref: > agent.id, note: 'If an agent says it, for the person or team it acts for']
@@ -850,8 +871,8 @@ Table message {
   Note: '''
   What people and agents say about a proposal. Does not hold it up.
   Rule: from either a person or an agent.
-  Rule: the finding belongs to the same proposal.
-  Rule: an answer replies to a question, and is about the same proposal and finding.
+  Rule: the scenario or finding belongs to the same proposal. At most one of the two is named.
+  Rule: an answer replies to a question, and is about the same thing.
   Derived: a question is open until it has an answer.
   Notifications are not messages. Loom works out what to tell and whom.
   Approvals and objections are not messages. See approval.
@@ -912,6 +933,7 @@ TableGroup scenarios {
   scenario_version
   outcome
   version_outcome
+  outcome_source
   outcome_product
   outcome_doubt
   scenario_dependency

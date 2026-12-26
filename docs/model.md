@@ -9,7 +9,7 @@ Every object of the concept, how the objects relate, and how many of each there 
 | View | Shows |
 | --- | --- |
 | [Products and business processes](#products-and-business-processes) | Domains, products, the tree of business processes, which scenarios apply to which product, and which known parts have none. |
-| [Scenarios](#scenarios) | Versions of a scenario, their outcomes and proofs, what looks wrong, and dependencies between scenarios. |
+| [Scenarios](#scenarios) | Versions of a scenario, their outcomes, sources, and proofs, what looks wrong, and dependencies between scenarios. |
 | [Systems](#systems) | Systems, their modules, the contracts between modules, and versions of both. |
 | [People](#people) | Teams, roles, responsibility, stakes, delegated approval, and agents. |
 | [User needs](#user-needs) | What someone asks for, the processes it is about, and how it is answered or declined. |
@@ -26,7 +26,7 @@ Every object of the concept, how the objects relate, and how many of each there 
 - `NN` means the concept requires a value. Everything else is optional.
 - `*` and `1` at the ends of a line mean many and one. If the attribute that refers to the other table is optional, there can also be none.
 - A table that is identified only by references to other tables connects them, many to many.
-- References to a person are left out of most diagrams, but the attributes are there.
+- A reference to a table that is not in the diagram has no line, but the attribute is there. Most of them are to a person.
 
 Select a diagram to see it in full size.
 

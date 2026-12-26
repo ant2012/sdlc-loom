@@ -13,6 +13,7 @@ use {
   table proposal_change
   table scenario
 
+  enum behavior_kind
   enum change_kind
   enum message_kind
   enum finding_kind

@@ -36,7 +36,7 @@ This depends on precise relationships: a scenario is linked to the modules that 
 
 Evidence for [work done by people](#work-done-by-people) is also renewed regularly, as the scenario says.
 
-If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a new version of the scenario: a change, or a [correction](scenarios.md#correcting-a-description) if the description was wrong from the start. If it is the work done by people that no longer matches, the business ops team corrects it. Until then the scenario is still what should happen, and the mismatch stays visible.
+Evidence that does not match says what happened instead. If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a new version of the scenario: a change, or a [correction](scenarios.md#correcting-a-description) if the description was wrong from the start. If it is the work done by people that no longer matches, the business ops team corrects it. Until then the scenario is still what should happen, and the mismatch stays visible.
 
 Loom shows the mismatch but does not block anything. Whether to stop a release is up to the company.
 

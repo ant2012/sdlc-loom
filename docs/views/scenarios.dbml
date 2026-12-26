@@ -5,6 +5,7 @@ use {
   table scenario_version
   table outcome
   table version_outcome
+  table outcome_source
   table outcome_product
   table outcome_doubt
   table scenario_dependency
@@ -12,6 +13,4 @@ use {
 
   // What these refer to, from other topics
   table product
-
-  enum version_kind
 } from '../model.dbml'

@@ -23,25 +23,25 @@
         "name": "outcome",
         "schemaName": "public",
         "x": -89.36630905548162,
-        "y": 639.0070921985815
+        "y": 672.5660758134379
       },
       {
         "name": "outcome_product",
         "schemaName": "public",
         "x": -407.18225708553587,
-        "y": 639.0070921985815
+        "y": 672.5660758134379
       },
       {
         "name": "proof",
         "schemaName": "public",
         "x": 198.47516913696063,
-        "y": 639.0070921985815
+        "y": 672.5660758134379
       },
       {
         "name": "product",
         "schemaName": "public",
         "x": -444.78186646053587,
-        "y": 760.4777773150702
+        "y": 794.0367609299266
       },
       {
         "name": "version_outcome",
@@ -59,7 +59,13 @@
         "name": "outcome_doubt",
         "schemaName": "public",
         "x": -89.36630905548162,
-        "y": 839.0070921985815
+        "y": 872.5660758134379
+      },
+      {
+        "name": "outcome_source",
+        "schemaName": "public",
+        "x": 198.47516913696063,
+        "y": 922.5660758134379
       }
     ],
     "tableGroupCollapseStates": [],
@@ -181,6 +187,21 @@
           "outcome_id"
         ],
         "secondTableName": "outcome_doubt",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "outcome",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "outcome_id"
+        ],
+        "secondTableName": "outcome_source",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []
