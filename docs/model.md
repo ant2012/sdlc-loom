@@ -9,7 +9,7 @@ Every object of the concept, how the objects relate, and how many of each there 
 | View | Shows |
 | --- | --- |
 | [Products and business processes](#products-and-business-processes) | Domains, products, the tree of business processes, which scenarios apply to which product, and which known parts have none. |
-| [Scenarios](#scenarios) | Versions of a scenario, their outcomes, sources, and proofs, what looks wrong, and dependencies between scenarios. |
+| [Scenarios](#scenarios) | Versions of a scenario, their outcomes, sources, and proofs, what looks wrong, what comes next, and dependencies. |
 | [Systems](#systems) | Systems, their modules, the contracts between modules, and versions of both. |
 | [People](#people) | Teams, roles, responsibility, stakes, delegated approval, and agents. |
 | [User needs](#user-needs) | What someone asks for, the processes it is about, and how it is answered or declined. |

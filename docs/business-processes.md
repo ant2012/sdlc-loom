@@ -14,6 +14,7 @@ A business process is how a certain kind of work gets done, from start to finish
 - A business process serves at least one product, directly or through its [subprocesses](#subprocesses). Each of its scenarios says which of the products it applies to. It can be all of them or only some.
 - Loom shows which products a process serves and where it differs between them, so a change made for one product does not silently change the others.
 - A business process lists its scenarios in order, so people can read it from start to finish. The order is only for reading. If it matters for behavior, a scenario says so.
+- Loom shows how a process flows, from what its scenarios say [comes next](scenarios.md#what-comes-next). The flow between subprocesses follows from their scenarios.
 
 Loom does not restrict the size of a business process or how many product owners it has. It can suggest splitting a process, but the product owners decide. See [Product owners](people.md#product-owners).
 

@@ -17,7 +17,7 @@ A scenario says what should happen. A decision says why it was settled that way.
 
 Every agreed change to what a scenario says, or to its name, creates a new version. Joining, leaving, moving to other modules, and retiring do not, because the scenario still says the same.
 
-A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#full-evidence) still counts. An outcome is only the same if the situation, the products it applies to, and what would prove it are the same too. Saying how an outcome is proven that had no proof before does not make it a different one.
+A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#full-evidence) still counts. An outcome is only the same if the situation, the products it applies to, what would prove it, and whether the scenario [ends there](#sequence) are the same too. Saying how an outcome is proven that had no proof before does not make it a different one.
 
 ## Two kinds of scenario
 
@@ -58,11 +58,31 @@ Loom does not restrict the size of a scenario. It can suggest splitting or combi
 
 All scenarios are visible to everyone in the company, except those in a [draft](proposals.md#drafts), so anyone, or an agent acting for them, can notice an overlap or a dependency.
 
+## Sequence
+
+A scenario starts with its situation and normally leads to the expected outcome. Each variation is a point where it can go another way, and says two things about that:
+
+- **Where it leaves the normal way.** Variations are in order, and several can leave at the same point. One that can happen at any time has no place in the order.
+- **Whether the scenario ends there.** If it does, the expected outcome no longer happens. If it does not, the expected outcome still happens, together with that of the variation.
+
+From this, Loom shows the scenario as a diagram. It does not describe steps in between, because how the software or the people get there can change while the scenario stays true. If it matters who passes what to whom, an outcome says so.
+
+## What comes next
+
+A scenario can say which scenarios can come next: after its expected outcome, or after one of its variations. From this, Loom shows how a [business process](business-processes.md#business-process) flows and where it branches.
+
+- An outcome can lead to several scenarios. The situation of each one says when it applies, so the link does not repeat it. If that is not clear, the situation has to be more exact.
+- What comes next is part of the version, so it is agreed with it. If only this changes, the outcomes and their evidence stay the same.
+- It only shows the flow. It is not a dependency, so it is no reason to look for [impact](proposals.md#impact-on-other-scenarios).
+- If several processes share a scenario, each shows only what comes next among the scenarios it expects itself.
+
+A scenario that can happen at any time needs no such link.
+
 ## No overlap
 
 Scenarios do not overlap: each expected behavior is described in exactly one scenario. Several business processes and products can share a scenario.
 
-A scenario that depends on behavior described elsewhere refers to that scenario instead of repeating it. This is the only link between scenarios.
+A scenario that depends on behavior described elsewhere refers to that scenario instead of repeating it.
 
 Loom checks every proposal for possible overlap with other scenarios that are agreed or in effect, and with scenarios in other open proposals. The people approving the proposal decide whether an overlap is real. If it is not, any of them can [dismiss it](proposals.md#findings). If it is, it has to be resolved before the proposal is agreed, by referring to the other scenario, sharing it, or changing it in the same proposal.
 
@@ -87,7 +107,7 @@ Whether evidence is enough is settled by the scenario itself, not judged after d
 - be detailed enough to show, for the expected outcome and every variation, what would prove it and [how that evidence is obtained](evidence.md);
 - have its relationships to business processes, products, and modules well identified, so it is clear where each piece of evidence comes from.
 
-Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships. The people approving the proposal decide whether each one is a real problem. If it is not, any of them can [dismiss it](proposals.md#findings).
+Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships. To find missing variations, it goes through what usually goes wrong: something is refused, fails, is repeated, comes late, or is only partly done, or it depends on who does it, on a setting, or on what is changed afterwards. The people approving the proposal decide whether each one is a real problem. If it is not, any of them can [dismiss it](proposals.md#findings).
 
 What is still unclear is recorded as an [open question](proposals.md#open-questions) of the proposal, which cannot be agreed until the question is settled.
 
