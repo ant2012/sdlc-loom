@@ -8,7 +8,9 @@ Evidence is full when the expected outcome and every variation are covered, and 
 
 If a new version leaves an outcome as it was, the evidence for it still counts, for the audiences it was collected for. If a module that delivers it changes, the evidence is [renewed](#drift) as usual.
 
-A change proposal must describe how each piece of evidence will be obtained. Without that, the proposal is incomplete and cannot be agreed.
+A change proposal must describe how the evidence for every outcome it adds or rewords will be obtained. Without that, the proposal is incomplete and cannot be agreed.
+
+Outcomes that a change keeps from [existing behavior](scenarios.md#two-kinds-of-scenario) may have no proof yet. A small change does not have to add one to each of them. They do not keep the change from being verified, but stay marked as having no evidence.
 
 ## Work done by people
 
@@ -22,7 +24,7 @@ People can slowly stop doing something without any module changing. If an outcom
 
 Loom records that the trace exists, never the [production data](#production-data) in it.
 
-A trace can be missing only for [existing behavior](scenarios.md#two-kinds-of-scenario). It is described as it is, so an outcome may depend on work that leaves no trace. The scenario can still be approved, but the outcome is explicitly marked as having no evidence until a change proposal adds a trace.
+A trace can be missing only for [existing behavior](scenarios.md#two-kinds-of-scenario). It is described as it is, so an outcome may depend on work that leaves no trace. The scenario can still be approved, but the outcome is explicitly marked as having no evidence until a proposal says how it is proven. If the work leaves no trace, that takes a change that adds one.
 
 ## Drift
 
@@ -34,7 +36,7 @@ This depends on precise relationships: a scenario is linked to the modules that 
 
 Evidence for [work done by people](#work-done-by-people) is also renewed regularly, as the scenario says.
 
-If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a change to the scenario. If it is the work done by people that no longer matches, the business ops team corrects it. Until then the scenario is still what should happen, and the mismatch stays visible.
+If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a new version of the scenario: a change, or a [correction](scenarios.md#correcting-a-description) if the description was wrong from the start. If it is the work done by people that no longer matches, the business ops team corrects it. Until then the scenario is still what should happen, and the mismatch stays visible.
 
 Loom shows the mismatch but does not block anything. Whether to stop a release is up to the company.
 

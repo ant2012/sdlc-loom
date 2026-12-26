@@ -32,12 +32,6 @@
         "y": 639.0070921985815
       },
       {
-        "name": "open_question",
-        "schemaName": "public",
-        "x": 202.97507883964568,
-        "y": 233.84535604586864
-      },
-      {
         "name": "proof",
         "schemaName": "public",
         "x": 198.47516913696063,
@@ -47,7 +41,7 @@
         "name": "product",
         "schemaName": "public",
         "x": -444.78186646053587,
-        "y": 772.1796690307326
+        "y": 760.4777773150702
       },
       {
         "name": "version_outcome",
@@ -60,6 +54,12 @@
         "schemaName": "public",
         "x": -500.15637817928587,
         "y": 232
+      },
+      {
+        "name": "outcome_doubt",
+        "schemaName": "public",
+        "x": -89.36630905548162,
+        "y": 839.0070921985815
       }
     ],
     "tableGroupCollapseStates": [],
@@ -159,13 +159,13 @@
         "firstFieldNames": [
           "id"
         ],
-        "firstTableName": "scenario_version",
+        "firstTableName": "outcome",
         "firstSchemaName": "public",
         "firstRelation": "1",
         "secondFieldNames": [
-          "scenario_version_id"
+          "outcome_id"
         ],
-        "secondTableName": "open_question",
+        "secondTableName": "proof",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []
@@ -180,7 +180,7 @@
         "secondFieldNames": [
           "outcome_id"
         ],
-        "secondTableName": "proof",
+        "secondTableName": "outcome_doubt",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []

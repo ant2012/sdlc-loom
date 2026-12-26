@@ -8,6 +8,7 @@ use {
   table process_product
   table process_scenario
   table process_scenario_product
+  table uncovered_part
 
   // What these refer to, from other topics
   table scenario

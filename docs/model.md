@@ -8,16 +8,16 @@ Every object of the concept, how the objects relate, and how many of each there 
 
 | View | Shows |
 | --- | --- |
-| [Products and business processes](#products-and-business-processes) | Domains, products, the tree of business processes, and which scenarios apply to which product. |
-| [Scenarios](#scenarios) | Versions of a scenario, their outcomes and proofs, open questions, and dependencies between scenarios. |
+| [Products and business processes](#products-and-business-processes) | Domains, products, the tree of business processes, which scenarios apply to which product, and which known parts have none. |
+| [Scenarios](#scenarios) | Versions of a scenario, their outcomes and proofs, what looks wrong, and dependencies between scenarios. |
 | [Systems](#systems) | Systems, their modules, the contracts between modules, and versions of both. |
 | [People](#people) | Teams, roles, responsibility, stakes, delegated approval, and agents. |
 | [User needs](#user-needs) | What someone asks for, the processes it is about, and how it is answered or declined. |
 | [Proposals and decisions](#proposals-and-decisions) | A proposal, its changes, and the modules they affect. |
-| [Approval and impact](#approval-and-impact) | Who approves a proposal, what else it affects, and what Loom finds in it. |
+| [Approval and impact](#approval-and-impact) | Who approves a proposal, what else it affects, and what has to be settled before it is agreed. |
 | [Delivery and rollout](#delivery-and-rollout) | Which version is in effect for whom, which modules deliver it, and which teams have adopted it. |
 | [Evidence and drift](#evidence-and-drift) | What was observed, what it proves, and what it conflicts with. |
-| [Messages and work items](#messages-and-work-items) | Messages about anything in the model, and tickets in the work tracker. |
+| [Messages and work items](#messages-and-work-items) | What people and agents say about a proposal, and tickets in the work tracker. |
 
 ## How to read the diagrams
 

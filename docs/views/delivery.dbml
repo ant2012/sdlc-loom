@@ -18,4 +18,5 @@ use {
 
   enum change_kind
   enum team_type
+  enum version_kind
 } from '../model.dbml'

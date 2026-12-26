@@ -17,4 +17,5 @@ use {
 
   enum change_kind
   enum proposal_state
+  enum version_kind
 } from '../model.dbml'

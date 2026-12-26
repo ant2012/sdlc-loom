@@ -11,7 +11,7 @@ A business process is how a certain kind of work gets done, from start to finish
 - A business process has no [business domain](products.md) of its own. It is in the domains of the products it serves, which can be several.
 - A business process can use several systems, and a system can support several business processes.
 - A business process can serve several products, and it can differ from product to product. What is the same for all products is described once, in scenarios they share. Where a product differs, the difference is a variation of the shared scenario. If little is left in common, the product has its own scenario.
-- If a process serves products, each of its scenarios says which of them it applies to. It can be all of them or only some.
+- A business process serves at least one product, directly or through its [subprocesses](#subprocesses). Each of its scenarios says which of the products it applies to. It can be all of them or only some.
 - Loom shows which products a process serves and where it differs between them, so a change made for one product does not silently change the others.
 - A business process lists its scenarios in order, so people can read it from start to finish. The order is only for reading. If it matters for behavior, a scenario says so.
 
@@ -37,4 +37,4 @@ Subprocesses have an order too, and like the order of scenarios it is only for r
 - Scenarios are always expected by a business process, whether customers or the company's own people take part in it. Products expect scenarios through the processes that serve them.
 - A scenario can be part of several business processes.
 - The only difference is who takes part: customers in an external process, business ops teams in an internal one. Many processes have both.
-- A process that serves no product serves the company itself.
+- Work inside the company serves an [internal product](products.md#internal-products), so every process serves a product.

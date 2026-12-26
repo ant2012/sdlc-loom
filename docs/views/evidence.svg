@@ -48,7 +48,8 @@
 <text x="216" y="498" fill="#1f2937" font-weight="bold">id</text>
 <text x="373" y="498" fill="#6b7280" text-anchor="end">id</text>
 <text x="216" y="528" fill="#1f2937">product_id</text>
-<text x="373" y="528" fill="#6b7280" text-anchor="end">id</text>
+<text x="345" y="528" fill="#6b7280" text-anchor="end">id</text>
+<text x="373" y="528" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <text x="216" y="558" fill="#1f2937">users</text>
 <text x="345" y="558" fill="#6b7280" text-anchor="end">text</text>
 <text x="373" y="558" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
@@ -85,7 +86,7 @@
 <text x="887" y="522" fill="#1f2937">out_of_production_at</text>
 <text x="1111" y="522" fill="#6b7280" text-anchor="end">timestamp</text>
 <rect x="875" y="352" width="248" height="180" rx="3" fill="none" stroke="#6b7280"/>
-<rect x="204" y="107" width="219" height="120" rx="3" fill="#f3f4f6"/>
+<rect x="204" y="107" width="219" height="150" rx="3" fill="#f3f4f6"/>
 <path d="M204 137v-27q0-3 3-3h213q3 0 3 3v27z" fill="#6b7280"/>
 <text x="216" y="127" fill="#ffffff" font-weight="bold">outcome</text>
 <text x="216" y="157" fill="#1f2937" font-weight="bold">id</text>
@@ -95,7 +96,9 @@
 <text x="216" y="217" fill="#1f2937">expected_outcome</text>
 <text x="383" y="217" fill="#6b7280" text-anchor="end">text</text>
 <text x="411" y="217" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<rect x="204" y="107" width="219" height="120" rx="3" fill="none" stroke="#6b7280"/>
+<text x="216" y="247" fill="#1f2937">source</text>
+<text x="411" y="247" fill="#6b7280" text-anchor="end">text</text>
+<rect x="204" y="107" width="219" height="150" rx="3" fill="none" stroke="#6b7280"/>
 <rect x="512" y="107" width="196" height="210" rx="3" fill="#f3f4f6"/>
 <path d="M512 137v-27q0-3 3-3h190q3 0 3 3v27z" fill="#6b7280"/>
 <text x="524" y="127" fill="#ffffff" font-weight="bold">proof</text>

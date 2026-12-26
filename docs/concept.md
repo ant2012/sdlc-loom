@@ -111,7 +111,7 @@ flowchart LR
 | Decision | An agreed proposal: the choice, who approved it, why, and rejected alternatives |
 | Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
 | Approval | What someone whose approval is needed [answered](proposals.md#agreement): yes, or an objection and why |
-| Message | A [question, answer, opinion, or notification](agents-and-messages.md#messages) about something in the model |
+| Message | A [question, answer, or opinion](agents-and-messages.md#messages) about a proposal |
 | Evidence | Shows that the software, and the people using it, do what a scenario says |
 
 Scenarios are the primary object.

@@ -4,11 +4,17 @@ Part of the [SDLC Loom concept](concept.md).
 
 What products are part of, how they relate to systems, and how they relate to each other.
 
-Every product belongs to exactly one business domain. Business processes are in a domain only through the products they serve, so a process can be in several, or in none if it serves no product. No other rules depend on domains.
+Every product belongs to exactly one business domain. Business processes are in a domain only through the products they serve, so a process can be in several. No other rules depend on domains.
 
 - Product and system are separate, and the relationship is many-to-many: a product can rely on several systems, and a system can serve several products. Neither contains the other.
 - Products can be related directly, not only through shared systems: one can be built on top of another, and one can be sold with another.
 - Scenarios belong to the product side. They describe what the customer or the business can expect, whichever systems deliver it. Products expect them through [business processes](business-processes.md), and each process says which of its products a scenario applies to.
+
+## Internal products
+
+A product is something the company offers, to customers or to its own people. What it offers to its own people is an internal product. Work inside the company serves internal products.
+
+An internal product is a product like any other: it belongs to a business domain, a team owns it, and scenarios apply to it. So the same rules hold for all work.
 
 ## Product relationships
 

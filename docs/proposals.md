@@ -24,7 +24,7 @@ What follows is described in [Delivery and rollout](delivery.md).
 - **What changes.** One or more changes to scenarios or contracts, or an agreed proposal that it [withdraws](delivery.md#withdrawing).
 - **Why.** The people who approve need to know the reason, so a proposal cannot be published without it.
 - **What was rejected.** The alternatives that were considered, if any.
-- **Which modules deliver it.** For a new or changed scenario, for joining one, and for a move to other modules. Loom uses this to work out the [impact](#impact-on-other-scenarios).
+- **Which modules deliver it.** For a new or changed scenario, for joining one, and for a move to other modules. For retiring one, the modules that delivered it until then. Loom uses this to work out the [impact](#impact-on-other-scenarios).
 
 ## Drafts
 
@@ -47,7 +47,7 @@ One rule covers everything that is shared: a product owner approves a change if 
 | Situation | Approve | Notified |
 | --- | --- | --- |
 | New, changed, split, combined, or retired scenario | Product owners of the process and of every product that gets something different; leads of every team that has to change its software or its work | Other product owners who share it; other teams that deliver it; stakeholders |
-| Existing behavior described as a scenario | Product owners responsible for it; leads of the teams that deliver it | Stakeholders |
+| Existing behavior described as a scenario, or such a description corrected | Product owners responsible for it; leads of the teams that deliver it | Stakeholders |
 | Change to one product's variation of a shared scenario | Product owners of the process and of that product; leads of teams that have to change something | Other product owners who share it |
 | [Joining or leaving](scenarios.md#sharing) a shared scenario | Product owners of the process and of the one that joins or leaves; leads of teams that have to change something | Other product owners who share it |
 | [Pure move](delivery.md#replacing-a-system) | Leads of the old and new modules, and of business ops teams whose work changes | Product owners |
@@ -59,12 +59,18 @@ If several people are responsible for the same thing, all of them must approve. 
 
 ## Findings
 
-Loom checks every proposal for [overlap](scenarios.md#no-overlap), [contradictions](#contradictions), and [completeness](scenarios.md#completeness). What it finds is recorded with the proposal, so that people can discuss it. A finding is open until one of two things happens:
+Loom checks every proposal for [overlap](scenarios.md#no-overlap), [contradictions](#contradictions), and [completeness](scenarios.md#completeness). What it finds is recorded with the proposal, so that people can discuss it. People, and agents acting for them, add [open questions](#open-questions). A finding is open until one of two things happens:
 
-- **Resolved.** The proposal is changed, and Loom no longer finds the problem.
-- **Dismissed.** Someone whose approval is needed decides that it is not a problem, and says why. Loom does not raise it again, unless the proposal is revised and the scenario it is about changes.
+- **Resolved.** The proposal is changed, and the problem is gone or the question is answered in it.
+- **Dismissed.** Someone whose approval is needed decides that it is not a problem or does not matter, and says why. Loom does not raise it again, unless the proposal is revised and the scenario it is about changes.
 
 A proposal with an open finding cannot be agreed. Since people can dismiss any finding, the decision is always theirs.
+
+### Open questions
+
+An open question is something that has to be answered before the proposal is agreed. It is about one of its scenarios, or about the proposal as a whole. If the unclear part is moved into a separate proposal, the question is dismissed with that as the reason.
+
+A question that does not have to hold up the proposal is asked in a [message](agents-and-messages.md#messages).
 
 ### Contradictions
 
@@ -100,21 +106,23 @@ A proposal does not say how a change is rolled out. If the scenario is in a [par
 
 A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole. If part of it is ready sooner, its author can split it into separate proposals.
 
-If the version a proposal or an agreed change builds on is dropped or withdrawn, approvals already given to it must be confirmed again. An agreed change counts as a proposal until they are.
+If the version a proposal or an agreed change builds on is dropped, withdrawn, or [corrected](scenarios.md#correcting-a-description), approvals already given to it must be confirmed again. An agreed change counts as a proposal until they are.
 
 ## Impact on other scenarios
 
-When a scenario is added, changed, or retired, Loom checks the scenarios that refer to it and the scenarios delivered by the same modules. There are two outcomes:
+When a scenario is added, changed, or retired, Loom checks the scenarios that refer to it and the scenarios delivered by the same modules. These links do not show everything, so it also reads the change itself and looks for other scenarios it could affect. There are two outcomes:
 
 - **Not affected.** The other scenario still holds as written. Nobody is asked anything.
-- **Affected.** The other scenario has to change too. It becomes part of the proposal, and the people who approve it must approve the proposal.
+- **Affected.** The other scenario has to change too, because something it says is no longer true, or because its situation gets a new case that it does not describe. It becomes part of the proposal, and the people who approve it must approve the proposal.
 
-So nobody is asked about a change only because they are nearby. Either their scenario changes and their approval is needed, or it does not.
+Loom gives a reason for every answer, so that people can judge it before they confirm it.
+
+Nobody is asked about a change only because they are nearby. Either their scenario changes and their approval is needed, or it does not.
 
 Loom works this out mainly by analyzing the code and the relationships between scenarios and modules. If it cannot tell, the link between the scenarios decides what happens:
 
 - **The other scenario refers to the changed one.** Loom treats it as affected until everyone whose approval would be needed for it confirms that it is not. An agent can analyze and suggest the answer, but a person has to confirm it, because the answer makes their approval unnecessary.
-- **They only share a module.** Loom shows the possible impact to the product owners of both, but this does not hold up the proposal. Once the module changes, the evidence of the other scenario has to be [renewed](evidence.md#drift), so a real problem still comes to light.
+- **It does not refer to it.** They share a module, or Loom found it by reading the change. Loom shows the possible impact to the product owners of both, but this does not hold up the proposal. Once the module changes, the evidence of the other scenario has to be [renewed](evidence.md#drift), so a real problem still comes to light.
 
 Not being able to tell can be common, especially before there is any code. It happens when:
 
@@ -142,4 +150,4 @@ Scenarios can be split or combined. The old and new scenarios form one batch: th
 
 ## Retiring
 
-A scenario that is no longer wanted is retired through a proposal. It stays in effect until the behavior is switched off for everyone or removed from the software, and is then kept as history. If the behavior is only switched off, Loom keeps pointing out the leftover code until it is removed, because it could be switched on again.
+A scenario that is no longer wanted is retired through a proposal. It stays in effect until the behavior is switched off for everyone or removed from the software, and is then kept as history. If the behavior is only switched off, Loom keeps pointing out the leftover code, because it could be switched on again. It stops once every module that delivered the scenario has a released version without that code.

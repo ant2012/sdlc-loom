@@ -11,7 +11,7 @@ Agreed and in effect are also different things. When a proposal is agreed, its v
 An audience is a group of users in one product that gets the same behavior. It can be everyone who uses the product. Different audiences can have different versions of the same scenario at the same time.
 
 - **Users and product together.** Behavior depends on both, so someone who uses two products can get a different version in each. The same kind of users in two products are two audiences.
-- **Who the users are.** They are whoever takes part in the business process, including the company's own people. If a process serves no product, the company itself takes the place of the product. Loom names the group, never who is in it.
+- **Who the users are.** They are whoever takes part in the business process, including the company's own people. Loom names the group, never who is in it.
 - **One version per audience.** In any business process, a scenario has for each audience at most one version in effect and at most one agreed version waiting to be delivered. Audiences can overlap only within one product. For users who belong to both, Loom reads which version they get.
 - **Each process on its own.** If several business processes share a scenario, its state is tracked separately in each of them, so it can be in effect in one and still waiting in another.
 - **Lasting differences are variations.** If two audiences are meant to get different behavior for good, that is one scenario with a variation, not two versions.

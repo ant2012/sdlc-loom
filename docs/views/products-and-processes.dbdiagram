@@ -54,6 +54,12 @@
         "schemaName": "public",
         "x": 816.2944698669269,
         "y": 212.74877483636214
+      },
+      {
+        "name": "uncovered_part",
+        "schemaName": "public",
+        "x": 458.0042403428778,
+        "y": 17.748774836362145
       }
     ],
     "tableGroupCollapseStates": [],
@@ -196,6 +202,21 @@
         "secondTableName": "process_product",
         "secondSchemaName": "public",
         "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "uncovered_part",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
         "checkPoints": []
       }
     ],

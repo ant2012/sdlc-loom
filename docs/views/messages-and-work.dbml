@@ -8,10 +8,14 @@ use {
 
   // What these refer to, from other topics
   table agent
+  table proposal
+  table finding
   table proposal_change
   table scenario
 
   enum change_kind
   enum message_kind
-  enum message_subject
+  enum finding_kind
+  enum finding_state
+  enum proposal_state
 } from '../model.dbml'

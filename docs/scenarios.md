@@ -6,8 +6,7 @@ A scenario describes one business situation and what should happen in it, writte
 
 - the situation: who, and in what circumstances;
 - the expected outcome;
-- variations, where the outcome changes;
-- open questions.
+- variations, where the outcome changes.
 
 It is not a requirement, a ticket, or a UI flow. It stays true even if the software is rewritten.
 
@@ -17,7 +16,7 @@ A scenario says what should happen. A decision says why it was settled that way.
 
 Every agreed change to what a scenario says creates a new version. Joining, leaving, moving to other modules, and retiring do not, because the scenario still says the same.
 
-A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#full-evidence) still counts. An outcome is only the same if the situation, the products it applies to, and what would prove it are the same too.
+A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#full-evidence) still counts. An outcome is only the same if the situation, the products it applies to, and what would prove it are the same too. Saying how an outcome is proven that had no proof before does not make it a different one.
 
 ## Two kinds of scenario
 
@@ -30,9 +29,23 @@ A proposed scenario is one of two kinds. Both go through the same process, and [
 
 If existing behavior should be different, it is approved as it is, and then changed through a proposal of the other kind.
 
-A scenario for existing behavior keeps a reference to what it was taken from. The approver can check that source, and it counts as the scenario's first evidence.
+Every outcome of existing behavior keeps a reference to what it was taken from, so the approver can check that source. A source is not [evidence](evidence.md): it shows what someone read, not that it really happens.
+
+### Correcting a description
+
+A description of existing behavior can turn out to be wrong although the software never changed. It is corrected with a new version of the same kind, approved by the same people. Nothing has to be delivered, so the correction takes the place of the wrong version as soon as it is approved, wherever that version is in effect.
+
+If an agreed change builds on the wrong version and is not in effect yet, its approvals must be [confirmed again](proposals.md#changes), because it may repeat the mistake.
 
 Existing behavior is not only described at the start. If it is found later without a scenario, it is proposed in the same way.
+
+### What looks wrong
+
+Existing behavior is described as it is, even if it looks like a mistake. Anyone, or an agent acting for them, can mark an outcome as looking wrong and say why. The same goes for any outcome that is already in effect.
+
+- The mark does not hold up an approval. People approve that the description is right, not that the behavior is good.
+- It stays until the outcome is changed, or until a product owner responsible for the scenario says that it is meant to be like this, and why. An agent cannot do that.
+- It is not a [user need](user-needs.md#user-need), because nobody has asked for anything yet, and not [drift](evidence.md#drift), because the software does what the scenario says.
 
 ## Size
 
@@ -73,6 +86,6 @@ Whether evidence is enough is settled by the scenario itself, not judged after d
 
 Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships. The people approving the proposal decide whether each one is a real problem. If it is not, any of them can [dismiss it](proposals.md#findings).
 
-A scenario with open questions is not complete and cannot be agreed. A question is closed by answering it in the scenario, by recording that it does not matter, or by moving the unclear part into a separate proposal.
+What is still unclear is recorded as an [open question](proposals.md#open-questions) of the proposal, which cannot be agreed until the question is settled.
 
-If delivery shows that something was missing, the scenario is corrected through a new proposal, with the same approval process however small the correction is. Meanwhile, the agreed version stands and teams can keep delivering what it covers.
+If delivery shows that something was missing in a change, the scenario is changed through a new proposal, with the same approval process however small the correction is. Meanwhile, the agreed version stands and teams can keep delivering what it covers.

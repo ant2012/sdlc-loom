@@ -29,5 +29,5 @@ Short meanings of the terms used in these documents. Each one links to the full 
 | [Subprocess](business-processes.md#subprocesses) | A business process that is part of another one |
 | [User need](user-needs.md#user-need) | What a stakeholder asks for and why, in their own words |
 | [Variation](scenarios.md) | A case of a scenario where the outcome changes |
-| [Verified](evidence.md#full-evidence) | The evidence is full |
+| [Verified](evidence.md#full-evidence) | The evidence is full, apart from outcomes that a change kept and that have no proof yet |
 | [Version](scenarios.md#versions) | One state of a scenario. Every agreed change to what it says creates a new one |
