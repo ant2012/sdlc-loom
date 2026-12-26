@@ -1,0 +1,13 @@
+// Evidence and drift: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table evidence
+
+  // What these refer to, from other topics
+  table audience
+  table business_process
+  table module_version
+  table outcome
+  table proof
+  table scenario
+} from '../model.dbml'

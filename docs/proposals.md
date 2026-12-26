@@ -6,19 +6,39 @@ Impact is worked out before anything is agreed, because the people affected have
 
 ```mermaid
 flowchart TD
-    A[Proposal made] --> B[Loom finds affected scenarios, products, modules, and people]
+    R[Draft] -->|Published| A[Proposal open]
+    A --> B[Loom finds affected scenarios, products, modules, and people]
     B --> C{People assess it}
     C -->|Objection| D[Owners and leads align]
     D -->|Revised| B
     D -->|Dropped| W[Proposal withdrawn]
     C -->|Everyone needed has approved| E[Proposal agreed]
-    E --> F[Decisions recorded with reasons]
+    E --> F[Proposal kept as the decision]
     F --> G[Teams deliver]
 ```
 
 What follows is described in [Delivery and rollout](delivery.md).
 
-The author can withdraw a proposal that is not agreed yet. A withdrawn proposal is kept with the reason it was withdrawn, so the same idea is not discussed again from the start.
+## What a proposal says
+
+- **What changes.** One or more changes to scenarios or contracts, or an agreed proposal that it [withdraws](delivery.md#withdrawing).
+- **Why.** The people who approve need to know the reason, so a proposal cannot be published without it.
+- **What was rejected.** The alternatives that were considered, if any.
+- **Which modules deliver it.** For a new or changed scenario, for joining one, and for a move to other modules. Loom uses this to work out the [impact](#impact-on-other-scenarios).
+
+## Drafts
+
+A proposal starts as a draft. Only its author, and an agent acting for them, can see it. Loom already runs its checks on a draft, but shows the results only to the author. A draft can be deleted, and nothing is kept of it.
+
+When the author publishes it, the proposal is open:
+
+- everyone can see it, including the scenarios in it;
+- Loom works out what it affects and who has to approve it, and notifies them;
+- other proposals are checked against it.
+
+An open proposal cannot become a draft again. It can be revised, or withdrawn.
+
+The author can withdraw a proposal that is not agreed yet, without anyone's approval. A withdrawn proposal is kept with the reason it was withdrawn, so the same idea is not discussed again from the start.
 
 ## Who approves what
 
@@ -32,23 +52,43 @@ One rule covers everything that is shared: a product owner approves a change if 
 | [Joining or leaving](scenarios.md#sharing) a shared scenario | Product owners of the process and of the one that joins or leaves; leads of teams that have to change something | Other product owners who share it |
 | [Pure move](delivery.md#replacing-a-system) | Leads of the old and new modules, and of business ops teams whose work changes | Product owners |
 | [Contract change](systems.md#contracts) that affects other teams | Leads of all affected teams | Product owners |
-| Going beyond an approved [rollout](delivery.md#partial-rollout) | The same people as for the change itself | The same people as for the change itself |
 | [Withdrawing](delivery.md#withdrawing) an agreed change | All product owners who had to approve it; for pure moves and contract changes, the team leads who approved it | Team leads and stakeholders |
 | [Switching off](delivery.md#switching-off), or on again | Nobody | Product owners and team leads |
 
 If several people are responsible for the same thing, all of them must approve. Approval can be [delegated](people.md#approval).
 
+## Findings
+
+Loom checks every proposal for [overlap](scenarios.md#no-overlap), [contradictions](#contradictions), and [completeness](scenarios.md#completeness). What it finds is recorded with the proposal, so that people can discuss it. A finding is open until one of two things happens:
+
+- **Resolved.** The proposal is changed, and Loom no longer finds the problem.
+- **Dismissed.** Someone whose approval is needed decides that it is not a problem, and says why. Loom does not raise it again, unless the proposal is revised and the scenario it is about changes.
+
+A proposal with an open finding cannot be agreed. Since people can dismiss any finding, the decision is always theirs.
+
+### Contradictions
+
+Two scenarios contradict each other if they ask for opposite things in the same situation. Loom compares a proposed scenario with those that are agreed or in effect, and with those in other open proposals. A real contradiction is resolved in one of three ways:
+
+- the proposed scenario is changed;
+- the other scenario is changed in the same proposal;
+- the other scenario is retired in the same proposal.
+
+If the other scenario becomes part of the proposal, the people responsible for it have to approve too. So nobody can change or retire a scenario of someone else on their own.
+
+Some contradictions cannot be seen in the text, and show only in the running software. They are [conflicts](evidence.md#conflicts-between-scenarios).
+
 ## Agreement
 
-A proposal is agreed when everyone whose approval is needed has approved it.
+A proposal is agreed when everyone whose approval is needed has approved it and no [finding](#findings) is open.
 
 - Loom shows who has approved, whose approval is still missing, and who objected and why. It can remind people, but silence never counts as approval.
 - The team lead normally asks the team to make this choice together.
 - A product owner or team lead can ask others to approve as well. Whoever asked can take the request back. The approval is then no longer needed, and an objection from that person no longer holds up the proposal.
 - Only someone whose approval is needed can object. An objection holds up the proposal until the person who raised it withdraws it. Anyone else can ask questions or give an [opinion](#opinions).
-- If the content of a proposal is revised, approvals already given must be confirmed again.
+- If the content of a proposal is revised, approvals already given must be confirmed again, and so must every answer that something is [not affected](#impact-on-other-scenarios).
 
-A decision is the recorded result of a proposal: what was chosen, why, and what was rejected. It does not change on its own. Changing a decision takes a new proposal, and the earlier decision is kept as history.
+A decision is an agreed proposal. It says what was chosen, why, and what was rejected, exactly as it was approved. A proposal is agreed as a whole, so it is one decision. If parts of a proposal need separate reasons, Loom can suggest splitting it, but the author decides. A decision does not change on its own. Changing it takes a new proposal, and the earlier decision is kept as history. It still stands for everything the new proposal does not change. Loom knows which earlier decisions a proposal changes from the versions it builds on.
 
 ## Changes
 
@@ -56,7 +96,7 @@ An agreed scenario is changed through a proposal. A scenario can have several pr
 
 Each proposal goes through agreement on its own. When one is agreed, the others for the same scenario stay open but are now compared with the newly agreed version, and approvals already given to them must be confirmed again. Loom also repeats its checks for overlap and impact on them.
 
-If a scenario is in a [partial rollout](delivery.md#partial-rollout), a proposal to change it says what happens to that rollout: it continues until the new version replaces it, or ends when the new version is agreed.
+A proposal does not say how a change is rolled out. If the scenario is in a [partial rollout](delivery.md#partial-rollout), each audience keeps the version it has until the new one replaces it.
 
 A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole. If part of it is ready sooner, its author can split it into separate proposals.
 
@@ -79,7 +119,7 @@ Loom works this out mainly by analyzing the code and the relationships between s
 Not being able to tell can be common, especially before there is any code. It happens when:
 
 - the proposed change has no code yet, and its description leaves the effect open;
-- the dependency is not in the code, because it is a business expectation, a manual step, or a system Loom cannot analyze;
+- the dependency is not in the code, because it is a business expectation, work done by people, or a system Loom cannot analyze;
 - the behavior depends on configuration or data rather than on code.
 
 An answer of "not affected" is a statement, not evidence. Loom records who confirmed it and explicitly marks it as having no evidence, so it is never mistaken for something Loom has established itself.
@@ -95,14 +135,6 @@ Anyone can give an opinion on a proposal, and a product owner or team lead can a
 - whoever asked stays responsible for the approval and decides what to do with the opinion.
 
 If the person's agreement is really needed, approval is delegated to them, or they are asked to approve as well.
-
-## Revisiting decisions
-
-A decision can say when to revisit it: on a date, or when a condition is met. This is optional.
-
-When that moment comes, Loom notifies the product owners of the scenarios the decision shaped, or the team leads if it was about a pure move or a contract. Loom watches dates and the conditions it can recognize. Other conditions have to be noticed by people.
-
-They either confirm the decision, with a new date or condition if needed, or open a proposal to change it. Until then the decision stays valid.
 
 ## Splitting and combining
 

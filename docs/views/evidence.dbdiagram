@@ -1,0 +1,167 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "evidence",
+        "schemaName": "public",
+        "x": 512,
+        "y": 352
+      },
+      {
+        "name": "audience",
+        "schemaName": "public",
+        "x": 204.30806501829738,
+        "y": 448
+      },
+      {
+        "name": "business_process",
+        "schemaName": "public",
+        "x": 204.30806501829738,
+        "y": 260.66041391243994
+      },
+      {
+        "name": "module_version",
+        "schemaName": "public",
+        "x": 875.1220009444918,
+        "y": 352
+      },
+      {
+        "name": "outcome",
+        "schemaName": "public",
+        "x": 204.30806501829738,
+        "y": 106.53555093393588
+      },
+      {
+        "name": "proof",
+        "schemaName": "public",
+        "x": 512,
+        "y": 106.53555093393588
+      },
+      {
+        "name": "scenario",
+        "schemaName": "public",
+        "x": 993.9642861007419,
+        "y": 608
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "parent_process_id"
+        ],
+        "secondTableName": "business_process",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "outcome",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "outcome_id"
+        ],
+        "secondTableName": "proof",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "proof",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "proof_id"
+        ],
+        "secondTableName": "evidence",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "evidence",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "audience",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "audience_id"
+        ],
+        "secondTableName": "evidence",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_version_id"
+        ],
+        "secondTableName": "evidence",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "outdated_by_id"
+        ],
+        "secondTableName": "evidence",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

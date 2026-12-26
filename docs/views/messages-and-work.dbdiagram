@@ -1,0 +1,61 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "message",
+        "schemaName": "public",
+        "x": 1256.5361211428853,
+        "y": 92.65497064170597
+      },
+      {
+        "name": "message_recipient",
+        "schemaName": "public",
+        "x": 975.306796629324,
+        "y": 92.65497064170597
+      },
+      {
+        "name": "ticket",
+        "schemaName": "public",
+        "x": 243.14461785082548,
+        "y": 92.65497064170597
+      },
+      {
+        "name": "ticket_reference",
+        "schemaName": "public",
+        "x": 243.14461785082548,
+        "y": 293.7395292845912
+      },
+      {
+        "name": "agent",
+        "schemaName": "public",
+        "x": 975.306796629324,
+        "y": 207.40761780169026
+      },
+      {
+        "name": "proposal_change",
+        "schemaName": "public",
+        "x": 654.365449341588,
+        "y": 92.65497064170597
+      },
+      {
+        "name": "scenario",
+        "schemaName": "public",
+        "x": 654.365449341588,
+        "y": 484.98561750687884
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

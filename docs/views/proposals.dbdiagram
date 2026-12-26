@@ -1,0 +1,296 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "proposal",
+        "schemaName": "public",
+        "x": 1302.8112813942696,
+        "y": 35.914893617021264
+      },
+      {
+        "name": "proposal_change",
+        "schemaName": "public",
+        "x": 949.08203125,
+        "y": 183.063829787234
+      },
+      {
+        "name": "proposal_change_module",
+        "schemaName": "public",
+        "x": 580.5106382978724,
+        "y": 122.52169729853253
+      },
+      {
+        "name": "agent",
+        "schemaName": "public",
+        "x": 1599.6623452240588,
+        "y": 222.0425531914879
+      },
+      {
+        "name": "business_process",
+        "schemaName": "public",
+        "x": 1328.5690938942696,
+        "y": 566.8136285419175
+      },
+      {
+        "name": "contract_version",
+        "schemaName": "public",
+        "x": 978.9326171875,
+        "y": 574.2171917339929
+      },
+      {
+        "name": "module",
+        "schemaName": "public",
+        "x": 671.8319273603724,
+        "y": -20.627238871680206
+      },
+      {
+        "name": "person",
+        "schemaName": "public",
+        "x": 1599.6623452240588,
+        "y": 100.19148936170262
+      },
+      {
+        "name": "product",
+        "schemaName": "public",
+        "x": 1302.6340353005196,
+        "y": 415.31996489445305
+      },
+      {
+        "name": "scenario",
+        "schemaName": "public",
+        "x": 685.9364195478724,
+        "y": 524.5525522037133
+      },
+      {
+        "name": "scenario_version",
+        "schemaName": "public",
+        "x": 607.6664000166224,
+        "y": 280.1270202888198
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "parent_process_id"
+        ],
+        "secondTableName": "business_process",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_id"
+        ],
+        "secondTableName": "scenario_version",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "previous_version_id"
+        ],
+        "secondTableName": "scenario_version",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "person",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "person_id"
+        ],
+        "secondTableName": "agent",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "person",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "author_id"
+        ],
+        "secondTableName": "proposal",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "agent",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "drafted_by_agent_id"
+        ],
+        "secondTableName": "proposal",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "proposal",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "proposal_id"
+        ],
+        "secondTableName": "proposal_change",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_version_id"
+        ],
+        "secondTableName": "proposal_change",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_id"
+        ],
+        "secondTableName": "proposal_change",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "contract_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "contract_version_id"
+        ],
+        "secondTableName": "proposal_change",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "business_process",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "business_process_id"
+        ],
+        "secondTableName": "proposal_change",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "product",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "product_id"
+        ],
+        "secondTableName": "proposal_change",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "proposal_change",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "proposal_change_id"
+        ],
+        "secondTableName": "proposal_change_module",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_id"
+        ],
+        "secondTableName": "proposal_change_module",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

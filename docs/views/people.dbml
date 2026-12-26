@@ -1,0 +1,20 @@
+// People: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table person
+  table team
+  table role
+  table team_member
+  table team_responsibility
+  table stake
+  table approval_delegation
+  table agent
+
+  // What these refer to, from other topics
+  table business_process
+  table module
+  table product
+
+  enum responsibility_kind
+  enum team_type
+} from '../model.dbml'

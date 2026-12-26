@@ -1,0 +1,182 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "system",
+        "schemaName": "public",
+        "x": -191,
+        "y": -77
+      },
+      {
+        "name": "module",
+        "schemaName": "public",
+        "x": 73,
+        "y": -77
+      },
+      {
+        "name": "module_version",
+        "schemaName": "public",
+        "x": 452.548828125,
+        "y": -230
+      },
+      {
+        "name": "module_dependency",
+        "schemaName": "public",
+        "x": 14.79443359375,
+        "y": -230
+      },
+      {
+        "name": "contract",
+        "schemaName": "public",
+        "x": 75.59521484375,
+        "y": 115
+      },
+      {
+        "name": "contract_version",
+        "schemaName": "public",
+        "x": 470.3173828125,
+        "y": 107
+      },
+      {
+        "name": "contract_use",
+        "schemaName": "public",
+        "x": 406.548828125,
+        "y": -15
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "system",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "system_id"
+        ],
+        "secondTableName": "module",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_id"
+        ],
+        "secondTableName": "module_version",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_version_id"
+        ],
+        "secondTableName": "module_dependency",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "depends_on_module_id"
+        ],
+        "secondTableName": "module_dependency",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_id"
+        ],
+        "secondTableName": "contract",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "contract",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "contract_id"
+        ],
+        "secondTableName": "contract_version",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_version_id"
+        ],
+        "secondTableName": "contract_use",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "contract_version",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "contract_version_id"
+        ],
+        "secondTableName": "contract_use",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

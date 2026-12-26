@@ -1,0 +1,239 @@
+{
+  "version": "4.0.0",
+  "darkMode": false,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "approver",
+        "schemaName": "public",
+        "x": 623.1678486997636,
+        "y": 373.42014949695226
+      },
+      {
+        "name": "approval",
+        "schemaName": "public",
+        "x": 250.15602836879435,
+        "y": 343.54609929078015
+      },
+      {
+        "name": "impact",
+        "schemaName": "public",
+        "x": 623.1678486997636,
+        "y": 625.9900784833324
+      },
+      {
+        "name": "impact_confirmation",
+        "schemaName": "public",
+        "x": 654.4705830747636,
+        "y": 907.1989812153724
+      },
+      {
+        "name": "finding",
+        "schemaName": "public",
+        "x": 623.1678486997636,
+        "y": 1040.1392908717758
+      },
+      {
+        "name": "module",
+        "schemaName": "public",
+        "x": 357.0090557125443,
+        "y": 942.8713721150151
+      },
+      {
+        "name": "proposal",
+        "schemaName": "public",
+        "x": 1006.8890169182894,
+        "y": 656.1743311043276
+      },
+      {
+        "name": "scenario",
+        "schemaName": "public",
+        "x": 371.1135479000443,
+        "y": 1102.596151232036
+      },
+      {
+        "name": "team_responsibility",
+        "schemaName": "public",
+        "x": 250.15602836879435,
+        "y": 656.1743311043276
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_id"
+        ],
+        "secondTableName": "team_responsibility",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "proposal",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "proposal_id"
+        ],
+        "secondTableName": "approver",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "team_responsibility",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_responsibility_id"
+        ],
+        "secondTableName": "approver",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "approver",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "approver_id"
+        ],
+        "secondTableName": "approval",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "proposal",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "proposal_id"
+        ],
+        "secondTableName": "impact",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_id"
+        ],
+        "secondTableName": "impact",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "module",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "module_id"
+        ],
+        "secondTableName": "impact",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "impact",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "impact_id"
+        ],
+        "secondTableName": "impact_confirmation",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "proposal",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "proposal_id"
+        ],
+        "secondTableName": "finding",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "scenario_id"
+        ],
+        "secondTableName": "finding",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "scenario",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "other_scenario_id"
+        ],
+        "secondTableName": "finding",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

@@ -1,0 +1,22 @@
+// Approval and impact: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table approver
+  table approval
+  table impact
+  table impact_confirmation
+  table finding
+
+  // What these refer to, from other topics
+  table module
+  table proposal
+  table scenario
+  table team_responsibility
+
+  enum approval_answer
+  enum finding_kind
+  enum finding_state
+  enum impact_result
+  enum proposal_state
+  enum responsibility_kind
+} from '../model.dbml'

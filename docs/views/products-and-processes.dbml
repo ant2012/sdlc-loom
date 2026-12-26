@@ -1,0 +1,14 @@
+// Products and business processes: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table business_domain
+  table product
+  table product_sold_with
+  table business_process
+  table process_product
+  table process_scenario
+  table process_scenario_product
+
+  // What these refer to, from other topics
+  table scenario
+} from '../model.dbml'

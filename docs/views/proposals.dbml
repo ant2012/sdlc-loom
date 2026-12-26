@@ -1,0 +1,20 @@
+// Proposals and decisions: a view of the detailed model. Everything is defined in ../model.dbml.
+
+use {
+  table proposal
+  table proposal_change
+  table proposal_change_module
+
+  // What these refer to, from other topics
+  table agent
+  table business_process
+  table contract_version
+  table module
+  table person
+  table product
+  table scenario
+  table scenario_version
+
+  enum change_kind
+  enum proposal_state
+} from '../model.dbml'
