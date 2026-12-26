@@ -1,26 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="974" height="921" viewBox="-540 192 974 921" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="1053" height="920" viewBox="-540 192 1053 920" font-family="Helvetica, Arial, sans-serif" font-size="14">
 <!-- Drawn by scripts/draw-views.py. Do not edit. -->
 <title>Scenarios</title>
-<rect x="-540" y="192" width="974" height="921" rx="8" fill="#ffffff"/>
+<rect x="-540" y="192" width="1053" height="920" rx="8" fill="#ffffff"/>
 <g fill="none" stroke="#64748b" stroke-width="1.5">
-<path d="M-109 309H-150V407H-191"/>
+<path d="M-109 309H-148.5V466H-188"/>
 <path d="M78 369H100V279H78"/>
-<path d="M198 998H164V718H130"/>
+<path d="M247 478H29.5V466H-188"/>
+<path d="M247 448H182V582H117"/>
+<path d="M251 997H183.5V772H116"/>
 <path d="M-109 552H-131V279H-109"/>
-<path d="M117 582H152V718H130"/>
-<path d="M-238 718H-163.5V718H-89"/>
+<path d="M-109 582H-131V772H-103"/>
+<path d="M-238 718H-170.5V772H-103"/>
 <path d="M-238 748H-205V839H-227"/>
-<path d="M-89 948H-111V718H-89"/>
+<path d="M-89 948H-125V772H-103"/>
 <path d="M-239 277H-174V279H-109"/>
-<path d="M-239 307H-169V407H-191"/>
-<path d="M198 748H164V718H130"/>
+<path d="M-239 307H-166V466H-188"/>
+<path d="M251 748H183.5V772H116"/>
 </g>
-<rect x="-351" y="362" width="160" height="60" rx="3" fill="#f3f4f6"/>
-<path d="M-351 392v-27q0-3 3-3h154q3 0 3 3v27z" fill="#316896"/>
-<text x="-339" y="382" fill="#ffffff" font-weight="bold">scenario</text>
-<text x="-339" y="412" fill="#1f2937" font-weight="bold">id</text>
-<text x="-203" y="412" fill="#6b7280" text-anchor="end">id</text>
-<rect x="-351" y="362" width="160" height="60" rx="3" fill="none" stroke="#316896"/>
+<rect x="-348" y="421" width="160" height="60" rx="3" fill="#f3f4f6"/>
+<path d="M-348 451v-27q0-3 3-3h154q3 0 3 3v27z" fill="#316896"/>
+<text x="-336" y="441" fill="#ffffff" font-weight="bold">scenario</text>
+<text x="-336" y="471" fill="#1f2937" font-weight="bold">id</text>
+<text x="-200" y="471" fill="#6b7280" text-anchor="end">id</text>
+<rect x="-348" y="421" width="160" height="60" rx="3" fill="none" stroke="#316896"/>
 <rect x="-109" y="234" width="187" height="210" rx="3" fill="#f3f4f6"/>
 <path d="M-109 264v-27q0-3 3-3h181q3 0 3 3v27z" fill="#316896"/>
 <text x="-97" y="254" fill="#ffffff" font-weight="bold">scenario_version</text>
@@ -40,18 +42,18 @@
 <text x="38" y="434" fill="#6b7280" text-anchor="end">text</text>
 <text x="66" y="434" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <rect x="-109" y="234" width="187" height="210" rx="3" fill="none" stroke="#316896"/>
-<rect x="-89" y="673" width="219" height="120" rx="3" fill="#f3f4f6"/>
-<path d="M-89 703v-27q0-3 3-3h213q3 0 3 3v27z" fill="#316896"/>
-<text x="-77" y="693" fill="#ffffff" font-weight="bold">outcome</text>
-<text x="-77" y="723" fill="#1f2937" font-weight="bold">id</text>
-<text x="118" y="723" fill="#6b7280" text-anchor="end">id</text>
-<text x="-77" y="753" fill="#1f2937">situation</text>
-<text x="118" y="753" fill="#6b7280" text-anchor="end">text</text>
-<text x="-77" y="783" fill="#1f2937">expected_outcome</text>
-<text x="90" y="783" fill="#6b7280" text-anchor="end">text</text>
-<text x="118" y="783" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<rect x="-89" y="673" width="219" height="120" rx="3" fill="none" stroke="#316896"/>
-<rect x="-109" y="507" width="226" height="120" rx="3" fill="#f3f4f6"/>
+<rect x="-103" y="727" width="219" height="120" rx="3" fill="#f3f4f6"/>
+<path d="M-103 757v-27q0-3 3-3h213q3 0 3 3v27z" fill="#316896"/>
+<text x="-91" y="747" fill="#ffffff" font-weight="bold">outcome</text>
+<text x="-91" y="777" fill="#1f2937" font-weight="bold">id</text>
+<text x="104" y="777" fill="#6b7280" text-anchor="end">id</text>
+<text x="-91" y="807" fill="#1f2937">situation</text>
+<text x="104" y="807" fill="#6b7280" text-anchor="end">text</text>
+<text x="-91" y="837" fill="#1f2937">expected_outcome</text>
+<text x="76" y="837" fill="#6b7280" text-anchor="end">text</text>
+<text x="104" y="837" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<rect x="-103" y="727" width="219" height="120" rx="3" fill="none" stroke="#316896"/>
+<rect x="-109" y="507" width="226" height="150" rx="3" fill="#f3f4f6"/>
 <path d="M-109 537v-27q0-3 3-3h220q3 0 3 3v27z" fill="#316896"/>
 <text x="-97" y="527" fill="#ffffff" font-weight="bold">version_outcome</text>
 <text x="-97" y="557" fill="#1f2937" font-weight="bold">scenario_version_id</text>
@@ -62,21 +64,36 @@
 <text x="105" y="587" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <text x="-97" y="617" fill="#1f2937">position</text>
 <text x="105" y="617" fill="#6b7280" text-anchor="end">int</text>
-<rect x="-109" y="507" width="226" height="120" rx="3" fill="none" stroke="#316896"/>
-<rect x="198" y="923" width="180" height="150" rx="3" fill="#f3f4f6"/>
-<path d="M198 953v-27q0-3 3-3h174q3 0 3 3v27z" fill="#316896"/>
-<text x="210" y="943" fill="#ffffff" font-weight="bold">outcome_source</text>
-<text x="210" y="973" fill="#1f2937" font-weight="bold">id</text>
-<text x="366" y="973" fill="#6b7280" text-anchor="end">id</text>
-<text x="210" y="1003" fill="#1f2937">outcome_id</text>
-<text x="338" y="1003" fill="#6b7280" text-anchor="end">id</text>
-<text x="366" y="1003" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="210" y="1033" fill="#1f2937">where_read</text>
-<text x="338" y="1033" fill="#6b7280" text-anchor="end">text</text>
-<text x="366" y="1033" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="210" y="1063" fill="#1f2937">module_version_id</text>
-<text x="366" y="1063" fill="#6b7280" text-anchor="end">id</text>
-<rect x="198" y="923" width="180" height="150" rx="3" fill="none" stroke="#316896"/>
+<text x="-97" y="647" fill="#1f2937">ends_here</text>
+<text x="105" y="647" fill="#6b7280" text-anchor="end">bool</text>
+<rect x="-109" y="507" width="226" height="150" rx="3" fill="none" stroke="#316896"/>
+<rect x="247" y="373" width="226" height="120" rx="3" fill="#f3f4f6"/>
+<path d="M247 403v-27q0-3 3-3h220q3 0 3 3v27z" fill="#316896"/>
+<text x="259" y="393" fill="#ffffff" font-weight="bold">outcome_next</text>
+<text x="259" y="423" fill="#1f2937" font-weight="bold">scenario_version_id</text>
+<text x="433" y="423" fill="#6b7280" text-anchor="end">id</text>
+<text x="461" y="423" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="259" y="453" fill="#1f2937" font-weight="bold">outcome_id</text>
+<text x="433" y="453" fill="#6b7280" text-anchor="end">id</text>
+<text x="461" y="453" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="259" y="483" fill="#1f2937" font-weight="bold">next_scenario_id</text>
+<text x="433" y="483" fill="#6b7280" text-anchor="end">id</text>
+<text x="461" y="483" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<rect x="247" y="373" width="226" height="120" rx="3" fill="none" stroke="#316896"/>
+<rect x="251" y="922" width="180" height="150" rx="3" fill="#f3f4f6"/>
+<path d="M251 952v-27q0-3 3-3h174q3 0 3 3v27z" fill="#316896"/>
+<text x="263" y="942" fill="#ffffff" font-weight="bold">outcome_source</text>
+<text x="263" y="972" fill="#1f2937" font-weight="bold">id</text>
+<text x="419" y="972" fill="#6b7280" text-anchor="end">id</text>
+<text x="263" y="1002" fill="#1f2937">outcome_id</text>
+<text x="391" y="1002" fill="#6b7280" text-anchor="end">id</text>
+<text x="419" y="1002" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="1032" fill="#1f2937">where_read</text>
+<text x="391" y="1032" fill="#6b7280" text-anchor="end">text</text>
+<text x="419" y="1032" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="1062" fill="#1f2937">module_version_id</text>
+<text x="419" y="1062" fill="#6b7280" text-anchor="end">id</text>
+<rect x="251" y="922" width="180" height="150" rx="3" fill="none" stroke="#316896"/>
 <rect x="-407" y="673" width="169" height="90" rx="3" fill="#f3f4f6"/>
 <path d="M-407 703v-27q0-3 3-3h163q3 0 3 3v27z" fill="#316896"/>
 <text x="-395" y="693" fill="#ffffff" font-weight="bold">outcome_product</text>
@@ -113,25 +130,25 @@
 <text x="-279" y="312" fill="#6b7280" text-anchor="end">id</text>
 <text x="-251" y="312" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <rect x="-500" y="232" width="261" height="90" rx="3" fill="none" stroke="#316896"/>
-<rect x="198" y="673" width="196" height="210" rx="3" fill="#f3f4f6"/>
-<path d="M198 703v-27q0-3 3-3h190q3 0 3 3v27z" fill="#316896"/>
-<text x="210" y="693" fill="#ffffff" font-weight="bold">proof</text>
-<text x="210" y="723" fill="#1f2937" font-weight="bold">id</text>
-<text x="382" y="723" fill="#6b7280" text-anchor="end">id</text>
-<text x="210" y="753" fill="#1f2937">outcome_id</text>
-<text x="354" y="753" fill="#6b7280" text-anchor="end">id</text>
-<text x="382" y="753" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="210" y="783" fill="#1f2937">what_proves_it</text>
-<text x="354" y="783" fill="#6b7280" text-anchor="end">text</text>
-<text x="382" y="783" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="210" y="813" fill="#1f2937">how_obtained</text>
-<text x="354" y="813" fill="#6b7280" text-anchor="end">text</text>
-<text x="382" y="813" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="210" y="843" fill="#1f2937">recheck_every</text>
-<text x="382" y="843" fill="#6b7280" text-anchor="end">interval</text>
-<text x="210" y="873" fill="#1f2937">due_after_start</text>
-<text x="382" y="873" fill="#6b7280" text-anchor="end">interval</text>
-<rect x="198" y="673" width="196" height="210" rx="3" fill="none" stroke="#316896"/>
+<rect x="251" y="673" width="196" height="210" rx="3" fill="#f3f4f6"/>
+<path d="M251 703v-27q0-3 3-3h190q3 0 3 3v27z" fill="#316896"/>
+<text x="263" y="693" fill="#ffffff" font-weight="bold">proof</text>
+<text x="263" y="723" fill="#1f2937" font-weight="bold">id</text>
+<text x="435" y="723" fill="#6b7280" text-anchor="end">id</text>
+<text x="263" y="753" fill="#1f2937">outcome_id</text>
+<text x="407" y="753" fill="#6b7280" text-anchor="end">id</text>
+<text x="435" y="753" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="783" fill="#1f2937">what_proves_it</text>
+<text x="407" y="783" fill="#6b7280" text-anchor="end">text</text>
+<text x="435" y="783" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="813" fill="#1f2937">how_obtained</text>
+<text x="407" y="813" fill="#6b7280" text-anchor="end">text</text>
+<text x="435" y="813" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="843" fill="#1f2937">recheck_every</text>
+<text x="435" y="843" fill="#6b7280" text-anchor="end">interval</text>
+<text x="263" y="873" fill="#1f2937">due_after_start</text>
+<text x="435" y="873" fill="#6b7280" text-anchor="end">interval</text>
+<rect x="251" y="673" width="196" height="210" rx="3" fill="none" stroke="#316896"/>
 <rect x="-445" y="794" width="218" height="120" rx="3" fill="#f3f4f6"/>
 <path d="M-445 824v-27q0-3 3-3h212q3 0 3 3v27z" fill="#6b7280"/>
 <text x="-433" y="814" fill="#ffffff" font-weight="bold">product</text>
@@ -146,21 +163,24 @@
 <rect x="-445" y="794" width="218" height="120" rx="3" fill="none" stroke="#6b7280"/>
 <g fill="#64748b" font-size="12" text-anchor="middle">
 <text x="-118" y="311" font-size="20">*</text>
-<text x="-182" y="403">1</text>
+<text x="-179" y="462">1</text>
 <text x="87" y="371" font-size="20">*</text>
 <text x="87" y="275">1</text>
-<text x="189" y="1000" font-size="20">*</text>
-<text x="139" y="714">1</text>
+<text x="238" y="480" font-size="20">*</text>
+<text x="238" y="450" font-size="20">*</text>
+<text x="126" y="578">1</text>
+<text x="242" y="999" font-size="20">*</text>
+<text x="125" y="768">1</text>
 <text x="-118" y="554" font-size="20">*</text>
 <text x="-118" y="275">1</text>
-<text x="126" y="584" font-size="20">*</text>
+<text x="-118" y="584" font-size="20">*</text>
+<text x="-112" y="768">1</text>
 <text x="-229" y="720" font-size="20">*</text>
-<text x="-98" y="714">1</text>
 <text x="-229" y="750" font-size="20">*</text>
 <text x="-218" y="835">1</text>
 <text x="-98" y="950" font-size="20">*</text>
 <text x="-230" y="279" font-size="20">*</text>
 <text x="-230" y="309" font-size="20">*</text>
-<text x="189" y="750" font-size="20">*</text>
+<text x="242" y="750" font-size="20">*</text>
 </g>
 </svg>

@@ -5,6 +5,7 @@ use {
   table scenario_version
   table outcome
   table version_outcome
+  table outcome_next
   table outcome_source
   table outcome_product
   table outcome_doubt

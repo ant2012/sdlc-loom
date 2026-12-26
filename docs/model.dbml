@@ -183,6 +183,26 @@ Table outcome {
   '''
 }
 
+Table outcome_next {
+  scenario_version_id id [not null]
+  outcome_id id [not null]
+  next_scenario_id id [not null, ref: > scenario.id, note: 'The scenario, not one of its versions']
+  indexes {
+    (scenario_version_id, outcome_id, next_scenario_id) [pk]
+  }
+  Note: '''
+  Which scenario can come next in the process, after this outcome. The main outcome gives the normal way,
+  and a variation gives a branch.
+  Rule: only shows the flow. It is not a dependency, and no reason to look for impact.
+  Rule: belongs to the version and is agreed with it. The outcome stays the same if only this changes.
+  Rule: a scenario does not lead to itself.
+  Derived: the flow of a process, from the links between scenarios it expects. Links to others are left out there.
+  Derived: the flow between subprocesses, from the links between their scenarios.
+  '''
+}
+
+Ref: outcome_next.(scenario_version_id, outcome_id) > version_outcome.(scenario_version_id, outcome_id)
+
 Table outcome_source {
   id id [pk]
   outcome_id id [not null, ref: > outcome.id]
@@ -198,7 +218,8 @@ Table outcome_source {
 Table version_outcome {
   scenario_version_id id [not null, ref: > scenario_version.id]
   outcome_id id [not null, ref: > outcome.id]
-  position int [note: 'Reading order only. Has no effect on behavior']
+  position int [note: 'For a variation: the point where it leaves the normal way. Empty if it can happen at any time']
+  ends_here bool [note: 'For a variation: yes if the expected outcome no longer happens, no if it still does']
   indexes {
     (scenario_version_id, outcome_id) [pk]
   }
@@ -206,8 +227,12 @@ Table version_outcome {
   Each version has one main outcome and any number of variations.
   A new version reuses the outcomes that stay the same, so their evidence still counts.
   Rule: exactly one outcome of a version has no situation: the main one.
+  Rule: the main outcome has no position and no ends_here. Every variation has ends_here.
+  Variations with the same position leave at the same point. Nothing says what happens in between.
+  Derived: the sequence of a scenario, from its situation past each variation to the main outcome.
   Rule: an outcome is reused only by versions of the same scenario.
-  Rule: an outcome is reused only if the situation of the version, its products, and its proofs stay the same too.
+  Rule: an outcome is reused only if the situation of the version, its products, its proofs, and ends_here
+  stay the same too. Its position can change.
   Giving proofs to an outcome that has none, or adding sources, does not make it a different one.
   '''
 }
@@ -248,7 +273,7 @@ Table scenario_dependency {
     (scenario_version_id, depends_on_scenario_id) [pk]
   }
   Note: '''
-  Relies on behavior described in another scenario instead of repeating it. The only link between scenarios.
+  Relies on behavior described in another scenario instead of repeating it. What comes next is in outcome_next.
   Rule: a scenario does not depend on itself.
   '''
 }
@@ -933,6 +958,7 @@ TableGroup scenarios {
   scenario_version
   outcome
   version_outcome
+  outcome_next
   outcome_source
   outcome_product
   outcome_doubt
