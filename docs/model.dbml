@@ -236,7 +236,7 @@ Table version_outcome {
   Rule: an outcome is reused only by versions of the same scenario.
   Rule: an outcome is reused only if the situation of the version, its products, its proofs, and ends_here
   stay the same too. Its position can change.
-  Giving proofs to an outcome that has none, or adding sources, does not make it a different one.
+  Adding sources does not make it a different one.
   '''
 }
 
@@ -281,19 +281,25 @@ Table scenario_dependency {
   '''
 }
 
+Enum evidence_source {
+  production
+  testing_environment
+}
+
 Table proof {
   id id [pk]
   outcome_id id [not null, ref: > outcome.id]
   what_proves_it text [not null]
   how_obtained text [not null, note: 'For work done by people, the trace it leaves and where. Never the data in it']
-  recheck_every interval [note: 'How often it is checked again. Set if it depends on work done by people']
-  due_after_start interval [note: 'How long after the version comes into effect it is due. Empty if it is due before the start']
+  source evidence_source [not null, note: 'Where the evidence will come from']
+  why_not_production text [note: 'Required for a testing environment']
+  by_people bool [not null, note: 'Whether it shows work done by people']
   Note: '''
   What would prove an outcome, settled before the version is agreed. It makes the outcome verifiable,
   as in ISO/IEC/IEEE 29148: https://www.iso.org/standard/72089.html
-  Rule: every outcome that a change adds or rewords has at least one. One that it keeps can still have none.
+  Rule: every outcome has at least one, for a change and for existing behavior.
   Rule: if an outcome depends on work done by people, a proof shows that the work was done.
-  Derived: an outcome without a proof is marked as having no evidence.
+  Derived: the approvers see the source and the reason, and so do those of a later proposal that builds on the outcome.
   '''
 }
 
@@ -690,9 +696,7 @@ Table proposal_change_module {
   Derived: for a move, the modules that delivered the scenario before and are not listed stop doing so.
   Derived: none means that only people deliver it.
   Rule: implemented_in is a version of the same module.
-  Derived: released, if implemented_in is released. Verified, if the evidence is full,
-  apart from outcomes that the change kept and that have no proof.
-  Derived: the change is ready, when every module is verified and released and every team needed has adopted it.
+  Derived: released, if implemented_in is released.
   '''
 }
 
@@ -758,7 +762,8 @@ Table impact_confirmation {
   }
   Note: '''
   A person confirms "not affected". A statement, not evidence.
-  Derived: marked as having no evidence, until evidence collected after the change was implemented matches.
+  Derived: marked as having no evidence, until evidence collected after the change came into effect matches.
+  Rule: none is needed for a change that only corrects a description.
   Rule: needed from everyone whose approval would be needed.
   '''
 }
@@ -862,20 +867,21 @@ Table evidence {
   module_version_id id [ref: > module_version.id, note: 'Empty for a trace of work done by people']
   matches bool [not null]
   observed text [note: 'What happened. Required if it does not match. Never the data itself']
-  where_observed text [not null, note: 'Never the data itself']
+  where_observed text [not null, note: 'The report, log, or test in its exact version, so that others can look at it. Never the data itself']
   observed_at timestamp [not null]
-  outdated_by_id id [ref: > module_version.id, note: 'The first module version that affects it. Empty while it holds']
+  source evidence_source [not null, note: 'Where it really came from']
+  why_not_production text [note: 'Required for a testing environment. Usually the reason in the proof']
   conflicts_with_scenario_id id [ref: > scenario.id, note: 'If it does not match because the software does what this scenario says']
   Note: '''
-  One observation of whether an outcome really happens. Never changed: renewing it adds another one.
+  One observation of whether an outcome really happens. Never changed: a newer one is added.
+  Rule: it happened in the real software, or in the work of people. What was read in the code is an outcome_source.
   It supports an outcome as evidence supports a claim in an assurance case, as in SACM and GSN:
   https://www.omg.org/spec/SACM and https://scsc.uk/gsn
-  Rule: outdated_by is set also if Loom cannot tell whether the module version affects it.
-  Derived: also outdated, once recheck_every of its proof has passed.
-  Derived: counts, if it matches, is not outdated, and is the latest for its proof, process, audience, and module.
+  Derived: counts, if it is the latest for its proof, process, audience, and module. Production goes before a testing environment.
+  Derived: last seen, from observed_at and module_version.
   Derived: counts for every version that has the outcome. Evidence for everyone also counts for
   smaller audiences of the same product, if they have the same outcome.
-  Derived: full, when every outcome has a proof, every proof is covered, and every related process, product, and module
+  Derived: proven, when the version is in effect, every proof is covered, and every related process, product, and module
   is covered at least once. Not every combination is needed.
   Rule: conflicts_with is another scenario, and only set if the evidence does not match.
   Derived: drift, if the latest one does not match an outcome that is in effect, and names no other scenario.
@@ -942,7 +948,7 @@ Table ticket_reference {
   Rule: either a change or a scenario. A ticket can have several references.
   Derived: an agreed change that no ticket delivers.
   Derived: an open ticket for a change that was withdrawn or replaced.
-  Derived: a change whose tickets are all closed, but which is not verified.
+  Derived: a change whose tickets are all closed, which is in effect, but not proven.
   '''
 }
 

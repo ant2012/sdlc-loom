@@ -19,7 +19,7 @@ A scenario says what should happen. A decision says why it was settled that way.
 
 Every agreed change to what a scenario says, or to its name, creates a new version. Joining, leaving, moving to other modules, and retiring do not, because the scenario still says the same.
 
-A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#full-evidence) still counts. An outcome is only the same if the situation, the products it applies to, what would prove it, and whether the scenario [ends there](#sequence) are the same too. Saying how an outcome is proven that had no proof before does not make it a different one.
+A new version keeps the outcomes that do not change: the expected outcome, or any variation. They count as the same in both versions, so their [evidence](evidence.md#proven) still counts. An outcome is only the same if the situation, the products it applies to, what would prove it, and whether the scenario [ends there](#sequence) are the same too.
 
 ## Two kinds of scenario
 
@@ -29,6 +29,8 @@ A proposed scenario is one of two kinds. Both go through the same process, and [
 | --- | --- | --- |
 | Says | This is how it works today | This is how it should work |
 | Once approved | In effect at once | Agreed, then [delivered](delivery.md) and put into effect |
+
+Both need a [proof](evidence.md#proof-and-evidence) for every outcome before they are approved. For existing behavior, the evidence can be collected at any time, because the software is there already.
 
 If existing behavior should be different, it is approved as it is, and then changed through a proposal of the other kind.
 
@@ -106,9 +108,9 @@ Leaving a shared scenario works in the same way. The scenario stays in effect fo
 
 ## Completeness
 
-Whether evidence is enough is settled by the scenario itself, not judged after delivery. For full evidence to be possible, the scenario must:
+What is enough to call a scenario [proven](evidence.md#proven) is settled by the scenario itself, not judged after delivery. For that, it must:
 
-- be detailed enough to show, for the expected outcome and every variation, what would prove it and [how that evidence is obtained](evidence.md);
+- say for the expected outcome and every variation what has to be seen, and [where that will come from](evidence.md#where-evidence-comes-from);
 - have its relationships to business processes, products, and modules well identified, so it is clear where each piece of evidence comes from.
 
 Loom checks completeness while the scenario is still a proposal, and points out vague outcomes, missing variations, and missing relationships.

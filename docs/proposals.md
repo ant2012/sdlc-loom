@@ -22,10 +22,23 @@ What follows is described in [Delivery and rollout](delivery.md).
 ## What a proposal says
 
 - **What changes.** One or more changes to scenarios or contracts, or an agreed proposal that it [withdraws](delivery.md#withdrawing).
+- **How it is proven.** Every outcome says what has to be seen, and [where that will come from](evidence.md#where-evidence-comes-from).
+- **What it builds on.** The behavior today that it changes or relies on, as described [below](#what-a-proposal-builds-on).
 - **Why.** The people who approve need to know the reason, so a proposal cannot be published without it.
 - **What was rejected.** The alternatives that were considered, if any.
 - **Which drawbacks are accepted.** The known downsides of the change, if any, so the people who approve accept them knowingly.
 - **Which modules deliver it.** For a new or changed scenario, for joining one, and for a move to other modules. For retiring one, the modules that delivered it until then. Loom uses this to work out the [impact](#impact-on-other-scenarios).
+
+## What a proposal builds on
+
+A proposal never assumes how things work today. Its author looks first, also at systems that stay as they are.
+
+- **The first change builds on proven behavior.** Every outcome in effect that it changes or relies on has to be [proven](evidence.md#proven). If nobody has seen one yet, someone looks at the running software before the proposal is agreed.
+- **What nobody could look at is an [open question](#open-questions).** The people who approve decide what to do about it.
+- **Something entirely new builds on nothing,** so there is nothing to look at.
+- **In a chain of changes, a later one can build on the one before,** although that is not in effect yet. If the earlier one turns out different, the approvals of the later ones have to be [confirmed again](#changes).
+
+The people who approve see for each of these outcomes where its evidence came from. If it came from a testing environment, they see the reason too.
 
 ## Drafts
 
@@ -105,9 +118,14 @@ Each proposal goes through agreement on its own. When one is agreed, the others 
 
 A proposal does not say how a change is rolled out. If the scenario is in a [partial rollout](delivery.md#partial-rollout), each audience keeps the version it has until the new one replaces it.
 
-A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole. If part of it is ready sooner, its author can split it into separate proposals.
+A proposal can cover several scenarios, including scenarios of different products. It is agreed as a whole.
 
-If the version a proposal or an agreed change builds on is dropped, withdrawn, or [corrected](scenarios.md#correcting-a-description), approvals already given to it must be confirmed again. An agreed change counts as a proposal until they are.
+If people agree about one part sooner, the author can split the proposal. Nobody loses their say by that:
+
+- An objection holds for every part that this person has to approve, until they take it back there.
+- Someone who was asked to approve as well is asked for every part.
+
+If the version a proposal or an agreed change builds on is dropped, withdrawn, or [corrected](scenarios.md#correcting-a-description), approvals already given to it must be confirmed again. The same goes if it is a change, and is seen to [differ](evidence.md#drift) once it is in effect. An agreed change counts as a proposal until they are.
 
 ## Impact on other scenarios
 
@@ -123,7 +141,7 @@ Nobody is asked about a change only because they are nearby. Either their scenar
 Loom works this out mainly by analyzing the code and the relationships between scenarios and modules. If it cannot tell, the link between the scenarios decides what happens:
 
 - **The other scenario refers to the changed one.** Loom treats it as affected until everyone whose approval would be needed for it confirms that it is not. An agent can analyze and suggest the answer, but a person has to confirm it, because the answer makes their approval unnecessary.
-- **It does not refer to it.** They share a module, or Loom found it by reading the change. Loom shows the possible impact to the product owners of both, but this does not hold up the proposal. Once the module changes, the evidence of the other scenario has to be [renewed](evidence.md#drift), so a real problem still comes to light.
+- **It does not refer to it.** They share a module, or Loom found it by reading the change. Loom shows the possible impact to the product owners of both, but this does not hold up the proposal. If there is a real problem, it comes to light once the other scenario is [seen to differ](evidence.md#drift).
 
 Not being able to tell can be common, especially before there is any code. It happens when:
 
@@ -133,7 +151,9 @@ Not being able to tell can be common, especially before there is any code. It ha
 
 An answer of "not affected" is a statement, not evidence. Loom records who confirmed it and explicitly marks it as having no evidence, so it is never mistaken for something Loom has established itself.
 
-The answer lets the proposal go ahead, but the mark stays until evidence replaces it. Once the change is implemented, the evidence of the scenario in question has to be renewed. If it still matches, the statement is proven and the mark is removed. If it does not, the two scenarios are in [conflict](evidence.md#conflicts-between-scenarios).
+The answer lets the proposal go ahead, but the mark stays until evidence replaces it: until the other scenario is seen as described after the change is in effect. If it is seen to differ because of the change, the two scenarios are in [conflict](evidence.md#conflicts-between-scenarios).
+
+A proposal that only [corrects a description](scenarios.md#correcting-a-description) leaves no mark, because the software stays the same.
 
 ## Opinions
 

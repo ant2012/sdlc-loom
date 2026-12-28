@@ -57,19 +57,19 @@ flowchart LR
     P --> I[Impact is worked out]
     I --> A[People approve]
     A --> D[Teams deliver]
-    D --> V[Evidence shows it works]
-    V --> E[In effect]
-    E -.->|drift or a new need| P
+    D --> E[In effect]
+    E --> V[Evidence shows it works]
+    V -.->|drift or a new need| P
 ```
 
 1. Someone records what they [need](user-needs.md#user-need), or goes straight to a proposal.
-2. A [proposal](proposals.md) describes what should happen as one or more [scenarios](scenarios.md).
+2. A [proposal](proposals.md) describes what should happen as one or more [scenarios](scenarios.md), and what will prove it. It builds on what is proven today.
 3. Loom works out what else the proposal affects and finds the people involved.
 4. Everyone [whose approval is needed](proposals.md#who-approves-what) approves. The proposal is agreed, and is kept as the decision.
 5. Teams plan the work in their own [tracker](work-tracking.md) and [deliver](delivery.md) it.
-6. [Evidence](evidence.md) shows that what the scenario says really happens.
-7. The new version comes into effect, for everyone at once or for one audience after another.
-8. Loom keeps watching. If the software or the work drifts away from the scenario, it tells the people responsible.
+6. The new version comes into effect, for everyone at once or for one audience after another.
+7. [Evidence](evidence.md) from real use shows that what the scenario says really happens.
+8. If something else is seen later, Loom tells the people responsible.
 
 What already exists is [described first](starting-coverage.md) in the same way, so that Loom can find impact from the start.
 
@@ -112,7 +112,8 @@ flowchart LR
 | Relationship | Links people, teams, products, business processes, user needs, scenarios, decisions, systems, modules, and contracts |
 | Approval | What someone whose approval is needed [answered](proposals.md#agreement): yes, or an objection and why |
 | Message | A [question, answer, or opinion](agents-and-messages.md#messages) about a proposal |
-| Evidence | Shows that the software, and the people using it, do what a scenario says |
+| Proof | Says what has to be seen to show that an outcome really happens, and where that will come from |
+| Evidence | Says what was seen in real use, when, and where |
 
 Scenarios are the primary object.
 
@@ -126,6 +127,8 @@ Scenarios are the primary object.
 - Owners must align where their products meet. Loom makes the need and the result visible; the company decides how it happens.
 - Agents act on behalf of people and teams, never on their own.
 - Loom shows problems but does not block work or releases.
+- Evidence comes from real use. If it cannot, Loom shows where it came from and why.
+- A proposal builds on what was seen, never on what is assumed.
 - Loom does not plan work. Planning stays in the work tracker.
 - Loom does not plan or approve rollouts. It only tracks who gets which version.
 - Chat, issue trackers, and code hosting are channels and integration points, not where knowledge lives.

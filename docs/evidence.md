@@ -2,53 +2,82 @@
 
 Part of the [SDLC Loom concept](concept.md).
 
-## Full evidence
+## Proof and evidence
 
-Evidence is full when the expected outcome and every variation are covered, and every related business process, product, and module is covered at least once. Not every combination of them needs evidence of its own. What would prove each of them is settled in the [scenario](scenarios.md#completeness).
+| | Proof | Evidence |
+| --- | --- | --- |
+| Says | What has to be seen, and where that will come from | What was seen, when, and where it really came from |
+| Belongs to | One outcome of a scenario | One proof |
+| Comes in | In the proposal, before anyone approves | Once the behavior is in real use |
+| Changes | Only with a new version of the scenario | Never. A newer observation is added |
 
-A scenario is verified when its evidence is full, for software and work done by people alike. If it is in effect for different [audiences](delivery.md#audiences), this is judged for each of them. Evidence for everyone who uses a product also counts for smaller audiences of it that get the same outcome, so what is tested before a pilot does not have to be tested again for the pilot.
+Every outcome has at least one proof, for a change and for [existing behavior](scenarios.md#two-kinds-of-scenario) alike. Without it, the proposal is incomplete and cannot be agreed.
 
-This follows the idea of an assurance case, as in [SACM](https://www.omg.org/spec/SACM) and [GSN](https://scsc.uk/gsn): an outcome is a claim, and it is only verified while evidence supports it.
+Loom observes and never blocks a release. It does not connect to the software itself. Agents and people look at its logs and reports, and tell Loom what they saw.
 
-If a new version leaves an outcome as it was, the evidence for it still counts, for the audiences it was collected for. If a module that delivers it changes, the evidence is [renewed](#drift) as usual.
+### What is no evidence
 
-A change proposal must describe how the evidence for every outcome it adds or rewords will be obtained. Without that, the proposal is incomplete and cannot be agreed.
+Something must really have happened in the real software, or in the work of people. So these are no evidence:
 
-Outcomes that a change keeps from [existing behavior](scenarios.md#two-kinds-of-scenario) may have no proof yet. A small change does not have to add one to each of them. They do not keep the change from being verified, but stay marked as having no evidence.
+- **Code that someone read.** It is a [source](scenarios.md#two-kinds-of-scenario) of the description.
+- **A test in which something made up plays a system.** It shows what the author of the test believes about that system.
+- **A closed ticket, or someone saying that it works.**
+
+A team's own tests before a release are its own business. Loom neither asks for them nor collects them.
+
+## Where evidence comes from
+
+Evidence comes from production. In rare cases that is not possible, for example because a failure is too rare or too harmful to wait for. Then it can come from a testing environment, such as an end-to-end test of the real software.
+
+- The author says in the proof why it cannot come from production.
+- Loom shows the source and the reason to everyone who has to approve, so they can suggest a better source.
+- When a later proposal builds on that outcome, its approvers see both too.
+- Loom always shows the source next to the result: proven in production, or proven in a testing environment.
+- If the two disagree, production counts.
+
+Evidence can turn out to come from a testing environment although the proof expected production. Then whoever records it gives the reason.
+
+Evidence names its source exactly enough that someone else can look at the same thing:
+
+| Source | What it names |
+| --- | --- |
+| Production | The system and its version, the time, and the report or log |
+| Testing environment | The same, and the test in its exact version |
+
+## Proven
+
+An outcome is proven when each of its proofs was seen as described. A scenario is proven when all its outcomes are, and something of it was seen in every related business process, product, and module. Not every combination of them has to be seen. Until then Loom shows how many outcomes are proven, such as 3 of 5.
+
+- **Only what is in effect can be proven.** Evidence from a testing environment can exist earlier. It is kept, and counts once the version is in effect.
+- **The latest observation counts.** Loom shows when an outcome was last seen and in which version of the software. Evidence does not run out. If the behavior changes, a newer observation shows it.
+- **Each audience on its own.** If different [audiences](delivery.md#audiences) have different versions, this is judged for each of them. Evidence for everyone who uses a product also counts for smaller audiences of it that get the same outcome.
+- **What stays the same stays proven.** If a new version leaves an outcome as it was, the evidence for it still counts, for the audiences it was collected for.
+
+This follows the idea of an assurance case, as in [SACM](https://www.omg.org/spec/SACM) and [GSN](https://scsc.uk/gsn): an outcome is a claim, and evidence supports it.
 
 ## Work done by people
 
 Often an outcome also depends on work that people do. Loom does not list the steps of that work, because how it is done belongs in the team's own instructions. It only needs to know that the outcome really happens.
 
-Such an outcome is proven in the same way as any other. Actions that people take in a system can always be tracked, so the proposal names the trace that shows the work was done. If it is done outside any system, the proposal says where its result is recorded, or adds a place to record it.
+Such an outcome is proven in the same way as any other. Actions that people take in a system can always be tracked, so the proof names the trace that shows the work was done. If it is done outside any system, the proof says where its result is recorded. If existing work leaves no trace, the first step is a change that adds one.
 
-The traces exist only once people work the new way, so this evidence [comes after the start](delivery.md#evidence-that-comes-after-the-start).
-
-People can slowly stop doing something without any module changing. If an outcome depends on work done by people, the scenario therefore also says how often the traces are checked again.
+People can slowly stop doing something without any software changing, so it matters here how long ago the trace was last seen.
 
 Loom records that the trace exists, never the [production data](#production-data) in it.
 
-A trace can be missing only for [existing behavior](scenarios.md#two-kinds-of-scenario). It is described as it is, so an outcome may depend on work that leaves no trace. The scenario can still be approved, but the outcome is explicitly marked as having no evidence until a proposal says how it is proven. If the work leaves no trace, that takes a change that adds one.
-
 ## Drift
 
-Software can change without anyone proposing a change to a scenario. When the software differs from the version of a scenario that is in effect, the scenario is right by default and the software is wrong, unless two scenarios are in [conflict](#conflicts-between-scenarios). A version that is agreed but not yet in effect does not count as drift. If different versions are in effect for different [audiences](delivery.md#audiences), each audience is compared with its own version.
+Software can change without anyone proposing a change to a scenario. When what is seen differs from the version of a scenario that is in effect, the scenario is right by default and the software is wrong, unless two scenarios are in [conflict](#conflicts-between-scenarios). A version that is agreed but not yet in effect does not count as drift. If different versions are in effect for different [audiences](delivery.md#audiences), each audience is compared with its own version.
 
-Evidence belongs to a specific version of a module, or of the whole system if its modules are delivered together. When a module changes, Loom knows which scenarios the change affects. For those, renewing the evidence is mandatory, and they do not count as verified until it is renewed. For the others, the evidence stays valid. If Loom cannot tell whether a scenario is affected, it treats it as affected.
+Evidence that differs says what happened instead. The scenario is then no longer proven. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a new version of the scenario: a change, or a [correction](scenarios.md#correcting-a-description) if the description was wrong from the start. If it is the work done by people that differs, the business ops team corrects it. Until then the scenario is still what should happen, and the difference stays visible. It is over once a newer observation is as described.
 
-This depends on precise relationships: a scenario is linked to the modules that deliver it, not only to the system.
-
-Evidence for [work done by people](#work-done-by-people) is also renewed regularly, as the scenario says.
-
-Evidence that does not match says what happened instead. If the renewed evidence no longer matches the scenario, the scenario stops being verified. Loom notifies the lead of every team that delivers it and every product owner responsible for it. They either fix the software, which needs no proposal, or propose a new version of the scenario: a change, or a [correction](scenarios.md#correcting-a-description) if the description was wrong from the start. If it is the work done by people that no longer matches, the business ops team corrects it. Until then the scenario is still what should happen, and the mismatch stays visible.
-
-Loom shows the mismatch but does not block anything. Whether to stop a release is up to the company.
+Loom shows the difference but does not block anything.
 
 ## Conflicts between scenarios
 
-Sometimes the software does what one scenario says and because of that breaks another. This is not drift: the software is not wrong, the scenarios contradict each other. Loom looks for [contradictions](proposals.md#contradictions) before a proposal is agreed, but some show only once the software runs. This can happen when an answer of ["not affected"](proposals.md#impact-on-other-scenarios) turns out to be wrong, or in any other way. The evidence that does not match then names the scenario it conflicts with.
+Sometimes the software does what one scenario says and because of that breaks another. This is not drift: the software is not wrong, the scenarios contradict each other. Loom looks for [contradictions](proposals.md#contradictions) before a proposal is agreed, but some show only once the software runs. This can happen when an answer of ["not affected"](proposals.md#impact-on-other-scenarios) turns out to be wrong, or in any other way. The evidence that differs then names the scenario it conflicts with.
 
-Loom shows it as a conflict and notifies the product owners and team leads of both scenarios. They settle it with a proposal that changes one or both, or by [withdrawing](delivery.md#withdrawing) a change that is not yet in effect for everyone. Until newer evidence matches, both scenarios are shown as in conflict. Loom does not pick a side or block anything.
+Loom shows it as a conflict and notifies the product owners and team leads of both scenarios. They settle it with a proposal that changes one or both, or by [withdrawing](delivery.md#withdrawing) a change that is not yet in effect for everyone. Until newer evidence is as described, both scenarios are shown as in conflict. Loom does not pick a side or block anything.
 
 ## Production data
 
