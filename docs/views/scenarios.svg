@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1053" height="920" viewBox="-540 192 1053 920" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="1057" height="920" viewBox="-540 192 1057 920" font-family="Helvetica, Arial, sans-serif" font-size="14">
 <!-- Drawn by scripts/draw-views.py. Do not edit. -->
 <title>Scenarios</title>
-<rect x="-540" y="192" width="1053" height="920" rx="8" fill="#ffffff"/>
+<rect x="-540" y="192" width="1057" height="920" rx="8" fill="#ffffff"/>
 <g fill="none" stroke="#64748b" stroke-width="1.5">
 <path d="M-109 309H-148.5V466H-188"/>
 <path d="M78 369H100V279H78"/>
@@ -130,25 +130,29 @@
 <text x="-279" y="312" fill="#6b7280" text-anchor="end">id</text>
 <text x="-251" y="312" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <rect x="-500" y="232" width="261" height="90" rx="3" fill="none" stroke="#316896"/>
-<rect x="251" y="673" width="196" height="210" rx="3" fill="#f3f4f6"/>
-<path d="M251 703v-27q0-3 3-3h190q3 0 3 3v27z" fill="#316896"/>
+<rect x="251" y="673" width="226" height="240" rx="3" fill="#f3f4f6"/>
+<path d="M251 703v-27q0-3 3-3h220q3 0 3 3v27z" fill="#316896"/>
 <text x="263" y="693" fill="#ffffff" font-weight="bold">proof</text>
 <text x="263" y="723" fill="#1f2937" font-weight="bold">id</text>
-<text x="435" y="723" fill="#6b7280" text-anchor="end">id</text>
+<text x="465" y="723" fill="#6b7280" text-anchor="end">id</text>
 <text x="263" y="753" fill="#1f2937">outcome_id</text>
-<text x="407" y="753" fill="#6b7280" text-anchor="end">id</text>
-<text x="435" y="753" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="437" y="753" fill="#6b7280" text-anchor="end">id</text>
+<text x="465" y="753" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <text x="263" y="783" fill="#1f2937">what_proves_it</text>
-<text x="407" y="783" fill="#6b7280" text-anchor="end">text</text>
-<text x="435" y="783" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="437" y="783" fill="#6b7280" text-anchor="end">text</text>
+<text x="465" y="783" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <text x="263" y="813" fill="#1f2937">how_obtained</text>
-<text x="407" y="813" fill="#6b7280" text-anchor="end">text</text>
-<text x="435" y="813" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="263" y="843" fill="#1f2937">recheck_every</text>
-<text x="435" y="843" fill="#6b7280" text-anchor="end">interval</text>
-<text x="263" y="873" fill="#1f2937">due_after_start</text>
-<text x="435" y="873" fill="#6b7280" text-anchor="end">interval</text>
-<rect x="251" y="673" width="196" height="210" rx="3" fill="none" stroke="#316896"/>
+<text x="437" y="813" fill="#6b7280" text-anchor="end">text</text>
+<text x="465" y="813" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="843" fill="#1f2937">source</text>
+<text x="437" y="843" fill="#6b7280" text-anchor="end">evidence_source</text>
+<text x="465" y="843" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<text x="263" y="873" fill="#1f2937">why_not_production</text>
+<text x="465" y="873" fill="#6b7280" text-anchor="end">text</text>
+<text x="263" y="903" fill="#1f2937">by_people</text>
+<text x="437" y="903" fill="#6b7280" text-anchor="end">bool</text>
+<text x="465" y="903" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
+<rect x="251" y="673" width="226" height="240" rx="3" fill="none" stroke="#316896"/>
 <rect x="-445" y="794" width="218" height="120" rx="3" fill="#f3f4f6"/>
 <path d="M-445 824v-27q0-3 3-3h212q3 0 3 3v27z" fill="#6b7280"/>
 <text x="-433" y="814" fill="#ffffff" font-weight="bold">product</text>

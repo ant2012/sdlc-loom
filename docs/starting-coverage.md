@@ -8,6 +8,8 @@ Scenarios can be written by people or retrieved by agents from what already exis
 
 Loom shows coverage for each product, business process, system, and module: which scenarios are approved, which are waiting for approval, and which known parts no scenario covers.
 
+It also shows which outcomes in effect are not [proven](evidence.md#proven) yet. A description taken from code or documents says what someone read, and only real use shows whether it happens.
+
 Anyone, or an agent acting for them, can note such a part for a business process or a module, without approval. The note is removed once a scenario covers the part. For a product or a system, Loom shows the notes of its processes or modules. Loom never claims that coverage is complete, because it cannot list behavior it does not know about.
 
-Scenarios described this way are [existing behavior](scenarios.md#two-kinds-of-scenario). They go through the same process as changes, and are in effect as soon as they are approved.
+Scenarios described this way are [existing behavior](scenarios.md#two-kinds-of-scenario). They go through the same process as changes, need a [proof](evidence.md#proof-and-evidence) for every outcome like them, and are in effect as soon as they are approved.
