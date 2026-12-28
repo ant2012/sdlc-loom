@@ -26,12 +26,6 @@
         "y": 235.10947105879416
       },
       {
-        "name": "adoption",
-        "schemaName": "public",
-        "x": 974.5658058825366,
-        "y": -273.5522778842855
-      },
-      {
         "name": "business_process",
         "schemaName": "public",
         "x": 506.5027252189685,
@@ -72,12 +66,6 @@
         "schemaName": "public",
         "x": 506.5027252189685,
         "y": 100.29027952664879
-      },
-      {
-        "name": "team",
-        "schemaName": "public",
-        "x": 1419.6356778135198,
-        "y": -273.5522778842855
       }
     ],
     "tableGroupCollapseStates": [],
@@ -124,21 +112,6 @@
           "module_id"
         ],
         "secondTableName": "module_version",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "team",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "parent_team_id"
-        ],
-        "secondTableName": "team",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []
@@ -319,36 +292,6 @@
           "module_id"
         ],
         "secondTableName": "in_effect_module",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "proposal_change",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "proposal_change_id"
-        ],
-        "secondTableName": "adoption",
-        "secondSchemaName": "public",
-        "secondRelation": "*",
-        "checkPoints": []
-      },
-      {
-        "firstFieldNames": [
-          "id"
-        ],
-        "firstTableName": "team",
-        "firstSchemaName": "public",
-        "firstRelation": "1",
-        "secondFieldNames": [
-          "team_id"
-        ],
-        "secondTableName": "adoption",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []

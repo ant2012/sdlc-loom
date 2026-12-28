@@ -16,7 +16,7 @@ An audience is a group of users in one product that gets the same behavior. It c
 - **Each process on its own.** If several business processes share a scenario, its state is tracked separately in each of them, so it can be in effect in one and still waiting in another.
 - **Lasting differences are variations.** If two audiences are meant to get different behavior for good, that is one scenario with a variation, not two versions.
 
-Loom needs to know which version is in effect for which audience in which business process. It only reads this information and never switches anything itself.
+Loom needs to know which version is in effect for which audience in which business process. [Agents](agents-and-messages.md#agents) observe this in production and record it. Loom shows it, and never switches anything itself.
 
 ## States
 
@@ -43,13 +43,12 @@ stateDiagram-v2
 
 A version in effect ends as superseded when a newer version takes its place, or as retired when it is no longer wanted. It can also be superseded before it comes into effect, because a newer version is agreed first. How it is withdrawn or switched off is described in [Going back](#going-back).
 
-Until a version is in effect, Loom shows how far its delivery is:
+Until a version is in effect, Loom shows how far its delivery is, as agents recorded it:
 
 - **Implemented:** which version of each module has it.
 - **Released:** that version is in production, possibly switched off.
-- **Adopted:** the business ops team is ready to work the new way, and its lead has confirmed it.
 
-None of these is a condition. Loom does not judge whether a version is ready, and blocks no release. If a company does not switch behavior on separately, a version comes into effect as soon as it is released everywhere and the business ops teams start working the new way.
+Neither is a condition. Loom does not judge whether a version is ready, and blocks no release. If a company does not switch behavior on separately, a version comes into effect as soon as it is released everywhere and the business ops teams start working the new way.
 
 ## Partial rollout
 

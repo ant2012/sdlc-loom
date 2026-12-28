@@ -15,7 +15,7 @@ Every object of the concept, how the objects relate, and how many of each there 
 | [User needs](#user-needs) | What someone asks for, the processes it is about, and how it is answered or declined. |
 | [Proposals and decisions](#proposals-and-decisions) | A proposal, its changes, and the modules they affect. |
 | [Approval and impact](#approval-and-impact) | Who approves a proposal, what else it affects, and what has to be settled before it is agreed. |
-| [Delivery and rollout](#delivery-and-rollout) | Which version is in effect for whom, which modules deliver it, and which teams have adopted it. |
+| [Delivery and rollout](#delivery-and-rollout) | Which version is in effect for whom, and which modules deliver it. |
 | [Evidence and drift](#evidence-and-drift) | What was observed, what it proves, and what it conflicts with. |
 | [Messages and work items](#messages-and-work-items) | What people and agents say about a proposal, and tickets in the work tracker. |
 

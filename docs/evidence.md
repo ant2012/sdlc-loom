@@ -13,7 +13,7 @@ Part of the [SDLC Loom concept](concept.md).
 
 Every outcome has at least one proof, for a change and for [existing behavior](scenarios.md#two-kinds-of-scenario) alike. Without it, the proposal is incomplete and cannot be agreed.
 
-Loom observes and never blocks a release. It does not connect to the software itself. Agents and people look at its logs and reports, and tell Loom what they saw.
+Loom observes and never blocks a release. It does not connect to the software itself. [Agents](agents-and-messages.md#agents) look at its logs and reports, and record in Loom what they saw.
 
 ### What is no evidence
 

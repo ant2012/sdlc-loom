@@ -6,7 +6,6 @@
 <path d="M684 417H706V387H684"/>
 <path d="M694 235H716V145H694"/>
 <path d="M1223 598H1321V280H1419"/>
-<path d="M1580 -199H1602V-229H1580"/>
 <path d="M509 -109H485V145H507"/>
 <path d="M509 11H475V387H507"/>
 <path d="M714 41H958V-52H1422"/>
@@ -19,8 +18,6 @@
 <path d="M1196 115H1307.5V89H1419"/>
 <path d="M975 280H943V25H975"/>
 <path d="M1143 310H1281V280H1419"/>
-<path d="M975 -229H844.5V-229H714"/>
-<path d="M1203 -199H1311.5V-229H1420"/>
 </g>
 <rect x="1419" y="44" width="181" height="150" rx="3" fill="#f3f4f6"/>
 <path d="M1419 74v-27q0-3 3-3h175q3 0 3 3v27z" fill="#316896"/>
@@ -67,22 +64,6 @@
 <text x="1103" y="315" fill="#6b7280" text-anchor="end">id</text>
 <text x="1131" y="315" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <rect x="975" y="235" width="168" height="90" rx="3" fill="none" stroke="#316896"/>
-<rect x="975" y="-274" width="228" height="150" rx="3" fill="#f3f4f6"/>
-<path d="M975 -244v-27q0-3 3-3h222q3 0 3 3v27z" fill="#316896"/>
-<text x="987" y="-254" fill="#ffffff" font-weight="bold">adoption</text>
-<text x="987" y="-224" fill="#1f2937" font-weight="bold">proposal_change_id</text>
-<text x="1163" y="-224" fill="#6b7280" text-anchor="end">id</text>
-<text x="1191" y="-224" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="987" y="-194" fill="#1f2937" font-weight="bold">team_id</text>
-<text x="1163" y="-194" fill="#6b7280" text-anchor="end">id</text>
-<text x="1191" y="-194" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="987" y="-164" fill="#1f2937">confirmed_by_id</text>
-<text x="1163" y="-164" fill="#6b7280" text-anchor="end">id</text>
-<text x="1191" y="-164" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="987" y="-134" fill="#1f2937">confirmed_at</text>
-<text x="1163" y="-134" fill="#6b7280" text-anchor="end">timestamp</text>
-<text x="1191" y="-134" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<rect x="975" y="-274" width="228" height="150" rx="3" fill="none" stroke="#316896"/>
 <rect x="507" y="342" width="177" height="150" rx="3" fill="#f3f4f6"/>
 <path d="M507 372v-27q0-3 3-3h171q3 0 3 3v27z" fill="#6b7280"/>
 <text x="519" y="362" fill="#ffffff" font-weight="bold">business_process</text>
@@ -195,19 +176,6 @@
 <text x="654" y="300" fill="#6b7280" text-anchor="end">text</text>
 <text x="682" y="300" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
 <rect x="507" y="100" width="187" height="210" rx="3" fill="none" stroke="#6b7280"/>
-<rect x="1420" y="-274" width="160" height="150" rx="3" fill="#f3f4f6"/>
-<path d="M1420 -244v-27q0-3 3-3h154q3 0 3 3v27z" fill="#6b7280"/>
-<text x="1432" y="-254" fill="#ffffff" font-weight="bold">team</text>
-<text x="1432" y="-224" fill="#1f2937" font-weight="bold">id</text>
-<text x="1568" y="-224" fill="#6b7280" text-anchor="end">id</text>
-<text x="1432" y="-194" fill="#1f2937">parent_team_id</text>
-<text x="1568" y="-194" fill="#6b7280" text-anchor="end">id</text>
-<text x="1432" y="-164" fill="#1f2937">name</text>
-<text x="1540" y="-164" fill="#6b7280" text-anchor="end">text</text>
-<text x="1568" y="-164" fill="#6b7280" font-size="11" text-anchor="end">NN</text>
-<text x="1432" y="-134" fill="#1f2937">type</text>
-<text x="1568" y="-134" fill="#6b7280" text-anchor="end">team_type</text>
-<rect x="1420" y="-274" width="160" height="150" rx="3" fill="none" stroke="#6b7280"/>
 <g fill="#64748b" font-size="12" text-anchor="middle">
 <text x="693" y="419" font-size="20">*</text>
 <text x="693" y="383">1</text>
@@ -215,8 +183,6 @@
 <text x="703" y="141">1</text>
 <text x="1232" y="600" font-size="20">*</text>
 <text x="1410" y="276">1</text>
-<text x="1589" y="-197" font-size="20">*</text>
-<text x="1589" y="-233">1</text>
 <text x="500" y="-113">1</text>
 <text x="498" y="141">1</text>
 <text x="500" y="13" font-size="20">*</text>
@@ -236,8 +202,5 @@
 <text x="966" y="282" font-size="20">*</text>
 <text x="966" y="21">1</text>
 <text x="1152" y="312" font-size="20">*</text>
-<text x="966" y="-227" font-size="20">*</text>
-<text x="1212" y="-197" font-size="20">*</text>
-<text x="1411" y="-233">1</text>
 </g>
 </svg>
