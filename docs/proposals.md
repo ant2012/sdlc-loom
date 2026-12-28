@@ -129,7 +129,11 @@ If the version a proposal or an agreed change builds on is dropped, withdrawn, o
 
 ## Impact on other scenarios
 
-When a scenario is added, changed, or retired, Loom checks the scenarios that refer to it and the scenarios delivered by the same modules. These links do not show everything, so it also reads the change itself and looks for other scenarios it could affect. There are two outcomes:
+When a scenario is added, changed, or retired, Loom checks the scenarios that refer to it and the scenarios delivered by the same modules. These links do not show everything, so it also reads the change itself and looks for other scenarios it could affect.
+
+An affected scenario can be in any business process, product, or module. The list can never be sure to be complete, and Loom says so to the people who approve.
+
+There are two outcomes for each scenario:
 
 - **Not affected.** The other scenario still holds as written. Nobody is asked anything.
 - **Affected.** The other scenario has to change too, because something it says is no longer true, or because its situation gets a new case that it does not describe. It becomes part of the proposal, and the people who approve it must approve the proposal.
