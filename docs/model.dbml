@@ -843,20 +843,6 @@ Table in_effect_module {
   '''
 }
 
-Table adoption {
-  proposal_change_id id [not null, ref: > proposal_change.id]
-  team_id id [not null, ref: > team.id]
-  confirmed_by_id id [not null, ref: > person.id, note: 'The team lead']
-  confirmed_at timestamp [not null]
-  indexes {
-    (proposal_change_id, team_id) [pk]
-  }
-  Note: '''
-  A business ops team is ready to work the new way. No row until it is.
-  Derived: needed from every business ops team whose lead had to approve the change.
-  '''
-}
-
 // ---------------------------------------------------------------- Evidence
 
 Table evidence {
@@ -1024,7 +1010,6 @@ TableGroup delivery {
   audience
   in_effect
   in_effect_module
-  adoption
 }
 
 TableGroup evidence_and_drift {

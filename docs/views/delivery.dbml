@@ -4,7 +4,6 @@ use {
   table audience
   table in_effect
   table in_effect_module
-  table adoption
 
   // What these refer to, from other topics
   table business_process
@@ -14,9 +13,7 @@ use {
   table proposal_change
   table proposal_change_module
   table scenario_version
-  table team
 
   enum change_kind
-  enum team_type
   enum behavior_kind
 } from '../model.dbml'

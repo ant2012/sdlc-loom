@@ -6,7 +6,6 @@ Short meanings of the terms used in these documents. Each one links to the full 
 
 | Term | Meaning |
 | --- | --- |
-| [Adopted](delivery.md#states) | The business ops team is ready to work the new way, and its lead has confirmed it |
 | [Agreed](proposals.md#agreement) | Everyone whose approval is needed has approved |
 | [Audience](delivery.md#audiences) | A group of users in one product that gets the same behavior |
 | [Batch](delivery.md#batches) | Scenarios that were split or combined, and are switched together |
